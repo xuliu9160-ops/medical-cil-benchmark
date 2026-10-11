@@ -1,24 +1,29 @@
-# Medical Continual Learning Benchmark
+# Medical CIL Benchmark
 
 Code, experimental configurations, protocol definitions, and split-reconstruction tools for our MIDL study of continual multi-label learning across chest X-ray and chest CT data. The experiments examine overall predictive performance and retention for individual disease–source combinations.
 
-The repository combines two server code exports dated **2026-10-11**. Each export retains its own runtime versions and instructions so that implementations with the same module names do not overwrite one another.
+Experiments are organized by purpose: baseline training and evaluation, and adaptation methods with robustness experiments. Each group provides its own configurations, runtime implementations and usage instructions.
 
 ## Where to start
 
 | Experiment | Code and instructions |
 | --- | --- |
-| Original benchmark methods, including FT, MAS, EWC, SI, LwF and replay baselines; Joint and separate-source references | [Original benchmark README](experiments/midl_old_server/README.md) |
-| Original data preprocessing, patient splits, class orders, stage definitions and label masks | [Original data and splits](experiments/midl_old_server/README.md#2-数据原划分和预处理) · [Split index](experiments/midl_old_server/splits/index.json) |
-| Internal model selection, retention metrics, CheXpert and RAD-ChestCT external evaluation | [Original benchmark README](experiments/midl_old_server/README.md) |
-| AdaptFormer, L2P, MULTI_LANE and final author-aligned P2L, with matched FT/MAS references | [Additional methods README](experiments/midl_new_server/README.md) · [Configuration index](experiments/midl_new_server/config_index.json) |
-| Class-order and DINO initialization experiments | [Additional methods README](experiments/midl_new_server/README.md) |
+| Download datasets | [Official data links and preparation](docs/datasets.md) |
+| Obtain initialization weights | [Weights and initialization](docs/weights.md) |
+| Original benchmark methods, including FT, MAS, EWC, SI, LwF and replay baselines; Joint and separate-source references | [Original benchmark README](experiments/baselines/README.md) |
+| Original data preprocessing, patient splits, class orders, stage definitions and label masks | [Original data and splits](experiments/baselines/README.md#2-数据原划分和预处理) · [Split index](experiments/baselines/splits/index.json) |
+| Internal model selection, retention metrics, CheXpert and RAD-ChestCT external evaluation | [Original benchmark README](experiments/baselines/README.md) |
+| AdaptFormer, L2P, MULTI_LANE and final author-aligned P2L, with matched FT/MAS references | [Additional methods README](experiments/adaptation_and_robustness/README.md) · [Configuration index](experiments/adaptation_and_robustness/config_index.json) |
+| Class-order and DINO initialization experiments | [Additional methods README](experiments/adaptation_and_robustness/README.md) |
 
 The detailed package READMEs are currently in Chinese and include shell commands, configuration names and input layouts.
 
 ```text
+docs/
+  datasets.md                 # Official data sources and preparation notes
+  weights.md                  # Public and project-specific initialization weights
 experiments/
-  midl_old_server/
+  baselines/
     README.md                 # Original benchmark and external evaluation
     requirements.txt
     paths.example.json
@@ -26,8 +31,8 @@ experiments/
     templates/                # Source/configuration templates for historical runtimes
     splits/                   # Frozen split recipes and assignment reconstruction
     tools/                    # Materialization and reconstruction entry points
-  midl_new_server/
-    README.md                 # Additional methods, class orders and DINO
+  adaptation_and_robustness/
+    README.md                 # Adapter/prompt methods, class orders and DINO
     requirements*.txt
     config_index.json
     templates/                # new_methods, final p2l, validation and supporting code
@@ -51,17 +56,26 @@ Use the packaged protocol files for the exact class order, source-specific super
 
 The original benchmark uses scratch initialization. The four additional methods and their matched FT/MAS references use DINO followed by protocol-appropriate shared-encoder adaptation and method-specific T0 training. These are different comparison groups: use the matched references when comparing the additional methods. The additional-method configuration uses 10 epochs per stage and seeds 2027, 2028 and 2029; the individual configuration files remain the authority for each run.
 
-The P2L implementation to use is `midl_new_server/templates/p2l/`. Its README identifies the author-aligned version and distinguishes it from the earlier unused implementation. Nine-stage exploration is outside this release.
+The P2L implementation to use is `adaptation_and_robustness/templates/p2l/`. Its README identifies the author-aligned version and distinguishes it from the earlier unused implementation. Nine-stage exploration is outside this release.
 
 ## Data and split preparation
 
-Obtain MIMIC-CXR-JPG, CT-RATE, CheXpert and RAD-ChestCT through their respective authorized distribution channels. The package READMEs describe the versions, expected layouts, preprocessing and label mappings.
+Download data from the providers; the repository does not redistribute datasets.
+
+| Dataset | Official source |
+| --- | --- |
+| MIMIC-CXR-JPG 2.1.0 | [PhysioNet](https://physionet.org/content/mimic-cxr-jpg/2.1.0/) |
+| CT-RATE | [Hugging Face](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) |
+| CheXpert | [Stanford](https://stanfordmlgroup.github.io/competitions/chexpert/) · [Independent test images](https://github.com/rajpurkarlab/cheXlocalize) · [Test labels](https://github.com/rajpurkarlab/cheXpert-test-set-labels) |
+| RAD-ChestCT | [Zenodo](https://zenodo.org/records/6406114) |
+
+[Dataset preparation](docs/datasets.md) describes pinned versions, required metadata and split recipes. Follow the providers' access procedures.
 
 This repository contains code and split recipes. It does not contain medical images, identifiable patient manifests, per-patient predictions, pixel caches or model checkpoints.
 
 - The original package reconstructs the frozen split membership and order from authorized candidate metadata/manifests using hashed member keys. See its README for the required fields, original exclusions and preprocessing inputs.
-- The additional-method package requires **34 original frozen input manifests** from benchmark v0.1.1/v0.2.0, listed in [input_requirements.json](experiments/midl_new_server/splits/input_requirements.json). Its recipes then reconstruct the derived protocol manifests.
-- Rewriting a Parquet file can change its byte checksum even when its table content is unchanged. Do not assume an old-package reconstruction will pass the new package's original-input checksum check. Keep the authorized original manifests when available; do not disable the check or substitute a new random split to claim an exact reconstruction.
+- The additional-method package requires **34 original frozen input manifests** from benchmark v0.1.1/v0.2.0, listed in [input_requirements.json](experiments/adaptation_and_robustness/splits/input_requirements.json). Its recipes then reconstruct the derived protocol manifests.
+- Rewriting a Parquet file can change its byte checksum even when its table content is unchanged. Do not assume an baseline split reconstruction will pass the adaptation package's original-input checksum check. Keep the authorized original manifests when available; do not disable the check or substitute a new random split to claim an exact reconstruction.
 
 Keep the original missing-image handling and documented CT data exceptions. Both package READMEs describe these limitations. Raw image downloads alone do not satisfy every historical input requirement.
 
@@ -72,20 +86,20 @@ Run commands from the relevant package directory and follow that package's READM
 For the original benchmark:
 
 ```bash
-cd experiments/midl_old_server
+cd experiments/baselines
 # Install the environment described in README.md.
 cp paths.example.json paths.local.json
 # Fill in authorized data, cache, Python and device paths in paths.local.json.
-python tools/materialize.py --config paths.local.json --output /absolute/path/new_old_workspace
+python tools/materialize.py --config paths.local.json --output /absolute/path/baseline_run
 ```
 
 For the additional methods:
 
 ```bash
-cd experiments/midl_new_server
+cd experiments/adaptation_and_robustness
 # Install the environment described in README.md.
 python tools/configure.py \
-  --work /absolute/path/new_methods_workspace \
+  --work /absolute/path/adaptation_run \
   --data /absolute/path/licensed_inputs \
   --cache /absolute/path/pixel_cache \
   --weights /absolute/path/weights \
@@ -95,11 +109,11 @@ python tools/configure.py \
 
 Both commands prepare a **new** runtime directory; they do not train models. Continue with the corresponding README for split reconstruction, preprocessing, initialization, training, dev selection, test evaluation and statistics. Keep runtime directories and local data outside this repository.
 
-The original benchmark README explains how to generate method-specific T0 states. The additional-method README provides the DINO weight source and shared-encoder generation/binding steps. Large weights are not bundled. Historical auxiliary D-B/D-BS scripts are included as reference code and require additional private historical assets, as documented in that package.
+The [weights page](docs/weights.md) provides the official DINO download and describes the three project-specific seed2027 initializations planned for a separate weight bundle. The baseline README explains how to generate method-specific T0 states, and the adaptation README provides shared-encoder generation/binding steps. Project weights are not yet published. Historical auxiliary D-B/D-BS scripts are included as reference code and require additional private historical assets, as documented in that package.
 
 ## Release checks and scope
 
-The server exports report basic syntax, configuration, path and lightweight entry checks. Local integration preserved both exports, checked Python syntax and JSON parsing, and exercised both workspace-creation tools with placeholder paths. It adds this navigation README and repository ignore rules. No training, GPU evaluation or full clean-environment reproduction was performed for this code release.
+Basic checks cover Python syntax, JSON parsing, relative paths and both workspace-creation tools with placeholder paths. No training, GPU evaluation or full clean-environment reproduction was performed for this code release.
 
 Configuration files for multiple seeds do not by themselves establish that all corresponding experiments have finished. Use the final scientific result delivery for completion status and reported values.
 

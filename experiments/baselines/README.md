@@ -1,6 +1,8 @@
-# MIDL 旧服务器实验代码包
+# 基础持续学习基准与外部评价
 
-本包供与新服务器代码合并到 `xuliu9160-ops/continual-learning` 私有仓库。整理日期 2026-10-11；没有上传 GitHub、启动训练/推理或操作现有队列。原实验文件未修改。
+本目录包含基础对比方法、数据预处理与划分、模型选择，以及 CheXpert/RAD 外部评价。项目入口：[Medical CIL Benchmark](https://github.com/xuliu9160-ops/medical-cil-benchmark)。
+
+数据集下载入口见[数据说明](../../docs/datasets.md)，初始化与模型权重见[权重说明](../../docs/weights.md)。
 
 代码依据最终 69 行/23 设置的多 seed 矩阵、MIDL 两轮验证及随后 CheXpert/RAD 实际评价定位。多 seed 目录沿用历史名称 `isbi_multiseed_20260928T034920Z`，不是另一个数据版本。主基准代码的 Git HEAD 与最终 RUN_CATALOG 所列提交核对一致；S-full 的 catalog 提交列原为 NA，保留实际源码和单独运行入口，不补造提交证据。`SOURCE_MAP.json` 是简短来源索引，`METHOD_CONFIG_MAP.json` 对应具体方法、seed、协议和配置。
 

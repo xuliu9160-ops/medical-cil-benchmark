@@ -1,6 +1,8 @@
-# MIDL 论文实验：新服务器代码包
+# 参数高效适配与稳健性实验
 
-供合并到 `https://github.com/xuliu9160-ops/continual-learning` 私有仓库。建议整个目录放在仓库的 `experiments/midl_new_server/` 下，避免与旧服务器的同名 `remcil` 相互覆盖。本次未上传 GitHub，未修改原实验、队列或训练状态。
+本目录包含 adapter/prompt 方法、匹配 FT/MAS 参照，以及类别顺序和 DINO 初始化实验。项目入口：[Medical CIL Benchmark](https://github.com/xuliu9160-ops/medical-cil-benchmark)。运行时使用本目录提供的 `remcil` 版本。
+
+数据集下载入口见[数据说明](../../docs/datasets.md)，初始化与模型权重见[权重说明](../../docs/weights.md)。
 
 ## 内容与版本
 
@@ -53,7 +55,7 @@ licensed_inputs/
   benchmark_v0.2.0/manifests/*.parquet
 ```
 
-完整文件名和 SHA256 在 `splits/input_requirements.json`。从自己有权访问的原发布版备份/旧服务器数据资产获取这些文件；不能拿新随机划分替代。即使旧服务器没有导出代码，本包仍包含所有主运行需要的数据读取和处理代码；上述含医疗记录的输入本身必须单独保留。
+完整文件名和 SHA256 在 `splits/input_requirements.json`。从自己有权访问的原发布版数据资产获取这些文件，不能拿新随机划分替代。本目录包含主运行需要的数据读取和处理代码；上述含医疗记录的输入须单独准备。
 
 `frozen_recipes.json.gz` 包含 125 个输出的固定行顺序转换、类别置换和必要字段覆盖，**不含原 target 标签、患者 ID 或路径**。用输入校验和锁定行序，保留 exclusion_reason/QC/监督 mask。ordinary3 与 Shared5 来自 v0.1.1；ordinary4、exposure4 和三个顺序来自 v0.2.0。D 使用 ordinary4。重建规则生成时已逐表确认还原内容等于实际运行 manifest；只重新序列化 Parquet，不重新划分或修正原实验。
 
@@ -115,7 +117,7 @@ done
 python tools/freeze.py --work "$RUN" --family new_methods --family p2l
 ```
 
-冻结后不要修改配置/源码/依赖。freeze 是本地新运行标识，不能冒充历史 freeze，也不能直接用于恢复原服务器未完成 checkpoint。工具拒绝已有 checkpoint 的目录重新冻结。
+冻结后不要修改配置/源码/依赖。freeze 是本地新运行标识，不能冒充历史 freeze，也不能直接用于恢复已有运行的未完成 checkpoint。工具拒绝已有 checkpoint 的目录重新冻结。
 
 以下循环给出四协议、六方法完整依赖顺序；ordinary4 必须在 ordinary3 前：
 
@@ -190,7 +192,7 @@ python "$RUN/validation/scripts/analyze.py" rebuild
 CUDA_VISIBLE_DEVICES='' python tools/check.py --work "$RUN"
 ```
 
-本次通过 Python语法、JSON解析、三个主入口的 CPU import、全部135份主配置及协议路径解析；并完成上述125份manifest重建规则的内存内容核对。未加载模型、读像素、读取/复制checkpoint或启动训练。最终检查结果在 `CHECKS.json`。迁移修改限于路径、独立入口、绘图解释器、重建/冻结工具及明确列出的历史复用变化；本机控制器绑定与首步调度记录仅在复制品中移除，原服务器保持不动。
+本次通过 Python语法、JSON解析、三个主入口的 CPU import、全部135份主配置及协议路径解析；并完成上述125份manifest重建规则的内存内容核对。未加载模型、读像素、读取/复制checkpoint或启动训练。最终检查结果在 `CHECKS.json`。迁移修改限于路径、独立入口、绘图解释器、重建/冻结工具及明确列出的历史复用变化；本机控制器绑定与首步调度记录仅在复制品中移除，原实验保持不变。
 
 缺项为有意不打包的私有34份基准manifest、医学数据/缓存、DINO/公共encoder/各方法checkpoint、逐患者预测，以及 D-B/D-BS 的历史特征/head/inventory。必须自行提供对应授权数据或按上述主流程生成；只有原始影像而没有冻结manifest时，不能声称能恢复原论文划分。
 
