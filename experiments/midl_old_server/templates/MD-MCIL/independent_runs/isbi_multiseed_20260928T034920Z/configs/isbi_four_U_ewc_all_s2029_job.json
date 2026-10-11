@@ -1,0 +1,38 @@
+{
+  "family": "four",
+  "method": "ewc",
+  "system": "U",
+  "source": "all",
+  "group": "A",
+  "reference_run_id": "ewc_strength_2",
+  "reference_path": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/ewc_strength_2",
+  "code": "@WORKSPACE@/MD-MCIL/code/regularizer-mechanism-20260925",
+  "code_commit": "a090028efa370c79714a1be1d6fe459040f67ff3",
+  "historical_visible": "0",
+  "historical_gpu_name": null,
+  "status": "PENDING_PREPARATION",
+  "seed": 2029,
+  "priority": 1,
+  "run_id": "isbi_four_U_ewc_all_s2029",
+  "system_id": "isbi_four_U_ewc_s2029",
+  "gpu": 1,
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029",
+  "kind": "cil",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_ewc_all_s2029_plan.json",
+  "method_config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_ewc_all_s2029_method.json",
+  "gpu_uuid": "@GPU1_UUID@",
+  "expected_updates": [
+    9050,
+    6040,
+    6040,
+    6040
+  ],
+  "dependencies": [
+    "isbi_T0_four_s2029"
+  ],
+  "t0_model_reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+  "t0_reference_plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_four_s2029_plan.json",
+  "prior_state_mode": "boundary",
+  "t0_acquisition": "natural original-method T0 on fixed target GPU; model hash gate before T1",
+  "expected_t0_hash": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00"
+}

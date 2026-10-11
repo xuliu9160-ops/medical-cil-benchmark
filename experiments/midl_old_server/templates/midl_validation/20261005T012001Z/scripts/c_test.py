@@ -1,0 +1,27 @@
+from c_runtime import *
+from remcil.evaluation.predictions import collect_stage_predictions
+from remcil.evaluation.stage_report import evaluate_stage
+from remcil.evaluation.artifacts import save_predictions
+
+def main():
+ lease=gpu_lease();guard_writes();torch.set_num_threads(1);gate=read(R/'development_gate.json');assert sha(R/'development_gate_inputs.json')==gate['input_manifest_sha256'];assert sha(R/'development_gate.json')==(R/'development_gate.sha256').read_text().split()[0];write(R/'test_entry.json',{'opened_utc':utc(),'gate_sha256':sha(R/'development_gate.json'),'gpu_uuid':UUID,'test_before_gate':False});cost=read(R/'outputs/C_test_cost.json') if (R/'outputs/C_test_cost.json').exists() else []
+ for j in read(R/'configs/c_matrix.json'):
+  runner=Runner(j);history=[];root=R/'runs'/j['name']
+  for stage in ['T0','T1','T2','T3']:
+   complete=root/'metrics'/f'test_{stage}_summary.json'
+   # Reuse only fully saved outputs; no training or method consolidation here.
+   checkpoint=root/'checkpoints'/f'canonical_{stage}.pt'
+   prior=next((x for x in cost if x['run_id']==j['name'] and x['stage']==stage),None)
+   if prior and complete.exists() and (root/'predictions'/f'test_{stage}.parquet').exists():
+    from remcil.evaluation.average_precision import PerClassAP
+    from remcil.evaluation.aggregate import ClassAP
+    details={(x['source'],x['class_id']):x for x in read(root/'metrics'/f'test_{stage}_per_class.json')};classes=[]
+    for c in read(complete)['per_class']:
+     parts=[]
+     for source,v in c['per_source'].items():
+      q=details[source,c['class_index']];assert v==q['AP'];parts.append((source,PerClassAP(c['class_index'],v,q['positive']+q['negative'],q['positive'],q['negative'],True,None)))
+     classes.append(ClassAP(c['class_index'],c['average_precision'],tuple(parts),tuple(n for n,_ in parts)))
+    history.append((stage,tuple(classes)));continue
+   t=time.monotonic();loaded=load_checkpoint(checkpoint,runner.spec,expected_kind='canonical',expected_stage=stage);model=loaded.model.to('cuda:0');pred=collect_stage_predictions(model,runner.spec,runner.provider.eval_loaders(stage),stage);details=save_predictions(pred,runner.spec,root/'predictions'/f'test_{stage}.parquet','test');report=evaluate_stage(runner.spec,stage,pred,history=history);history.append(report.history_entry());write(root/'metrics'/f'test_{stage}_per_class.json',details);write(complete,report.to_dict());cost.append({'run_id':j['name'],'stage':stage,'seconds':time.monotonic()-t,'GPU_UUID':UUID,'precision':'float32','checkpoint_model_hash':loaded.model_state_sha256});write(R/'outputs/C_test_cost.json',cost);del loaded,model,pred;gc.collect();torch.cuda.empty_cache();print(j['name'],stage,'test complete',flush=True)
+ write(R/'outputs/C_test_status.json',{'status':'COMPLETE','candidate_stages':len(cost),'utc':utc(),'new_training_updates':0})
+if __name__=='__main__':main()

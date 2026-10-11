@@ -1,0 +1,176 @@
+{
+  "utc": "2026-10-05T20:22:42.384812+00:00",
+  "runs": [
+    {
+      "name": "ewc_low_s2027",
+      "method": "ewc",
+      "strength": 3000.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/ewc_low_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2027",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false,
+      "run_root": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/ewc_low_s2027",
+      "status": {
+        "peak_vram_bytes": 10873824768,
+        "status": "COMPLETED",
+        "wall_seconds": 10686.621620879043
+      },
+      "confirmed_saved_new_updates": 18120,
+      "saved_updates_by_stage": {
+        "T1": 6040,
+        "T2": 6040,
+        "T3": 6040
+      },
+      "complete": true,
+      "GPU_UUID": "@GPU1_UUID@",
+      "logical_device": "cuda:0"
+    },
+    {
+      "name": "ewc_high_s2027",
+      "method": "ewc",
+      "strength": 30000.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/ewc_high_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2027",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false,
+      "run_root": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/ewc_high_s2027",
+      "status": {
+        "peak_vram_bytes": 10873824768,
+        "status": "COMPLETED",
+        "wall_seconds": 10730.858306828886
+      },
+      "confirmed_saved_new_updates": 18120,
+      "saved_updates_by_stage": {
+        "T1": 6040,
+        "T2": 6040,
+        "T3": 6040
+      },
+      "complete": true,
+      "GPU_UUID": "@GPU1_UUID@",
+      "logical_device": "cuda:0"
+    },
+    {
+      "name": "si_low_s2027",
+      "method": "si",
+      "strength": 300.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/si_low_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/si_strength_2",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false,
+      "run_root": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027",
+      "status": {
+        "peak_vram_bytes": 9827002368,
+        "status": "COMPLETED",
+        "wall_seconds": 11901.730375614949
+      },
+      "confirmed_saved_new_updates": 18120,
+      "saved_updates_by_stage": {
+        "T1": 6040,
+        "T2": 6040,
+        "T3": 6040
+      },
+      "complete": true,
+      "GPU_UUID": "@GPU1_UUID@",
+      "logical_device": "cuda:0"
+    },
+    {
+      "name": "si_high_s2027",
+      "method": "si",
+      "strength": 3000.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/si_high_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/si_strength_2",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false,
+      "run_root": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_high_s2027",
+      "status": {
+        "peak_vram_bytes": 9827002368,
+        "status": "COMPLETED",
+        "wall_seconds": 12155.653512362856
+      },
+      "confirmed_saved_new_updates": 18120,
+      "saved_updates_by_stage": {
+        "T1": 6040,
+        "T2": 6040,
+        "T3": 6040
+      },
+      "complete": true,
+      "GPU_UUID": "@GPU1_UUID@",
+      "logical_device": "cuda:0"
+    },
+    {
+      "name": "lwf_low_s2027",
+      "method": "lwf",
+      "strength": 0.5,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_low_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false,
+      "run_root": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/lwf_low_s2027",
+      "status": {
+        "peak_vram_bytes": 8190887424,
+        "status": "COMPLETED",
+        "wall_seconds": 10381.456643057987
+      },
+      "confirmed_saved_new_updates": 18120,
+      "saved_updates_by_stage": {
+        "T1": 6040,
+        "T2": 6040,
+        "T3": 6040
+      },
+      "complete": true,
+      "GPU_UUID": "@GPU1_UUID@",
+      "logical_device": "cuda:0"
+    },
+    {
+      "name": "lwf_high_s2027",
+      "method": "lwf",
+      "strength": 3.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_high_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false,
+      "run_root": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/lwf_high_s2027",
+      "status": {
+        "peak_vram_bytes": 8190887424,
+        "status": "COMPLETED",
+        "wall_seconds": 10107.653217569925
+      },
+      "confirmed_saved_new_updates": 18120,
+      "saved_updates_by_stage": {
+        "T1": 6040,
+        "T2": 6040,
+        "T3": 6040
+      },
+      "complete": true,
+      "GPU_UUID": "@GPU1_UUID@",
+      "logical_device": "cuda:0"
+    }
+  ],
+  "confirmed_saved_new_updates": 108720,
+  "running_unsaved_updates": "not counted until real epoch checkpoint; no fabricated exact count",
+  "formal_budget": 108720
+}

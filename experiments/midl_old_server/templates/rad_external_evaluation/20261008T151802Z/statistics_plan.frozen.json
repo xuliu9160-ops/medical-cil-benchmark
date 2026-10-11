@@ -1,0 +1,107 @@
+{
+  "utc": "2026-10-08T15:31:22.513634+00:00",
+  "RAD_predictions_seen": false,
+  "CheXpert_results_previously_visible": true,
+  "scope": "fixed 63 logical slots; 15 trajectories + 3 Joint endpoints; 0 updates; no RAD model selection",
+  "unit": "unique official NoteAcc/VolumeAcc examination; repeat exams retained; patient MRN_DEID clusters; never patient max",
+  "cohort": "all qualified released scans across official train/valid/test; per-disease unknown masks inside metrics; shared masks across models",
+  "duplicate_policy": "all members of any exact decoded-content duplicate group excluded uniformly before predictions; label conflicts separately enumerated; no arbitrary representative",
+  "label_set": "5 fixed mapped classes; pulmonary opacity operational mapping only; stage unintroduced classes NA; fixed K macro must have all K valid, never average over changing available sets",
+  "retention": {
+    "delta": "AUROC_T3 - AUROC_first_legal",
+    "CM_anchor": "T0",
+    "PE_anchor": "T2",
+    "primary": "delta_CM_CT(MAS.25)-delta_CM_CT(MAS1)",
+    "secondary": [
+      "delta_PE_CT(MAS.25)-delta_PE_CT(MAS1)",
+      "delta_CM_CT(MAS.5)-delta_CM_CT(MAS1)",
+      "delta_PE_CT(MAS.5)-delta_PE_CT(MAS1)"
+    ],
+    "CT_worst_loss": "max(-delta_CM_CT,-delta_PE_CT); signed, no zero clipping",
+    "Joint": "absolute final capability only; no own forgetting"
+  },
+  "selection": {
+    "pools": [
+      14,
+      20
+    ],
+    "rules": [
+      "max_mAP",
+      "constrained epsilon=.02"
+    ],
+    "source": "V2 original selection locks",
+    "capability_cost": "max_mAP winner final AP - constrained winner final AP for each disease and fixed same-K macro",
+    "retention_gain": "max_mAP winner worst signed loss - constrained winner worst signed loss"
+  },
+  "workpoints": {
+    "source": "V2 native_3d internal dev saved thresholds; 60 exact rows",
+    "decision": "probability >= threshold",
+    "sensitivity90": "largest candidate satisfying sensitivity>=.90",
+    "youden": "within 1e-12 of max J; larger specificity then larger threshold",
+    "anchors": "CM T0, PE T2; same threshold at anchor and final",
+    "report": [
+      "sensitivity",
+      "specificity",
+      "old_detected/new_detected 2x2 in positives",
+      "lost/all positives",
+      "lost/old true positives"
+    ],
+    "identity": "sens_final-sens_first = gained/all_positive - lost/all_positive",
+    "external90": "not guaranteed"
+  },
+  "uncertainty": {
+    "bootstrap_rng": "numpy PCG64",
+    "RAD_seed": 6406114,
+    "CXR_seed": 6406115,
+    "draw_rule": "sample N patient clusters with replacement from full frozen source cohort; all exams carry multiplicity; masks applied within disease only",
+    "paired": "same source draw for every model and stage",
+    "joint_sources": "independent RAD and CheXpert patient draws; recompute all four delta then max/mean then paired rule contrasts every replicate",
+    "primary_replicates": 10000,
+    "descriptive_replicates": 1000,
+    "primary_scope": [
+      "CM MAS.25-minus-1 retention contrast",
+      "pool14 and pool20 main rule contrasts",
+      "valid complete four-cell selection consequences"
+    ],
+    "CI": "2.5%/97.5% percentile, numpy quantile method=linear",
+    "invalid_replicates": "mark NA and count; do not redraw or append replicates; no CI if <2 finite replicates",
+    "AUROC_ties": "half credit",
+    "AP_ties": "aggregate equal scores",
+    "missing_patient_mapping": "descriptive point estimates only; patient and dependent joint CI NA",
+    "missing_CXR_patient_predictions": "joint point estimate may be computed from complete aggregate cells; joint CI NA",
+    "training_seeds": "per-seed point/cluster CI plus three-seed arithmetic mean and sample SD ddof=1; no extra patient count from seeds"
+  },
+  "two_sources": {
+    "four_cells": [
+      "CM_CheXpert_CXR",
+      "PE_CheXpert_CXR",
+      "CM_RAD_CT",
+      "PE_RAD_CT"
+    ],
+    "Fws_ext": "max signed losses across all 4",
+    "Fmean_ext": "mean signed losses across all 4",
+    "missing_cell": "complete four-cell summaries NA",
+    "CXR": "reuse E/X independent test predictions only; no forward, no validation/test merge",
+    "interpretation": "different institutions/patients/label mechanisms; descriptive combination, not paired modalities, pure causal modality effect or clinical noninferiority"
+  },
+  "figures": [
+    {
+      "purpose": "external retention",
+      "content": "CM/PE per-seed first/final AUROC and signed delta, paired MAS contrast"
+    },
+    {
+      "purpose": "operating-point consequence",
+      "content": "fixed-threshold detection gains/losses with explicit positive denominators"
+    },
+    {
+      "purpose": "selection transfer",
+      "content": "pool14/20 final AP cost and signed retention gain; full 4-cell only when legal"
+    }
+  ],
+  "GPU_execution": "HELD_BY_USER; no queued automatic start; batch8 FP32 eval no_grad real tail, source ordered manifest; numerical validation required before forward",
+  "CPU_workers": 1,
+  "CPU_threads": 1,
+  "CPU_memory_budget": "estimated 32 bytes/voxel <10GiB per raw volume; exceptions quarantined, not silently resized",
+  "retry_policy": "no automatic repeated model/volume failure retries in this CPU queue; atomic records and manual deterministic resume",
+  "training_updates": 0
+}

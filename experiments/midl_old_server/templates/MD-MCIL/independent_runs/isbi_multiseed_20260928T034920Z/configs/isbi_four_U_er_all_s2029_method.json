@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "method": "er",
+  "method_hyperparameters": {
+    "capacity": 500,
+    "replay_batch_size": 4,
+    "replay_sample_seed": 20290002,
+    "replay_weight": 1.0,
+    "reservoir_seed": 20290001
+  }
+}

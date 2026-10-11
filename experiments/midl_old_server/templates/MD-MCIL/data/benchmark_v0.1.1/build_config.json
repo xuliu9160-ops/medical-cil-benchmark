@@ -1,0 +1,37 @@
+{
+  "version": "0.1.1",
+  "protocol": "configs/protocols/md_mcil_v0.1.json",
+  "label_mapping": "configs/labels/label_mapping.yaml",
+  "source_manifest_dir": "@LICENSED_ROOT@/CIL/data/benchmark_v0.1.0/manifests",
+  "output": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.1.1",
+  "cache_root": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+  "mimic_root": "@MIMIC_ROOT@",
+  "bindings": {
+    "native_2d": "@LICENSED_ROOT@/historical_bindings/vanilla_pilot_20260909T033208Z/consumed_2d_bindings.jsonl",
+    "native_3d": "@LICENSED_ROOT@/historical_bindings/vanilla_pilot_20260909T033208Z/consumed_ct_bindings.jsonl"
+  },
+  "supplemental_2d": "@WORKSPACE@/MD-MCIL/data/prepared_inputs_20260909/supplemental_2d_bindings.json",
+  "ct_journals": [
+    "@WORKSPACE@/MD-MCIL/audit_workspace/wp7/ctrate_convert_rows_repaired1.jsonl",
+    "@LICENSED_ROOT@/historical_bindings/vanilla_pilot_20260909T033208Z/private_ct_journal.jsonl"
+  ],
+  "pipeline_sha256": {
+    "native_2d": "30222cdc9f3bf10c80e2ef9af1f41a3a5cf458688fde88a71c4af5ccc4315146",
+    "native_3d": "441b691027ca25118ef7f24ac5d92257227ad289aa8214500d88b86d5312ce38"
+  },
+  "excluded_missing_train": {
+    "mimic_t0_train": 4,
+    "mimic_t1_train": 5,
+    "mimic_t2_train": 1
+  },
+  "approval": {
+    "date": "2026-09-09",
+    "user_instruction": "\u5168\u90e8\u6309\u5efa\u8bae\u6267\u884c\u3002",
+    "approved_changes": [
+      "Correct expert targets/masks from the declared CSV in a new release",
+      "Retain ten absent CXR rows with explicit exclusion; no patient reassignment",
+      "First seed 2027, ten epochs/stage, source batches 32/8, fixed existing method parameters"
+    ],
+    "additional_instruction": "Training settings should preferentially reference accepted high-level papers; defensible benchmark-specific choices are allowed."
+  }
+}

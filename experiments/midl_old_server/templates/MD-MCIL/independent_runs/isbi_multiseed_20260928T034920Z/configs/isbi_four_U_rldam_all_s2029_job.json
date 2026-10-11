@@ -1,0 +1,31 @@
+{
+  "family": "four",
+  "method": "rldam",
+  "system": "U",
+  "source": "all",
+  "group": "A",
+  "reference_run_id": "additional_four_rldam_20260919_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_rldam_20260919_r1",
+  "code": "@WORKSPACE@/MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+  "code_commit": "7264f7adaaef708d1795ed2e03eba7b5eae9e524",
+  "historical_visible": "1",
+  "historical_gpu_name": null,
+  "status": "PENDING_PREPARATION",
+  "seed": 2029,
+  "priority": 1,
+  "run_id": "isbi_four_U_rldam_all_s2029",
+  "system_id": "isbi_four_U_rldam_s2029",
+  "gpu": 1,
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rldam_all_s2029",
+  "kind": "cil",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_rldam_all_s2029_plan.json",
+  "method_config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_rldam_all_s2029_method.json",
+  "gpu_uuid": "@GPU1_UUID@",
+  "expected_updates": [
+    9050,
+    6040,
+    6040,
+    6040
+  ],
+  "dependencies": []
+}

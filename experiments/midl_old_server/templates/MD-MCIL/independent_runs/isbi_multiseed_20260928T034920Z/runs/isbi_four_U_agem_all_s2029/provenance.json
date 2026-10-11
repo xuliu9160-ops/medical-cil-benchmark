@@ -1,0 +1,32 @@
+{
+  "common_config_sha256": "c06ad4620a3ec84c88d1d384350e195c2a1d3462c759169cbab2f96ce4f3277d",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "",
+    "commit": "7264f7adaaef708d1795ed2e03eba7b5eae9e524",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "5e3ec1a1447ecba3dace2f964e92f875a3193f5c244bc6491e671302028875c5",
+  "method": "agem",
+  "method_hyperparameters": {
+    "capacity": 500,
+    "replay_batch_size": 4,
+    "seed": 2029
+  },
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "run_id": "isbi_four_U_agem_all_s2029",
+  "run_tier": "formal"
+}

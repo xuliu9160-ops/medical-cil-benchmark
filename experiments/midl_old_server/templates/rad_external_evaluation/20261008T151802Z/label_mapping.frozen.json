@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-10-08T15:25:56.103065+00:00",
+  "prediction_accessed": false,
+  "reference_standard": "SARLE report extraction; binary 0=not extracted, 1=extracted; not medically certain negative or volumetric consensus",
+  "unknown_rule": "any explicit 1 => positive; all listed fields explicit 0 => negative; otherwise mask; missing row excluded",
+  "targets": {
+    "Cardiomegaly": {
+      "RAD_fields": [
+        "cardiomegaly*heart"
+      ],
+      "mapping": "DIRECT",
+      "formula": "OR explicit positives; negative requires all listed locations zero",
+      "global_class_id": 1,
+      "first_legal_stage": "T0",
+      "semantic_note": "named abnormality limited to declared anatomic locations",
+      "evidence": [
+        "Zenodo record description",
+        "sarle-labeler pinned vocabulary_ct, vocabulary_locations, term_search.py return_temp_for_location_search / labels_for_each_file"
+      ]
+    },
+    "Pleural Effusion": {
+      "RAD_fields": [
+        "pleural_effusion*left_upper",
+        "pleural_effusion*left_mid",
+        "pleural_effusion*left_lower",
+        "pleural_effusion*right_upper",
+        "pleural_effusion*right_mid",
+        "pleural_effusion*right_lower",
+        "pleural_effusion*right_lung",
+        "pleural_effusion*left_lung",
+        "pleural_effusion*lung"
+      ],
+      "mapping": "AGGREGATED",
+      "formula": "OR explicit positives; negative requires all listed locations zero",
+      "global_class_id": 10,
+      "first_legal_stage": "T2",
+      "semantic_note": "named abnormality limited to declared anatomic locations",
+      "evidence": [
+        "Zenodo record description",
+        "sarle-labeler pinned vocabulary_ct, vocabulary_locations, term_search.py return_temp_for_location_search / labels_for_each_file"
+      ]
+    },
+    "Lung Opacity": {
+      "RAD_fields": [
+        "opacity*left_upper",
+        "opacity*left_mid",
+        "opacity*left_lower",
+        "opacity*right_upper",
+        "opacity*right_mid",
+        "opacity*right_lower",
+        "opacity*right_lung",
+        "opacity*left_lung",
+        "opacity*lung"
+      ],
+      "mapping": "AGGREGATED",
+      "formula": "OR explicit positives; negative requires all listed locations zero",
+      "global_class_id": 0,
+      "first_legal_stage": "T0",
+      "semantic_note": "operational lung-located opacity only; no groundglass/airspace_disease OR",
+      "evidence": [
+        "Zenodo record description",
+        "sarle-labeler pinned vocabulary_ct, vocabulary_locations, term_search.py return_temp_for_location_search / labels_for_each_file"
+      ]
+    },
+    "Atelectasis": {
+      "RAD_fields": [
+        "atelectasis*left_upper",
+        "atelectasis*left_mid",
+        "atelectasis*left_lower",
+        "atelectasis*right_upper",
+        "atelectasis*right_mid",
+        "atelectasis*right_lower",
+        "atelectasis*right_lung",
+        "atelectasis*left_lung",
+        "atelectasis*lung"
+      ],
+      "mapping": "AGGREGATED",
+      "formula": "OR explicit positives; negative requires all listed locations zero",
+      "global_class_id": 6,
+      "first_legal_stage": "T1",
+      "semantic_note": "named abnormality limited to declared anatomic locations",
+      "evidence": [
+        "Zenodo record description",
+        "sarle-labeler pinned vocabulary_ct, vocabulary_locations, term_search.py return_temp_for_location_search / labels_for_each_file"
+      ]
+    },
+    "Consolidation": {
+      "RAD_fields": [
+        "consolidation*left_upper",
+        "consolidation*left_mid",
+        "consolidation*left_lower",
+        "consolidation*right_upper",
+        "consolidation*right_mid",
+        "consolidation*right_lower",
+        "consolidation*right_lung",
+        "consolidation*left_lung",
+        "consolidation*lung"
+      ],
+      "mapping": "AGGREGATED",
+      "formula": "OR explicit positives; negative requires all listed locations zero",
+      "global_class_id": 14,
+      "first_legal_stage": "T3",
+      "semantic_note": "named abnormality limited to declared anatomic locations",
+      "evidence": [
+        "Zenodo record description",
+        "sarle-labeler pinned vocabulary_ct, vocabulary_locations, term_search.py return_temp_for_location_search / labels_for_each_file"
+      ]
+    }
+  },
+  "remaining_13_targets": "UNSUPPORTED_NOT_MAPPED; no additional mapping engineering"
+}

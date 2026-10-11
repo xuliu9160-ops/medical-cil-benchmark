@@ -1,0 +1,21 @@
+{
+  "T0_only": true,
+  "id": "isbi_T0_sfull_native_3d_s2028",
+  "initial_state_sha256": "2fd58ae5df861764acbb2beed17e8f672f4f3e7581e5355c86209204691ed471",
+  "initialization": "reconstructed_public_scratch_before_T0",
+  "isbi_job": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_sfull_native_3d_s2028_job.json",
+  "method": "mas",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/sfull_s2028_plan.json",
+  "pretrained_weights": null,
+  "protocol": "four",
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028",
+  "seed": 2028,
+  "source": "native_3d",
+  "streams": {
+    "T0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/sfull_s2028_native_3d_T0.json.gz",
+    "T1": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/sfull_s2028_native_3d_T1.json.gz",
+    "T2": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/sfull_s2028_native_3d_T2.json.gz",
+    "T3": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/sfull_s2028_native_3d_T3.json.gz"
+  },
+  "suite": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z"
+}

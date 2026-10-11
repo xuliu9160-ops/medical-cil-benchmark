@@ -1,0 +1,114 @@
+{
+  "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+  "registered_jobs": 0,
+  "references": [
+    {
+      "id": "FT_matched_s2027_T0-T3",
+      "config_sha256": "c8f274872276eb6588b7eaaa3ff3e92953d6a74fb2403fe832399de5975c3bae",
+      "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+      "reuse_eligible": false,
+      "reason": "historical scratch and original DINO->MAS do not contain a separate own T0 after common medical T0 encoder; no evidence of all required identities",
+      "required_match": [
+        "data hashes",
+        "same-seed encoder hash",
+        "fresh head",
+        "separate own 10-epoch T0",
+        "loss",
+        "budget",
+        "new method state including Omega"
+      ],
+      "result_path": null
+    },
+    {
+      "id": "FT_matched_s2028_T0-T3",
+      "config_sha256": "ccbab13440274cf75cb92a08450c251f913c5c23f67e796067563645746bf27b",
+      "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+      "reuse_eligible": false,
+      "reason": "historical scratch and original DINO->MAS do not contain a separate own T0 after common medical T0 encoder; no evidence of all required identities",
+      "required_match": [
+        "data hashes",
+        "same-seed encoder hash",
+        "fresh head",
+        "separate own 10-epoch T0",
+        "loss",
+        "budget",
+        "new method state including Omega"
+      ],
+      "result_path": null
+    },
+    {
+      "id": "FT_matched_s2029_T0-T3",
+      "config_sha256": "393620baa332a0b484593cb2e41ef25036339d919aad80dad33189da37245b2d",
+      "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+      "reuse_eligible": false,
+      "reason": "historical scratch and original DINO->MAS do not contain a separate own T0 after common medical T0 encoder; no evidence of all required identities",
+      "required_match": [
+        "data hashes",
+        "same-seed encoder hash",
+        "fresh head",
+        "separate own 10-epoch T0",
+        "loss",
+        "budget",
+        "new method state including Omega"
+      ],
+      "result_path": null
+    },
+    {
+      "id": "MAS_matched_lambda1_s2027_T0-T3",
+      "config_sha256": "a4d5789ce64b5c01d50da9f3a2279c66420fb2165099484e0a6dbe1021a6592e",
+      "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+      "reuse_eligible": false,
+      "reason": "historical scratch and original DINO->MAS do not contain a separate own T0 after common medical T0 encoder; no evidence of all required identities",
+      "required_match": [
+        "data hashes",
+        "same-seed encoder hash",
+        "fresh head",
+        "separate own 10-epoch T0",
+        "loss",
+        "budget",
+        "new method state including Omega"
+      ],
+      "result_path": null
+    },
+    {
+      "id": "MAS_matched_lambda1_s2028_T0-T3",
+      "config_sha256": "67b9f20bc2e616fdaae72ab80215d3f7f6dff38158e2909a93a3f2b4d0f98ffc",
+      "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+      "reuse_eligible": false,
+      "reason": "historical scratch and original DINO->MAS do not contain a separate own T0 after common medical T0 encoder; no evidence of all required identities",
+      "required_match": [
+        "data hashes",
+        "same-seed encoder hash",
+        "fresh head",
+        "separate own 10-epoch T0",
+        "loss",
+        "budget",
+        "new method state including Omega"
+      ],
+      "result_path": null
+    },
+    {
+      "id": "MAS_matched_lambda1_s2029_T0-T3",
+      "config_sha256": "50271c7c7cb1a62630d8dc66d16548431075ecc92dd1f5664674b0344fa93ee2",
+      "status": "MATCHED_REFERENCE_RESULTS_MISSING",
+      "reuse_eligible": false,
+      "reason": "historical scratch and original DINO->MAS do not contain a separate own T0 after common medical T0 encoder; no evidence of all required identities",
+      "required_match": [
+        "data hashes",
+        "same-seed encoder hash",
+        "fresh head",
+        "separate own 10-epoch T0",
+        "loss",
+        "budget",
+        "new method state including Omega"
+      ],
+      "result_path": null
+    }
+  ],
+  "candidate_assets_inspected": [
+    "/data/liujiax/cvpr_dino_mas/20261001T041108Z/evidence/t0_boundary_reload.json",
+    "/data/liujiax/midl_validation/20261006T052600Z/configs/D_s2028_T0.json",
+    "/data/liujiax/midl_validation/20261006T052600Z/configs/D_s2029_T0.json"
+  ],
+  "selection_by_score": false
+}

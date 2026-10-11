@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "protocol": "configs/protocols/md_mcil_v0.1.json",
+  "run": {
+    "run_id": "smoke_real_architecture",
+    "output_dir": "runs",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 768,
+        "depth": 12,
+        "num_heads": 12,
+        "mlp_ratio": 4.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0
+      },
+      "tokenizer_2d": {
+        "image_size": [
+          224,
+          224
+        ],
+        "patch_size": [
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "tokenizer_3d": {
+        "volume_size": [
+          112,
+          112,
+          112
+        ],
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "head_init_seed": 2027
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 1,
+    "batch_size": {
+      "native_2d": 1,
+      "native_3d": 1
+    },
+    "base_data_order_seed": 2027,
+    "model_init_seed": 2027,
+    "head_init_seed": 2027,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cpu",
+    "save_resume_every_epoch": true
+  },
+  "data": {
+    "provider": "synthetic",
+    "input_shapes": {
+      "native_2d": [
+        1,
+        224,
+        224
+      ],
+      "native_3d": [
+        1,
+        112,
+        112,
+        112
+      ]
+    },
+    "train_samples": {
+      "native_2d": 2,
+      "native_3d": 2
+    },
+    "eval_samples": 8,
+    "train_seed": 100,
+    "eval_seed": 5000,
+    "eval_batch_size": 2,
+    "samples_per_patient": 1,
+    "label_positive_rate": 0.9,
+    "label_missing_rate": 0.0
+  },
+  "_comment": [
+    "CPU smoke at the frozen architecture (D-C1..D-C4): real protocol, real",
+    "tensor shapes, synthetic data. Two training and eight evaluation samples",
+    "per source, one epoch per stage. label_positive_rate is 0.9 so that every",
+    "class has a positive in eight evaluation samples -- the AP values this",
+    "prints are therefore near 1.0 and carry no meaning. It tests shapes,",
+    "memory and plumbing, not learning. See docs/migration/smoke_real_architecture.md."
+  ]
+}

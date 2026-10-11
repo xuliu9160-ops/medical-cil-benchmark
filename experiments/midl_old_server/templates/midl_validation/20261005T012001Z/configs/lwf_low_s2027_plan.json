@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+  "run": {
+    "run_id": "lwf_low_s2027",
+    "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 768,
+        "depth": 12,
+        "num_heads": 12,
+        "mlp_ratio": 4.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0
+      },
+      "tokenizer_2d": {
+        "image_size": [
+          224,
+          224
+        ],
+        "patch_size": [
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "tokenizer_3d": {
+        "volume_size": [
+          112,
+          112,
+          112
+        ],
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "head_init_seed": 2027
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 10,
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "base_data_order_seed": 2027,
+    "model_init_seed": 2027,
+    "head_init_seed": 2027,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cuda:0",
+    "save_resume_every_epoch": true,
+    "run_tier": "formal",
+    "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_low_s2027_freeze.json"
+  },
+  "data": {
+    "provider": "manifest",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "eval_batch_size": 8
+  }
+}

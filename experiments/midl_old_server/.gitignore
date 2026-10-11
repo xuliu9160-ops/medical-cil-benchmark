@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+paths.local.json
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.npy
+*.npz
+*.nii
+*.nii.gz
+*.dcm
+*.jpg
+*.png
+*.zip
+*.tar.gz

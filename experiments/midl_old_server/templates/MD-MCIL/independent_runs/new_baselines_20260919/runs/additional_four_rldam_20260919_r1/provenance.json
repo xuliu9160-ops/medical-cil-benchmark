@@ -1,0 +1,35 @@
+{
+  "common_config_sha256": "b75cef34f5ca39fa4cf61521b60aeb32f8604cb27b70c881bf00688d93d889dc",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "",
+    "commit": "7264f7adaaef708d1795ed2e03eba7b5eae9e524",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "da38750feb2773f1013f3ad255ec7ac2ac7e79f2cdae4ff011c22f4e7e14a84f",
+  "method": "rldam",
+  "method_hyperparameters": {
+    "capacity": 500,
+    "margin_power": 0.25,
+    "margin_strength": 1.0,
+    "replay_batch_size": 4,
+    "seed": 2027,
+    "wru_candidates": 200
+  },
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "run_id": "additional_four_rldam_20260919_r1",
+  "run_tier": "formal"
+}

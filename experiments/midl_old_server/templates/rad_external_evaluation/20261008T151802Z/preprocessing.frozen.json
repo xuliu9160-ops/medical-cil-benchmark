@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-10-08T15:26:06.180823+00:00",
+  "upstream": "Zenodo release explicitly says ct-volume-preprocessing used; commit f466a9416c7de0fcd078623faf6944c2c5046e40",
+  "input_key": "ct",
+  "dtype": "int16",
+  "HU_range": [
+    -1000,
+    1000
+  ],
+  "HU_already_rescaled": true,
+  "origin_affine": "unavailable; do not invent affine",
+  "direction": "stored IPL; reverse axes 0,1,2 -> SAR",
+  "spacing": "use each metadata final_spacing; must equal published 0.8 mm; no extra spacing resample",
+  "geometry_gate": "exact metadata final shape + Extrema shape and IOP 1,0,0,0,1,0; quarantine exceptions",
+  "downstream": {
+    "name": "body_iso",
+    "shape": [
+      112,
+      112,
+      112
+    ],
+    "isotropic_mm": null,
+    "crop_to_body": true,
+    "hu_floor": -1024,
+    "body_threshold": -300,
+    "body_margin_voxels": 2,
+    "interpolation": "torch trilinear align_corners=False float32",
+    "cache": "np.rint int16",
+    "runtime": "int16 -> float32 and channel only"
+  },
+  "QC": "original body box, orientation, air peak; advisory verdicts retained; undefined instrument or empty body blocks; CRC/hash/schema/geometry failures quarantine",
+  "source_hashes": {
+    "volume_preprocess.py": "7040be6fe2dc4698dbf7af03c10894b5294ca0c516befa5c7c572212f21c854c",
+    "volume_qc.py": "3049a1462e5ac1078839b7284a2d1ac333996ba273fd48e88055abf65162216b",
+    "qc_instrument.py": "9234e5a5145497e501c3b0678758de502cc52d6b7803ee6b15a0e24fd6804894"
+  },
+  "runtime_source_sha256": "30222cdc9f3bf10c80e2ef9af1f41a3a5cf458688fde88a71c4af5ccc4315146",
+  "irreversible_domain_difference": "RAD upstream HU clipping [-1000,1000] and 0.8mm interpolation; cannot recover raw equivalence"
+}

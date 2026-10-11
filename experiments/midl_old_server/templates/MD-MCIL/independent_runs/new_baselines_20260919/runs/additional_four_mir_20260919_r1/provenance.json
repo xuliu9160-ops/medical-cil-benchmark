@@ -1,0 +1,33 @@
+{
+  "common_config_sha256": "c004c38137a150eb53fab3cba142b269b2bc2054104196d982f32a669ec3b9d6",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "",
+    "commit": "7264f7adaaef708d1795ed2e03eba7b5eae9e524",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "948c1160ae392de6c1a79a397d420d2beeb1305bfbb45de42f1eef52b6f1027f",
+  "method": "mir",
+  "method_hyperparameters": {
+    "candidates": 50,
+    "capacity": 500,
+    "replay_batch_size": 4,
+    "seed": 2027
+  },
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "run_id": "additional_four_mir_20260919_r1",
+  "run_tier": "formal"
+}

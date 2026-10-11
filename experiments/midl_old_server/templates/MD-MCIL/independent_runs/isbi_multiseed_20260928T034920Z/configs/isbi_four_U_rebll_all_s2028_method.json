@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "method": "rebll",
+  "method_hyperparameters": {
+    "alpha": 1.2,
+    "beta": 0.7,
+    "capacity": 500,
+    "lambda_akd": 0.15,
+    "lambda_er": 0.3,
+    "pseudo_threshold": 0.5,
+    "replay_batch_size": 4,
+    "seed": 2028
+  }
+}

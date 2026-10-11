@@ -1,0 +1,38 @@
+{
+  "family": "delayed",
+  "method": "lwf",
+  "system": "U",
+  "source": "all",
+  "group": "C",
+  "reference_run_id": "cr_delayed_lwf_s2027_20260913_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_delayed_lwf_s2027_20260913_r1",
+  "code": "@WORKSPACE@/MD-MCIL/code/cr-candidates",
+  "code_commit": "fb3799c061be0ee43897bcd88e11383eebe1977a",
+  "historical_visible": "0",
+  "historical_gpu_name": null,
+  "status": "PENDING_PREPARATION",
+  "seed": 2028,
+  "priority": 3,
+  "run_id": "isbi_delayed_U_lwf_all_s2028",
+  "system_id": "isbi_delayed_U_lwf_s2028",
+  "gpu": 0,
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_delayed_U_lwf_all_s2028",
+  "kind": "cil",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_delayed_U_lwf_all_s2028_plan.json",
+  "method_config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_delayed_U_lwf_all_s2028_method.json",
+  "gpu_uuid": "@GPU0_UUID@",
+  "expected_updates": [
+    9050,
+    6040,
+    6040,
+    6040
+  ],
+  "dependencies": [
+    "isbi_T0_delayed_s2028"
+  ],
+  "t0_model_reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_delayed_s2028/checkpoints/complete_T0.pt",
+  "t0_reference_plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_delayed_s2028_plan.json",
+  "prior_state_mode": "boundary",
+  "t0_acquisition": "natural original-method T0 on fixed target GPU; model hash gate before T1",
+  "expected_t0_hash": null
+}

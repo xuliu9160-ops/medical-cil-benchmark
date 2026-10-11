@@ -1,0 +1,2070 @@
+[
+  {
+    "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_vanilla",
+    "family": "four",
+    "method": "vanilla",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_vanilla/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "1147cf64559a5e977f94a2dfe57064a30501b870a497fdb9a302abd9c5aa8238",
+    "bytes": 1066037017,
+    "model_tensor_sha256": "70061ccd438179928b9b922d6393755f8f3ef8c57f13d1a4f20439c8bd33a59e",
+    "global_step": 9050,
+    "method_state_keys": [],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "ewc_strength_2",
+    "family": "four",
+    "method": "ewc",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/ewc_strength_2/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "a1211e730f807daa301244e3a1ca3a287a43e1c66a13cb4b44e1923726f55506",
+    "bytes": 1066037657,
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "a75f1ae5f8662df000f47d45fe4ada5d35044f886e8dc9761ed6e1ce2df80f97",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "si_strength_2",
+    "family": "four",
+    "method": "si",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/si_strength_2/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "c5620a2e1cb03852163564faf99961a165ee7d031d7323206447d3decef0b85a",
+    "bytes": 2132010256,
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "global_step": 9050,
+    "method_state_keys": [
+      "anchor",
+      "omega",
+      "path",
+      "active_stage",
+      "stats"
+    ],
+    "method_state_ref": null,
+    "si_stats": {
+      "last_penalty": 0.0,
+      "path_steps": 9050,
+      "last_path_contribution": 0.00924932860789518,
+      "importance_sum": 780.9317561014323
+    },
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_mas",
+    "family": "four",
+    "method": "mas",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "92e0fe465a4019919533c3dcb86cacb732c2ad0016af2153971facf6945f7188",
+    "bytes": 1066037465,
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "d65d392cd9b0cd77e4e5c9366b5592d2bde028bd080d43f16349f379bcaf8e4f",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_lwf",
+    "family": "four",
+    "method": "lwf",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "2a1421017452f76dd00d2c5c2e11938fc5a312512dd63737ca4eabc04b9265d4",
+    "bytes": 1066037337,
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "global_step": 9050,
+    "method_state_keys": [
+      "stats"
+    ],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_er",
+    "family": "four",
+    "method": "er",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_er/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "e46906aaa99f6770dec8e5aacaa6fd5aaa4472dab4312dcf2302f85509a3ec13",
+    "bytes": 1066042967,
+    "model_tensor_sha256": "70061ccd438179928b9b922d6393755f8f3ef8c57f13d1a4f20439c8bd33a59e",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37479.pt",
+      "sha256": "7d00a16924ebda03d70fbd0ec83208302ca1fed7e9b62ddd555f760d6c483a2b",
+      "version": 37479
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_derpp",
+    "family": "four",
+    "method": "derpp",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_derpp/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "9fcdbe128614867f36d45e4b4394c0e9a45a2e4f0864b4858df8db290cae3aef",
+    "bytes": 1066048405,
+    "model_tensor_sha256": "70061ccd438179928b9b922d6393755f8f3ef8c57f13d1a4f20439c8bd33a59e",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37479.pt",
+      "sha256": "fee466412cd548e5d71f305fbb6d32a4f11ba957b4627a3d9dd5a75570c79b61",
+      "version": 37479
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "additional_four_agem_20260919_r1",
+    "family": "four",
+    "method": "agem",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_agem_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "4f9f831ecf71680cb221dbbf88beceeef13fc6bed6761d055e7fbc87adfb9359",
+    "bytes": 1066041113,
+    "model_tensor_sha256": "70061ccd438179928b9b922d6393755f8f3ef8c57f13d1a4f20439c8bd33a59e",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "cb786b7e3a95e161bbd9e4aed6af91621b57f1f56bd996045433bbefe34802b4",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "additional_four_mir_20260919_r1",
+    "family": "four",
+    "method": "mir",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_mir_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "eea760ce131fd2a59295c1e74ad994dca7b270c5e261940d0b084abc75327f26",
+    "bytes": 1066041177,
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37479.pt",
+      "sha256": "f33cc5be5f77bb2510f114e2aebf501dd9708d94900f469fef27d1f49c20a5e0",
+      "version": 37479
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "additional_four_rclp_20260919_r1",
+    "family": "four",
+    "method": "rclp",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_rclp_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "317a22386a6cab06008d15a29bc16f59caa22c78c444369aa7568db62218f5b8",
+    "bytes": 1066041241,
+    "model_tensor_sha256": "70061ccd438179928b9b922d6393755f8f3ef8c57f13d1a4f20439c8bd33a59e",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v2.pt",
+      "sha256": "1d455b81c43b5ef44f1c5ad439887b7346c6c53c15bce91094eec50304b339aa",
+      "version": 2
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "additional_four_rebll_20260919_r1",
+    "family": "four",
+    "method": "rebll",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_rebll_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "2627e5a4433e6a35094163a162ffca6842586f6e75b140e22d1e934801119c66",
+    "bytes": 1066041433,
+    "model_tensor_sha256": "f73a5fc10b45ef19f965276f6ad5ad0096575ca8651e24d56d0f62c53564abea",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37480.pt",
+      "sha256": "ff117e7c5dd4d48fa2def32bfbe58428267e55a406472c3436509e2d7f90515d",
+      "version": 37480
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "additional_four_rldam_20260919_r1",
+    "family": "four",
+    "method": "rldam",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_rldam_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "874975e406de3c42ed06ec72b6b4ed744513fd869cf514243f1616398350e0c3",
+    "bytes": 1066041369,
+    "model_tensor_sha256": "88f2a852dcfa3c75254c39cd2c1bfa9bc79bf400ce0b32901b8481d91cb21fb0",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v2.pt",
+      "sha256": "4585ee628f1952f26dbfde5ecf2f9d0011c1dee21a686e8e67410213ffde0662",
+      "version": 2
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "uvs_four_vanilla_native_2d_20260919_r1",
+    "family": "four",
+    "method": "vanilla",
+    "system": "S-full",
+    "source": "native_2d",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_vanilla_native_2d_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "002aa941744023822de06f67ae4a77bd897454cd1f767572f7176ceefd4e3004",
+    "bytes": 1025100932,
+    "model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "global_step": 9050,
+    "method_state_keys": [],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": null,
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "uvs_four_vanilla_native_3d_20260919_r1",
+    "family": "four",
+    "method": "vanilla",
+    "system": "S-full",
+    "source": "native_3d",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_vanilla_native_3d_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "7092a10fd69c07266ad5fc6db7659f8137f3fcb0306e2538e933ac0c5700b609",
+    "bytes": 1061845188,
+    "model_tensor_sha256": "77f19a320828ac87e0499adfb78fb6845e040026c9be0b5ba39ddb2bc4364a7c",
+    "global_step": 9050,
+    "method_state_keys": [],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": null,
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "uvs_four_mas_native_2d_20260919_r1",
+    "family": "four",
+    "method": "mas",
+    "system": "S-full",
+    "source": "native_2d",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_2d_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "43511e4294e62f0fd5184def0e0373c010fa764009414e9242ba76e75f84be0f",
+    "bytes": 1708476014,
+    "model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "global_step": 9050,
+    "method_state_keys": [
+      "consolidation",
+      "stats"
+    ],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": null,
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "uvs_four_mas_native_3d_20260919_r1",
+    "family": "four",
+    "method": "mas",
+    "system": "S-full",
+    "source": "native_3d",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_3d_20260919_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "a534db824e20613888fa5b382d9f94ac1def97c391d08ce78a7fb381e2533c6e",
+    "bytes": 1769716398,
+    "model_tensor_sha256": "950d9a44df74633666bb1c358823c1f77777bfcbb3c3c52677ebcc1617c3ab0e",
+    "global_step": 9050,
+    "method_state_keys": [
+      "consolidation",
+      "stats"
+    ],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": null,
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_exposure_vanilla_s2027_20260913_r1",
+    "family": "exposure",
+    "method": "vanilla",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_exposure_vanilla_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "7a95f0aa5c76835eb9a258be86fc31e3ee26cac04a27b53d2065a7fe3717429b",
+    "bytes": 1066037337,
+    "model_tensor_sha256": "6a514fa58bec1053051df6b6327c6b411364068e49bfc111c958cbbcd25956ba",
+    "global_step": 9050,
+    "method_state_keys": [],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_exposure_er_s2027_20260913_r1",
+    "family": "exposure",
+    "method": "er",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_exposure_er_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "1b7fdb93d642741c33ad64bb2ffc2252daef6fa2220767aac91e3137a4a6c919",
+    "bytes": 1066043223,
+    "model_tensor_sha256": "6a514fa58bec1053051df6b6327c6b411364068e49bfc111c958cbbcd25956ba",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37476.pt",
+      "sha256": "ca2f5dde608f84db943c82226b5a52d0a0685102100c2d380eea4ba5a6f25672",
+      "version": 37476
+    },
+    "si_stats": null,
+    "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_exposure_derpp_s2027_20260913_r1",
+    "family": "exposure",
+    "method": "derpp",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_exposure_derpp_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "66553f5103d88aac4b2535307a17dda271efb6405b98a30ed3af208e506bb562",
+    "bytes": 1066048661,
+    "model_tensor_sha256": "6a514fa58bec1053051df6b6327c6b411364068e49bfc111c958cbbcd25956ba",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37476.pt",
+      "sha256": "1ae550e3b0536fad81fe500b555575e940373f35ddf990bb202dce12ebab95cf",
+      "version": 37476
+    },
+    "si_stats": null,
+    "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_exposure_lwf_s2027_20260913_r1",
+    "family": "exposure",
+    "method": "lwf",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_exposure_lwf_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "8e6651f755c81dc2c68bd8a17f9a0add9c30eed880cfafda22a1d0a11019e693",
+    "bytes": 1066037593,
+    "model_tensor_sha256": "6a514fa58bec1053051df6b6327c6b411364068e49bfc111c958cbbcd25956ba",
+    "global_step": 9050,
+    "method_state_keys": [
+      "stats"
+    ],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_exposure_mas_s2027_20260913_r1",
+    "family": "exposure",
+    "method": "mas",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_exposure_mas_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "360ff2db7541f10ace0311c1e3613ed52207e38072d189309e5a9950bd11bb29",
+    "bytes": 1066037785,
+    "model_tensor_sha256": "6a514fa58bec1053051df6b6327c6b411364068e49bfc111c958cbbcd25956ba",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "2012e24e7018bca421cc912b98f26cf0ab66b0ec2c2e6248242fae0fd7a5d9f1",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_delayed_vanilla_s2027_20260913_r1",
+    "family": "delayed",
+    "method": "vanilla",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_delayed_vanilla_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "737756b5e4455e1f9725cafda9a3d2ea22ba31a08fc4e5b44770f0ee1ee8f8c6",
+    "bytes": 1066037081,
+    "model_tensor_sha256": "19c2d3ad95958d02be72ab15a963957aeb0d9ed22a62725d73a7f8ac4f9b5058",
+    "global_step": 9050,
+    "method_state_keys": [],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "3e3984c2faf76719f16874ddc4d80c95175000ca6e8f9b38934b71057d6da0b8",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_delayed_er_s2027_20260913_r1",
+    "family": "delayed",
+    "method": "er",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_delayed_er_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "ab999b133fbabb15550fed16e4ffaa411e6f8bcc49ad70cf2b1162444eca835e",
+    "bytes": 1066042967,
+    "model_tensor_sha256": "19c2d3ad95958d02be72ab15a963957aeb0d9ed22a62725d73a7f8ac4f9b5058",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37479.pt",
+      "sha256": "8f5e1475c589c4565a3364227c8f42ef886c00ae5c5a0abb4a91c1fbcbf87a70",
+      "version": 37479
+    },
+    "si_stats": null,
+    "protocol_sha256": "3e3984c2faf76719f16874ddc4d80c95175000ca6e8f9b38934b71057d6da0b8",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_delayed_derpp_s2027_20260913_r1",
+    "family": "delayed",
+    "method": "derpp",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_delayed_derpp_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "701f67c8e2c7ca1c9533b45f119e4e55c50d059c76d83f78bcb393981880eb62",
+    "bytes": 1066048405,
+    "model_tensor_sha256": "19c2d3ad95958d02be72ab15a963957aeb0d9ed22a62725d73a7f8ac4f9b5058",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v37479.pt",
+      "sha256": "2e348aea3ec84475dc5e186d74a86157ff220969147bb631aa1aef616282876e",
+      "version": 37479
+    },
+    "si_stats": null,
+    "protocol_sha256": "3e3984c2faf76719f16874ddc4d80c95175000ca6e8f9b38934b71057d6da0b8",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_delayed_lwf_s2027_20260913_r1",
+    "family": "delayed",
+    "method": "lwf",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_delayed_lwf_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "db2c9163b892f90cb11bb07a6748703cb97543f75cb34becf7df97d30b3c9970",
+    "bytes": 1066037337,
+    "model_tensor_sha256": "19c2d3ad95958d02be72ab15a963957aeb0d9ed22a62725d73a7f8ac4f9b5058",
+    "global_step": 9050,
+    "method_state_keys": [
+      "stats"
+    ],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "3e3984c2faf76719f16874ddc4d80c95175000ca6e8f9b38934b71057d6da0b8",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "cr_delayed_mas_s2027_20260913_r1",
+    "family": "delayed",
+    "method": "mas",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_delayed_mas_s2027_20260913_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "2e0757af4233fe85fd34628902ebe61165644334e9b75e06b3493d0cf646c2d3",
+    "bytes": 1066037529,
+    "model_tensor_sha256": "19c2d3ad95958d02be72ab15a963957aeb0d9ed22a62725d73a7f8ac4f9b5058",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "fc1d981ea3ae3028c660ff943476b34f31df628ee6f8e824c562ecc47140a607",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "3e3984c2faf76719f16874ddc4d80c95175000ca6e8f9b38934b71057d6da0b8",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "shared5_vanilla_s2027_r1",
+    "family": "shared5",
+    "method": "vanilla",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/runs/shared5_vanilla_s2027_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "2299ce709d5efaa022b16021490138f2c24b5ebf427ea1ae4498ebeb8b79cc96",
+    "bytes": 1065998617,
+    "model_tensor_sha256": "4745005aabf5b9cf99282aeae067941847a211139f11b9d7088fa2224635b9db",
+    "global_step": 9050,
+    "method_state_keys": [],
+    "method_state_ref": null,
+    "si_stats": null,
+    "protocol_sha256": "717cfa642befd7cc34de85b5fa02570c47f0209a854e79dae4c4f130e663868b",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "shared5_mas_s2027_r1",
+    "family": "shared5",
+    "method": "mas",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/runs/shared5_mas_s2027_r1/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "c430f7a31d1187b26d9e6488ab4b594213a6580d5fc532cd4a1b8207587f7230",
+    "bytes": 1065999065,
+    "model_tensor_sha256": "4745005aabf5b9cf99282aeae067941847a211139f11b9d7088fa2224635b9db",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "86e1d6123b57a2fe4e926f47c585b60c1c1610d24e479831b08a094cd00e0453",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "717cfa642befd7cc34de85b5fa02570c47f0209a854e79dae4c4f130e663868b",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "T0_s2028",
+    "family": "four",
+    "method": "round3",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/mas_round3_20260923T201438Z/runs/T0_s2028/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "64cbd6509126c1641e519ada3ccfbaa10671e8221532100093ad9d94b265162b",
+    "bytes": 1066037593,
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "34578a0ba69df82d2a7d08f9cdf92842262ae6c441d6a2081edcf43958509570",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "reference_run_id": "T0_s2029",
+    "family": "four",
+    "method": "round3",
+    "system": "U",
+    "source": "all",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/mas_round3_20260923T201438Z/runs/T0_s2029/checkpoints/complete_T0.pt",
+    "checkpoint_sha256": "00ae1c090020a7782e1b2591f9eb416eeb4f38c26310ce2e06329785624b3676",
+    "bytes": 1066037529,
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "global_step": 9050,
+    "method_state_keys": [
+      "method_state",
+      "method_state_sha256"
+    ],
+    "method_state_ref": {
+      "path": "method_state_T0_v1.pt",
+      "sha256": "0fbe80e209d4c022587162f64f98ab2cce52a23cbd07a0052f2e90e67cb91d24",
+      "version": 1
+    },
+    "si_stats": null,
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "T0_s2028",
+    "state_keys": [
+      "variant",
+      "anchor",
+      "A",
+      "S",
+      "base",
+      "total",
+      "version",
+      "last_stage",
+      "round3_scale",
+      "round3_label"
+    ],
+    "SI_path_available": false,
+    "adoption": "rejected: missing true SI path; train one new common T0",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "T0_s2029",
+    "state_keys": [
+      "variant",
+      "anchor",
+      "A",
+      "S",
+      "base",
+      "total",
+      "version",
+      "last_stage",
+      "round3_scale",
+      "round3_label"
+    ],
+    "SI_path_available": false,
+    "adoption": "rejected: missing true SI path; train one new common T0",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "formal_v011_s2027_20260909_r3_vanilla",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_vanilla/checkpoints/resume_T0.pt",
+    "checkpoint_sha256": "9baa887e726e73be754cef34af8cd4814eec8faabd07ada69211cc3ff394cbce",
+    "epoch": 10,
+    "updates": 9050,
+    "historical_gpu": "1",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "formal_v011_s2027_20260909_r3_er",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_er/checkpoints/resume_T0.pt",
+    "checkpoint_sha256": "607db74c06dbe0cbcb88283599baaf1d461648030f8ec06629c90916582d3c69",
+    "epoch": 10,
+    "updates": 9050,
+    "historical_gpu": "1",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_er/checkpoints/method_state_T0_v37479.pt",
+    "method_state_keys": [
+      "memory",
+      "stats"
+    ],
+    "memory_keys": [
+      "capacity",
+      "reservoir_seed",
+      "draw_seeds",
+      "reservoir_gen_state",
+      "draw_gen_states",
+      "n_seen",
+      "seen_ids",
+      "records"
+    ],
+    "method_state_semantic_sha256": "6aaf40bcf57e8adde037f87cc05253ee7c65a7dec29e37631326371a591de415",
+    "adoption": "eligible online T0 state; on_stage_end is no-op; same model/GPU and T0 trajectory",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "formal_v011_s2027_20260909_r3_derpp",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_derpp/checkpoints/resume_T0.pt",
+    "checkpoint_sha256": "63c74e4e778500e5118ed9ef7f6ca60b1711045362bd86d9521353fd8aa7052b",
+    "epoch": 10,
+    "updates": 9050,
+    "historical_gpu": "1",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_derpp/checkpoints/method_state_T0_v37479.pt",
+    "method_state_keys": [
+      "memory",
+      "stats"
+    ],
+    "memory_keys": [
+      "capacity",
+      "reservoir_seed",
+      "draw_seeds",
+      "reservoir_gen_state",
+      "draw_gen_states",
+      "n_seen",
+      "seen_ids",
+      "records"
+    ],
+    "method_state_semantic_sha256": "b680eb9af5cf832724804622e078553b39ca6d74d11827dc74b21640c5533e15",
+    "adoption": "eligible online T0 state; on_stage_end is no-op; same model/GPU and T0 trajectory",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "formal_v011_s2027_20260909_r3_lwf",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_lwf/checkpoints/resume_T0.pt",
+    "checkpoint_sha256": "d505259a2fbdcbf8e0aab62909cbcaa7a47668e06ef857cf7f92a532fe239a9c",
+    "epoch": 10,
+    "updates": 9050,
+    "historical_gpu": "1",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "formal_v011_s2027_20260909_r3_mas",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_mas/checkpoints/resume_T0.pt",
+    "checkpoint_sha256": "86039ede62581582a9f8e9813e9fd80e7fa8de2fd6ab718b89c01bd827da1e49",
+    "epoch": 10,
+    "updates": 9050,
+    "historical_gpu": "1",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "isbi_T0_four_s2028",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "expected_model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 3926172557,
+    "checkpoint_sha256": "a40bcc4d532d4cbe9d45c884c3b8d0cc50f6d11d3ec16ca51c8c2f1763224a4f",
+    "method_state_keys": [
+      "collected_states",
+      "steps",
+      "complete"
+    ],
+    "method_state_semantic_sha256": "309ac71f97aa966625040d17d113ddde6ce026fec10095c061e5fb7d006d0a9f",
+    "capture_keys": [
+      "er",
+      "derpp",
+      "si",
+      "mir"
+    ],
+    "capture_updates": 9050,
+    "capture_complete": true,
+    "si_stats": {
+      "last_penalty": 0.0,
+      "path_steps": 9050,
+      "last_path_contribution": 0.012818742571957031,
+      "importance_sum": 829.1951856472297
+    },
+    "environment": {
+      "physical_index": 0,
+      "uuid": "@GPU0_UUID@",
+      "model": "NVIDIA RTX 4000 Ada Generation",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "logical_device": "cuda:0"
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "isbi_T0_four_s2029",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "expected_model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 4115838157,
+    "checkpoint_sha256": "12942d69a05e48333604e0c578003170975ad59a5a9c1e88edbe0a2e79a94b75",
+    "method_state_keys": [
+      "collected_states",
+      "steps",
+      "complete"
+    ],
+    "method_state_semantic_sha256": "79a03a3b413aae93b581a18e9502bb4eaca332ff98ce323d865882a835d39bb0",
+    "capture_keys": [
+      "er",
+      "derpp",
+      "si",
+      "mir"
+    ],
+    "capture_updates": 9050,
+    "capture_complete": true,
+    "si_stats": {
+      "last_penalty": 0.0,
+      "path_steps": 9050,
+      "last_path_contribution": 0.0037511546349586755,
+      "importance_sum": 811.4545123013668
+    },
+    "environment": {
+      "physical_index": 1,
+      "uuid": "@GPU1_UUID@",
+      "model": "NVIDIA RTX PRO 4500 Blackwell",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "logical_device": "cuda:0"
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "formal_v020_4stage_s2027_20260912_r1_ewc",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "expected_model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 1066037529,
+    "checkpoint_sha256": "ea7e9ff2e78c48c27d47853b292140bb0fb87ebbe455cfd7d360ad70886e4f35",
+    "method_state_keys": [
+      "consolidation",
+      "stats"
+    ],
+    "method_state_semantic_sha256": "2ea7d1066c99ebfee8f731f77ddfa1430c905bc80bf3908a3d1dc0609ac5ab05",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "1",
+      "gpu": null
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "shared5_shared_t0_s2027_r1",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/runs/shared5_shared_t0_s2027_r1/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "4745005aabf5b9cf99282aeae067941847a211139f11b9d7088fa2224635b9db",
+    "expected_model_tensor_sha256": "4745005aabf5b9cf99282aeae067941847a211139f11b9d7088fa2224635b9db",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 1776631273,
+    "checkpoint_sha256": "5479f48cf2709685f5810c1b59c5050e7315d05d64ef65406ea3bc62efae7a74",
+    "method_state_keys": [
+      "collected_states",
+      "complete"
+    ],
+    "method_state_semantic_sha256": "6db3ff831e9472c4cb0cf10fbf48f0ba296cb94fe7b77ce531b075397e8105c7",
+    "vanilla_state_semantic_sha256": "88e07220b5a78782941d9ea32bfe056b1e7323c0c312465baed2126864afd6ec",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "1",
+      "gpu": null
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "uvs_four_vanilla_native_2d_20260919_r1",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_vanilla_native_2d_20260919_r1/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "expected_model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 1025100932,
+    "checkpoint_sha256": "002aa941744023822de06f67ae4a77bd897454cd1f767572f7176ceefd4e3004",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "1",
+      "gpu": "NVIDIA RTX PRO 4500 Blackwell"
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "uvs_four_mas_native_2d_20260919_r1",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_2d_20260919_r1/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "expected_model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 1708476014,
+    "checkpoint_sha256": "43511e4294e62f0fd5184def0e0373c010fa764009414e9242ba76e75f84be0f",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "1",
+      "gpu": "NVIDIA RTX PRO 4500 Blackwell"
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "uvs_four_mas_native_3d_20260919_r1",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_3d_20260919_r1/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "950d9a44df74633666bb1c358823c1f77777bfcbb3c3c52677ebcc1617c3ab0e",
+    "expected_model_tensor_sha256": "950d9a44df74633666bb1c358823c1f77777bfcbb3c3c52677ebcc1617c3ab0e",
+    "status": "PASS",
+    "updates": 9050,
+    "bytes": 1769716398,
+    "checkpoint_sha256": "a534db824e20613888fa5b382d9f94ac1def97c391d08ce78a7fb381e2533c6e",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "gpu": "NVIDIA RTX 4000 Ada Generation"
+    },
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "seed": 2027,
+    "status": "PASS",
+    "source_run_id": "formal_v020_4stage_s2027_20260912_r1_mas",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "method_state_sha256": "10ef501f5c132403ee51264dadf8933306ce0e583a322b60790643ce197f712c",
+    "method_state_file": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/method_state_T0_v1.pt",
+    "importance_estimator": "mas_omega",
+    "importance_samples": 37479,
+    "consolidation_complete": true,
+    "updates": 9050,
+    "epoch": 10,
+    "method": "mas",
+    "source_lambda": 1.0,
+    "state_restore_exact": true,
+    "GPU": {
+      "physical_index": 1,
+      "uuid": "@GPU1_UUID@",
+      "model": "NVIDIA RTX PRO 4500 Blackwell",
+      "historical_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/evidence/REVISION_T0_AUDIT.json",
+      "CUDA_VISIBLE_DEVICES": "1"
+    },
+    "files": {
+      "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt": {
+        "bytes": 1066037465,
+        "sha256": "92e0fe465a4019919533c3dcb86cacb732c2ad0016af2153971facf6945f7188"
+      },
+      "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/method_state_T0_v1.pt": {
+        "bytes": 710656335,
+        "sha256": "49dc7cfcc13b4a5dea3d7f513e3493caecd4bcc8c5c18cb215b19a765c6d4ac8"
+      }
+    },
+    "code_sha256": {
+      "src/remcil/methods/mas.py": "0babb48c2878f2304ac37c42ba85d197b0e5fc8eb5a59942bedc0e9cb6d844a9",
+      "src/remcil/training/runner.py": "cccc75879d64e70e0640c8b8542f8b3fcb28d2c302848314eaf3f75cbbaca13d",
+      "src/remcil/training/checkpoint.py": "7cf77b77d48087489dbb2456ca825942dd04e8fc46d04a5a30cf2aeb6506c102",
+      "src/remcil/regularization/estimate.py": "a82f5608181d6f2e1555ef63be6b45e94244cb9bbbbeb8e1c2308045fda7ce6e"
+    },
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "data_manifest_sha256": {
+      "ctrate_t0_dev": "c440e910595a43aa6eab1edd33b929100e27dcdc51ca7e8cfc5009fcf508bc37",
+      "ctrate_t0_train": "2ef1c02577d55350fab093de3303cf6ff77f7438c59e76c960c18783a6013c89",
+      "ctrate_t1_dev": "60483c4699066191c51cf2c57a718c0b0bd3aa8f636fff29fb876877c53adce4",
+      "ctrate_t1_train": "53dd12232b4778e694c03fd605505b56589b8a6516a4547834daed465be99feb",
+      "ctrate_t2_dev": "87e1cafb9b9cdc01b776fb4130afee1b3f37a83dd4b9efa2a981474c99c68bb7",
+      "ctrate_t2_train": "0e6a8a85abfba10ee38060782cb6e7c5eb891eb1102faaf35d936094e1ee809d",
+      "ctrate_t3_dev": "3c719ad99a19bd4c38ba6e890db0432c9d099f99f6f7a1d0f7849fd0a397fadc",
+      "ctrate_t3_train": "4218ec71aa06d5eaa50eda8cc68a87c35d11703628ffba4cd8d9f13bfe507694",
+      "ctrate_test": "35569453042a46da33647ca9e25da8b5a05881d289b03996e3b029625350daaf",
+      "mimic_expert_test": "72f0463e3fbe118e9f65d11b988538c366b5521160a4e5537321c6e7e111ef68",
+      "mimic_silver_test": "28f535358db086e4bb65aec301f1e620d458cd8f3125358b1839daa6538d79ca",
+      "mimic_t0_dev": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+      "mimic_t0_train": "65dc94c084c6029879e74aed9dc49a5201dad91298b3179f47ea21da2d2c148a",
+      "mimic_t1_dev": "3e5361c3046b0bce3adf45bb7233971b0c135c4ee995d6e29f1451659c636637",
+      "mimic_t1_train": "684b700c041ec7d46a39451101cd806e408f060e6221fd45f054ae20a43a89fc",
+      "mimic_t2_dev": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+      "mimic_t2_train": "e8712799b8e39f2ecdb7c826c1fbe3d8ce10c856a3e3d6db03c4ddafa414dd82",
+      "mimic_t3_dev": "df51d88d4e3474164b79d66a57f5a4ef55dece87f695a1a848109dacc5ede827",
+      "mimic_t3_train": "d919bf1edfe299aa9f52f64bbc0cc55b3fc205fa3987007e8c632b8c4d420f5a"
+    },
+    "Omega_reestimated": false,
+    "Omega_scaled": false,
+    "checkpoint_sha256": "92e0fe465a4019919533c3dcb86cacb732c2ad0016af2153971facf6945f7188",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "seed": 2028,
+    "status": "PASS",
+    "source_run_id": "isbi_four_U_mas_all_s2028",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "method_state_sha256": "b8f2e2ae1900b92af55f0068e84fb8e6e13261f16de7076b464346c7a2237e2c",
+    "method_state_file": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/method_state_T0_v1.pt",
+    "importance_estimator": "mas_omega",
+    "importance_samples": 37479,
+    "consolidation_complete": true,
+    "updates": 9050,
+    "epoch": 10,
+    "method": "mas",
+    "source_lambda": 1.0,
+    "state_restore_exact": true,
+    "GPU": {
+      "physical_index": 0,
+      "uuid": "@GPU0_UUID@",
+      "model": "NVIDIA RTX 4000 Ada Generation",
+      "CUDA_VISIBLE_DEVICES": "0",
+      "logical_device": "cuda:0"
+    },
+    "files": {
+      "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt": {
+        "bytes": 1066037465,
+        "sha256": "39fd367e289a90f690946b5b0ea38938af90eefcdd702bcec8521435f6593fa5"
+      },
+      "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/method_state_T0_v1.pt": {
+        "bytes": 710656335,
+        "sha256": "f4c2ebdee22c69e6758d10ba3062b4a377e67d1904a96c2e2e0bce4390fed5cc"
+      }
+    },
+    "code_sha256": {
+      "src/remcil/methods/mas.py": "0babb48c2878f2304ac37c42ba85d197b0e5fc8eb5a59942bedc0e9cb6d844a9",
+      "src/remcil/training/runner.py": "cccc75879d64e70e0640c8b8542f8b3fcb28d2c302848314eaf3f75cbbaca13d",
+      "src/remcil/training/checkpoint.py": "7cf77b77d48087489dbb2456ca825942dd04e8fc46d04a5a30cf2aeb6506c102",
+      "src/remcil/regularization/estimate.py": "a82f5608181d6f2e1555ef63be6b45e94244cb9bbbbeb8e1c2308045fda7ce6e"
+    },
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "data_manifest_sha256": {
+      "ctrate_t0_dev": "c440e910595a43aa6eab1edd33b929100e27dcdc51ca7e8cfc5009fcf508bc37",
+      "ctrate_t0_train": "2ef1c02577d55350fab093de3303cf6ff77f7438c59e76c960c18783a6013c89",
+      "ctrate_t1_dev": "60483c4699066191c51cf2c57a718c0b0bd3aa8f636fff29fb876877c53adce4",
+      "ctrate_t1_train": "53dd12232b4778e694c03fd605505b56589b8a6516a4547834daed465be99feb",
+      "ctrate_t2_dev": "87e1cafb9b9cdc01b776fb4130afee1b3f37a83dd4b9efa2a981474c99c68bb7",
+      "ctrate_t2_train": "0e6a8a85abfba10ee38060782cb6e7c5eb891eb1102faaf35d936094e1ee809d",
+      "ctrate_t3_dev": "3c719ad99a19bd4c38ba6e890db0432c9d099f99f6f7a1d0f7849fd0a397fadc",
+      "ctrate_t3_train": "4218ec71aa06d5eaa50eda8cc68a87c35d11703628ffba4cd8d9f13bfe507694",
+      "ctrate_test": "35569453042a46da33647ca9e25da8b5a05881d289b03996e3b029625350daaf",
+      "mimic_expert_test": "72f0463e3fbe118e9f65d11b988538c366b5521160a4e5537321c6e7e111ef68",
+      "mimic_silver_test": "28f535358db086e4bb65aec301f1e620d458cd8f3125358b1839daa6538d79ca",
+      "mimic_t0_dev": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+      "mimic_t0_train": "65dc94c084c6029879e74aed9dc49a5201dad91298b3179f47ea21da2d2c148a",
+      "mimic_t1_dev": "3e5361c3046b0bce3adf45bb7233971b0c135c4ee995d6e29f1451659c636637",
+      "mimic_t1_train": "684b700c041ec7d46a39451101cd806e408f060e6221fd45f054ae20a43a89fc",
+      "mimic_t2_dev": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+      "mimic_t2_train": "e8712799b8e39f2ecdb7c826c1fbe3d8ce10c856a3e3d6db03c4ddafa414dd82",
+      "mimic_t3_dev": "df51d88d4e3474164b79d66a57f5a4ef55dece87f695a1a848109dacc5ede827",
+      "mimic_t3_train": "d919bf1edfe299aa9f52f64bbc0cc55b3fc205fa3987007e8c632b8c4d420f5a"
+    },
+    "Omega_reestimated": false,
+    "Omega_scaled": false,
+    "checkpoint_sha256": "39fd367e289a90f690946b5b0ea38938af90eefcdd702bcec8521435f6593fa5",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "seed": 2029,
+    "status": "PASS",
+    "source_run_id": "isbi_four_U_mas_all_s2029",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "method_state_sha256": "71a665e0d881fb751d75029d9f517d56afd2f14a0c060c702f65197150bba9b9",
+    "method_state_file": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/method_state_T0_v1.pt",
+    "importance_estimator": "mas_omega",
+    "importance_samples": 37479,
+    "consolidation_complete": true,
+    "updates": 9050,
+    "epoch": 10,
+    "method": "mas",
+    "source_lambda": 1.0,
+    "state_restore_exact": true,
+    "GPU": {
+      "physical_index": 1,
+      "uuid": "@GPU1_UUID@",
+      "model": "NVIDIA RTX PRO 4500 Blackwell",
+      "CUDA_VISIBLE_DEVICES": "1",
+      "logical_device": "cuda:0"
+    },
+    "files": {
+      "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt": {
+        "bytes": 1066037401,
+        "sha256": "7b43cf60fc79f2d36734a71015fe9ec043984cb3fa0affb2b659d880c215b164"
+      },
+      "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/method_state_T0_v1.pt": {
+        "bytes": 710656335,
+        "sha256": "6977dde1beb60f22792b88ff841dd89e1ffdb435d4a40565def890b4b6a785b4"
+      }
+    },
+    "code_sha256": {
+      "src/remcil/methods/mas.py": "0babb48c2878f2304ac37c42ba85d197b0e5fc8eb5a59942bedc0e9cb6d844a9",
+      "src/remcil/training/runner.py": "cccc75879d64e70e0640c8b8542f8b3fcb28d2c302848314eaf3f75cbbaca13d",
+      "src/remcil/training/checkpoint.py": "7cf77b77d48087489dbb2456ca825942dd04e8fc46d04a5a30cf2aeb6506c102",
+      "src/remcil/regularization/estimate.py": "a82f5608181d6f2e1555ef63be6b45e94244cb9bbbbeb8e1c2308045fda7ce6e"
+    },
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "data_manifest_sha256": {
+      "ctrate_t0_dev": "c440e910595a43aa6eab1edd33b929100e27dcdc51ca7e8cfc5009fcf508bc37",
+      "ctrate_t0_train": "2ef1c02577d55350fab093de3303cf6ff77f7438c59e76c960c18783a6013c89",
+      "ctrate_t1_dev": "60483c4699066191c51cf2c57a718c0b0bd3aa8f636fff29fb876877c53adce4",
+      "ctrate_t1_train": "53dd12232b4778e694c03fd605505b56589b8a6516a4547834daed465be99feb",
+      "ctrate_t2_dev": "87e1cafb9b9cdc01b776fb4130afee1b3f37a83dd4b9efa2a981474c99c68bb7",
+      "ctrate_t2_train": "0e6a8a85abfba10ee38060782cb6e7c5eb891eb1102faaf35d936094e1ee809d",
+      "ctrate_t3_dev": "3c719ad99a19bd4c38ba6e890db0432c9d099f99f6f7a1d0f7849fd0a397fadc",
+      "ctrate_t3_train": "4218ec71aa06d5eaa50eda8cc68a87c35d11703628ffba4cd8d9f13bfe507694",
+      "ctrate_test": "35569453042a46da33647ca9e25da8b5a05881d289b03996e3b029625350daaf",
+      "mimic_expert_test": "72f0463e3fbe118e9f65d11b988538c366b5521160a4e5537321c6e7e111ef68",
+      "mimic_silver_test": "28f535358db086e4bb65aec301f1e620d458cd8f3125358b1839daa6538d79ca",
+      "mimic_t0_dev": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+      "mimic_t0_train": "65dc94c084c6029879e74aed9dc49a5201dad91298b3179f47ea21da2d2c148a",
+      "mimic_t1_dev": "3e5361c3046b0bce3adf45bb7233971b0c135c4ee995d6e29f1451659c636637",
+      "mimic_t1_train": "684b700c041ec7d46a39451101cd806e408f060e6221fd45f054ae20a43a89fc",
+      "mimic_t2_dev": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+      "mimic_t2_train": "e8712799b8e39f2ecdb7c826c1fbe3d8ce10c856a3e3d6db03c4ddafa414dd82",
+      "mimic_t3_dev": "df51d88d4e3474164b79d66a57f5a4ef55dece87f695a1a848109dacc5ede827",
+      "mimic_t3_train": "d919bf1edfe299aa9f52f64bbc0cc55b3fc205fa3987007e8c632b8c4d420f5a"
+    },
+    "Omega_reestimated": false,
+    "Omega_scaled": false,
+    "checkpoint_sha256": "7b43cf60fc79f2d36734a71015fe9ec043984cb3fa0affb2b659d880c215b164",
+    "origin": "historical audit",
+    "method_state_note": "state semantic hash differs from container byte hash; see t0_state_audit for online-state recovery"
+  },
+  {
+    "run_id": "isbi_T0_four_s2028",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_four_s2029",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_exposure_s2028",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_exposure_s2028/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_exposure_s2029",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_exposure_s2029/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_shared5_s2028",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2028/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_shared5_s2029",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2029/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_2d_s2028",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_3d_s2028",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_2d_s2029",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_3d_s2029",
+    "origin": "new common T0",
+    "checkpoint": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/checkpoints/complete_T0.pt",
+    "status": "COMPLETED",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "planned_updates": 9050
+  },
+  {
+    "run_id": "isbi_T0_four_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_T0_four_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_T0_exposure_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "a4ea1c782a4c20e0f5ec3d2ba62b906d241309cdff669cc1087aa06e35366a79",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_exposure_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_exposure_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_T0_exposure_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "d06550ad64f901fcf5b7b46889d23f1bc4ee2fd8527a51b24164681d076c4216",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_exposure_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_exposure_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_T0_shared5_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "17093cc71d1db1514cc045a471ca7446b7fba22100aec83e2583a63b1bc09cd0",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_T0_shared5_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6a1204053df5852790175162adf3bacedc2df15f6e3607165c05cb7c6c758bcb",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_vanilla_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_vanilla_all_s2027/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_vanilla_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_vanilla_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "boundary",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_vanilla_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_vanilla_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_vanilla_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "boundary",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_vanilla_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_vanilla_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_ewc_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_ewc_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_si_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_si_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_lwf_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_lwf_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_er_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_er_all_s2027/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_er_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_er_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_er_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_er_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_er_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_er_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_er_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_derpp_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_derpp_all_s2027/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_derpp_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_derpp_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_derpp_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_derpp_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_derpp_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_derpp_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_derpp_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_agem_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "state_mode": "boundary",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_agem_all_s2027/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_agem_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_agem_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_agem_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_agem_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_agem_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_agem_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_agem_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mir_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mir_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mir_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mir_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "collected",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mir_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mir_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rclp_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rclp_all_s2027/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rclp_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rclp_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rclp_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rclp_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rclp_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rclp_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rclp_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rebll_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "c8d145d8b1960c0e6d5deda583af9327c7aaecf30eaed327419c56fe29ea0df3",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rebll_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rebll_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rebll_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "87abaf1ac679cb9b4fddb25e373e585189c205e29be518b780d96cc6339336b4",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rebll_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rebll_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rldam_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "e74daf7637a5df37470f6fce24a03ba475a07a0782713231d1c2e3ad29cb7751",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rldam_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rldam_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_rldam_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "45fb48114a32a85130b42f35418208458884705a1c2612dc5d42a9407de85cd2",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rldam_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_rldam_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_three_U_lwf_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_lwf_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_lwf_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_three_U_lwf_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_lwf_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_lwf_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_three_U_mas_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_mas_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_three_U_mas_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_mas_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_exposure_U_lwf_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "a4ea1c782a4c20e0f5ec3d2ba62b906d241309cdff669cc1087aa06e35366a79",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_lwf_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_lwf_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_exposure_U_lwf_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "d06550ad64f901fcf5b7b46889d23f1bc4ee2fd8527a51b24164681d076c4216",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_lwf_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_lwf_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_exposure_U_mas_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "a4ea1c782a4c20e0f5ec3d2ba62b906d241309cdff669cc1087aa06e35366a79",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_mas_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_exposure_U_mas_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "d06550ad64f901fcf5b7b46889d23f1bc4ee2fd8527a51b24164681d076c4216",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_exposure_U_mas_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_shared5_U_mas_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "17093cc71d1db1514cc045a471ca7446b7fba22100aec83e2583a63b1bc09cd0",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_shared5_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_shared5_U_mas_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_shared5_U_mas_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6a1204053df5852790175162adf3bacedc2df15f6e3607165c05cb7c6c758bcb",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_shared5_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_shared5_U_mas_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_vanilla_native_2d_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "cc4ab28b61b925d0df9f013805537eab2b0524da486f3db5dd08f79e68ca00b3",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_2d_20260919_r1/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_2d_20260919_r1/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_2d_s2027/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_2d_s2027/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_vanilla_native_3d_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "950d9a44df74633666bb1c358823c1f77777bfcbb3c3c52677ebcc1617c3ab0e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_3d_s2027/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_3d_s2027/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_2d_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "49962846f9235cea89b97bcf708161fdd1915728d56f43b75d662fb55b0b6424",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_vanilla_native_2d_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "49962846f9235cea89b97bcf708161fdd1915728d56f43b75d662fb55b0b6424",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_2d_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_2d_s2028/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_mas_native_2d_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "49962846f9235cea89b97bcf708161fdd1915728d56f43b75d662fb55b0b6424",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2028/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_2d_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_2d_s2028/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_3d_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "be4cb1374a09ebc20254fd47838c5353e5f932789218ac2feead07d1418b6201",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_vanilla_native_3d_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "be4cb1374a09ebc20254fd47838c5353e5f932789218ac2feead07d1418b6201",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_3d_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_3d_s2028/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_mas_native_3d_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "be4cb1374a09ebc20254fd47838c5353e5f932789218ac2feead07d1418b6201",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2028/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_3d_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_3d_s2028/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_2d_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "35ed5c3085ab29d0c853a2be74bb555d7f8198cba1cf9d0107384da8adc25945",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_vanilla_native_2d_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "35ed5c3085ab29d0c853a2be74bb555d7f8198cba1cf9d0107384da8adc25945",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_2d_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_2d_s2029/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_mas_native_2d_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "35ed5c3085ab29d0c853a2be74bb555d7f8198cba1cf9d0107384da8adc25945",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_2d_s2029/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_2d_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_2d_s2029/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_T0_sfull_native_3d_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "ef0072884b5a6d1ac93aeb3e02cb58db313efe261bbce0f502f163bbfda6ed4e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": null,
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": null,
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_vanilla_native_3d_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "ef0072884b5a6d1ac93aeb3e02cb58db313efe261bbce0f502f163bbfda6ed4e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_3d_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_vanilla_native_3d_s2029/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_Sfull_mas_native_3d_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "ef0072884b5a6d1ac93aeb3e02cb58db313efe261bbce0f502f163bbfda6ed4e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_sfull_native_3d_s2029/checkpoints/complete_T0.pt",
+    "state_mode": null,
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_3d_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_Sfull_mas_native_3d_s2029/resources/T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_ewc_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2027/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_lambda_0p5_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p5_all_s2027/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p5_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_lambda_0p5_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p5_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p5_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_lambda_0p5_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p5_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p5_all_s2029/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_lambda_0p25_all_s2027",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "model_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_mas/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p25_all_s2027/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p25_all_s2027/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_lambda_0p25_all_s2028",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "724be1c0baecfe6a0c3591f24046ab629612c649a967f858578600cc4cabd81e",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2028/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 0,
+    "gpu_uuid": "@GPU0_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p25_all_s2028/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p25_all_s2028/reports/stage_T0.json"
+  },
+  {
+    "run_id": "isbi_four_U_mas_lambda_0p25_all_s2029",
+    "origin": "runtime adoption and actual stage report",
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "model_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "method_state_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_all_s2029/checkpoints/complete_T0.pt",
+    "state_mode": "same_method_complete",
+    "gpu": 1,
+    "gpu_uuid": "@GPU1_UUID@",
+    "adoption_evidence": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p25_all_s2029/t0_adoption.json",
+    "stage_report": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_mas_lambda_0p25_all_s2029/reports/stage_T0.json"
+  }
+]

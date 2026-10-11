@@ -1,0 +1,66 @@
+[
+  {
+    "file": "audit_workspace__ctrate_patient_fold_assignment.csv.gz",
+    "source": "native_3d",
+    "id_column": "patient_id",
+    "original": "audit_workspace/wp4/ctrate_patient_fold_assignment.csv",
+    "rows": 20000,
+    "original_sha256": "00118972b3b9f0e9f8c9be750c45124d25110011bea58cc0bb92a963fffeb741"
+  },
+  {
+    "file": "audit_workspace__mimic_patient_stage_assignment.csv.gz",
+    "source": "native_2d",
+    "id_column": "subject_id",
+    "original": "audit_workspace/wp4/mimic_patient_stage_assignment.csv",
+    "rows": 63169,
+    "original_sha256": "c1da300e6cee53d81e5841ae1187bb6d708cd62464012309a8be99f8d8b10e33"
+  },
+  {
+    "file": "benchmark_v0.3.0_exposure__ctrate_patient_fold_assignment.csv.gz",
+    "source": "native_3d",
+    "id_column": "patient_id",
+    "original": "data/benchmark_v0.3.0_exposure/assignments/ctrate_patient_fold_assignment.csv",
+    "rows": 20000,
+    "original_sha256": "629d487490c916608e280449c51840443c73fe2bac954fe4b3d6bce896b6c982"
+  },
+  {
+    "file": "benchmark_v0.3.0_exposure__mimic_patient_stage_assignment.csv.gz",
+    "source": "native_2d",
+    "id_column": "patient_id",
+    "original": "data/benchmark_v0.3.0_exposure/assignments/mimic_patient_stage_assignment.csv",
+    "rows": 63169,
+    "original_sha256": "54eed64c21ad79db6f7862f2c6963783ceae8880e7940e96eda7cbfe054baa4f"
+  },
+  {
+    "file": "benchmark_v0.3.0_delayed__ctrate_patient_fold_assignment.csv.gz",
+    "source": "native_3d",
+    "id_column": "patient_id",
+    "original": "data/benchmark_v0.3.0_delayed/assignments/ctrate_patient_fold_assignment.csv",
+    "rows": 20000,
+    "original_sha256": "629d487490c916608e280449c51840443c73fe2bac954fe4b3d6bce896b6c982"
+  },
+  {
+    "file": "benchmark_v0.3.0_delayed__mimic_patient_stage_assignment.csv.gz",
+    "source": "native_2d",
+    "id_column": "patient_id",
+    "original": "data/benchmark_v0.3.0_delayed/assignments/mimic_patient_stage_assignment.csv",
+    "rows": 63169,
+    "original_sha256": "54eed64c21ad79db6f7862f2c6963783ceae8880e7940e96eda7cbfe054baa4f"
+  },
+  {
+    "file": "benchmark_v0.2.0__ctrate_patient_fold_assignment.csv.gz",
+    "source": "native_3d",
+    "id_column": "patient_id",
+    "original": "data/benchmark_v0.2.0/assignments/ctrate_patient_fold_assignment.csv",
+    "rows": 20000,
+    "original_sha256": "629d487490c916608e280449c51840443c73fe2bac954fe4b3d6bce896b6c982"
+  },
+  {
+    "file": "benchmark_v0.2.0__mimic_patient_stage_assignment.csv.gz",
+    "source": "native_2d",
+    "id_column": "patient_id",
+    "original": "data/benchmark_v0.2.0/assignments/mimic_patient_stage_assignment.csv",
+    "rows": 63169,
+    "original_sha256": "54eed64c21ad79db6f7862f2c6963783ceae8880e7940e96eda7cbfe054baa4f"
+  }
+]

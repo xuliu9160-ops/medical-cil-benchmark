@@ -1,0 +1,186 @@
+{
+  "status": "DEFINITION_RESOLVED",
+  "utc": "2026-10-10T01:10:32.985979+00:00",
+  "commit": "eb848581b556bb900297ec87e772158293c8d6e3",
+  "commit_date": "2026-07-31T05:16:38Z",
+  "discovery": "此前检索未定位，本次找到；不是作者刚刚发布",
+  "license": "Apache-2.0",
+  "previous_gap_source": "/data/liujiax/midl_new_methods/20261008T052000Z/evidence/p2l_spec_review.json",
+  "resolved_formula": "a=x+Attention(LN1(x)); y=a+(MLP(LN2(a))+0.1*Up(Dropout(ReLU(Down(a)),p=.1)))",
+  "missing_author_config": "configs/ca_p2l_21k_withoutLanguage.yaml",
+  "unresolved_core_definitions": [],
+  "scope_limit": "原论文机制＋作者CA实现对齐＋本benchmark公共配方适配；缺失无语言配置的完整原生运行未复现",
+  "decisions": [
+    {
+      "item": "CA输入/残差",
+      "previous": "原型 a+MLP(LN2(a))+CA(LN2(a)); 论文III-D正文 MLP(a) 略去LN细节，Fig3图示共用LN输出",
+      "decision": "a=x+Attention(LN1(x)); y=a+(MLP(LN2(a))+CA(a)); CA内部不再加residual",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/vit_adapter_21k.py:163-186; author/models/ca_p2l/clip/model_adapter.py:224-241",
+      "project": "code/new_methods.py:p2l_block",
+      "note": "DINO backbone dropout/drop_path均0；沿原MHA/MLP，无CLIP QuickGELU"
+    },
+    {
+      "item": "CA分支缩放",
+      "previous": "1.0",
+      "decision": "0.1",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/ca_model.py:24-31",
+      "project": "code/new_methods.py:AuthorAlignedCA",
+      "note": "核实际配置而非Adapter默认值"
+    },
+    {
+      "item": "CA分支dropout",
+      "previous": "0",
+      "decision": "ReLU后dropout=0.1，上投影前",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/vit_adapter_21k.py:151-157,77-89",
+      "project": "code/new_methods.py:AuthorAlignedCA",
+      "note": ""
+    },
+    {
+      "item": "CA额外LayerNorm",
+      "previous": "未显式区分",
+      "decision": "none",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/ca_model.py:26",
+      "project": "code/new_methods.py:AuthorAlignedCA",
+      "note": ""
+    },
+    {
+      "item": "CA down初始化",
+      "previous": "Kaiming Normal/ReLU",
+      "decision": "Kaiming Uniform(a=sqrt(5))",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/vit_adapter_21k.py:61-67",
+      "project": "code/new_methods.py:AuthorAlignedCA",
+      "note": ""
+    },
+    {
+      "item": "CA up及bias",
+      "previous": "up/两bias为0",
+      "decision": "up weight=0；down/up bias=0",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/vit_adapter_21k.py:61-67",
+      "project": "code/new_methods.py:AuthorAlignedCA",
+      "note": ""
+    },
+    {
+      "item": "CA范围/宽度",
+      "previous": "后9层，64",
+      "decision": "一基4–12，零基3–11，9×64瓶颈",
+      "evidence_category": "论文定义＋作者调用",
+      "source": "sources/p2l.html III-D/IV-A; author/README.md num_adapter_layers=9; author/models/ca_model/vit_adapter_21k.py:151",
+      "project": "code/new_methods.py:PreparedMethod.__init__",
+      "note": ""
+    },
+    {
+      "item": "视觉prompt",
+      "previous": "每类一个d维向量",
+      "decision": "每个已学类一个768维视觉prompt；绝非4个/类",
+      "evidence_category": "论文定义",
+      "source": "sources/p2l.html III-C",
+      "project": "code/new_methods.py:PreparedMethod.start_stage/forward",
+      "note": ""
+    },
+    {
+      "item": "插入层与次序",
+      "previous": "block6之前（零基）",
+      "decision": "第6个block执行完后，进入零基6之前 [all_seen_prompts,CLS,patches]",
+      "evidence_category": "论文定义",
+      "source": "sources/p2l.html III-C equation",
+      "project": "code/new_methods.py:PreparedMethod.forward",
+      "note": "论文公式prompt在前；作者语言路径放在CLS后，未引入语言路径；无新位置编码/类间mask"
+    },
+    {
+      "item": "独立疾病head",
+      "previous": "独立Linear(d,1)",
+      "decision": "每类prompt输出接相应独立w_i,b_i；无跨类head混合",
+      "evidence_category": "论文定义",
+      "source": "sources/p2l.html III-C FFN classifiers",
+      "project": "code/new_methods.py:ClassHeads.forward",
+      "note": ""
+    },
+    {
+      "item": "随机视觉prompt初始化",
+      "previous": "Normal(0,.02)",
+      "decision": "保持Normal(0,.02)，方法独立CPU RNG；作者无语言可运行配置未给细节",
+      "evidence_category": "文献缺省/披露惯例",
+      "source": "R/W原型已披露；不冒认作者确认",
+      "project": "code/new_methods.py:PreparedMethod.start_stage",
+      "note": ""
+    },
+    {
+      "item": "head初始化",
+      "previous": "torch Linear默认",
+      "decision": "保持torch Linear(d,1)默认初始化、按类隔离RNG",
+      "evidence_category": "文献缺省/披露惯例",
+      "source": "R/W原型已披露；不冒认作者确认",
+      "project": "code/new_methods.py:ClassHeads.expand",
+      "note": ""
+    },
+    {
+      "item": "旧参数冻结",
+      "previous": "requires_grad白名单/独立head",
+      "decision": "T0 CA/current prompts/heads；T1+仅新prompt/head，旧参数不进AdamW",
+      "evidence_category": "论文定义＋公共benchmark覆盖",
+      "source": "sources/p2l.html III-C/D; author/engine.py later-stage WD=0仅作来源",
+      "project": "code/new_methods.py:PreparedMethod.start_stage/parameter_groups",
+      "note": "固定参数仍允许联合attention使旧logit变化；冻结CA的dropout仍按训练模式"
+    },
+    {
+      "item": "ASL",
+      "previous": "gamma+=0,gamma-=4,clip=.05,focal detach",
+      "decision": "保持原冻结ASL，合法元素mean、非法target先sanitize",
+      "evidence_category": "论文定义＋原冻结公开适配",
+      "source": "sources/p2l.html III-E; mainline_snapshot/public_recipe.json",
+      "project": "code/new_methods.py:asl_elements/source_loss",
+      "note": "无蒸馏/额外辅助目标"
+    },
+    {
+      "item": "无语言作者配置",
+      "previous": "此前未定位作者实现",
+      "decision": "固定commit缺README引用配置；use_text_feature=False分支没有随机视觉prompt基线",
+      "evidence_category": "作者代码",
+      "source": "author/README.md; sources/tree.json; author/models/ca_model/ca_model.py:104-127",
+      "project": "code/new_methods.py:PreparedMethod",
+      "note": "不执行作者main/train、不跑CLIP/P2L-CA+；不声称缺失配置端到端逐位一致"
+    },
+    {
+      "item": "README prompt_length=4",
+      "previous": "可能误认视觉prompt数",
+      "decision": "文本context token数，非每类视觉prompt数",
+      "evidence_category": "作者代码",
+      "source": "author/models/ca_model/clip/prompt_learner.py:76-120",
+      "project": "code/new_methods.py:PreparedMethod",
+      "note": "现有yaml使用16且use_text_feature=True，不是本次基础P2L规格"
+    },
+    {
+      "item": "公共训练配方",
+      "previous": "W已冻结10epoch AdamW FP32",
+      "decision": "保持lr1e-4, betas(.9,.999),eps1e-8,WD .05/head0；WarmupCosine；第10epoch末",
+      "evidence_category": "公共benchmark覆盖",
+      "source": "mainline_snapshot/public_recipe.json; configs/*.json",
+      "project": "scripts/runtime.py:optimizer/train_step",
+      "note": "不用作者20epoch/Adam/原ImageNet或CLIP底座"
+    },
+    {
+      "item": "来源与监督",
+      "previous": "原四协议/合法mask",
+      "decision": "普通/Shared5 .5/.5；exposure原ExposureLoader+实际当步样本比例；eval每来源8",
+      "evidence_category": "公共benchmark覆盖",
+      "source": "mainline_snapshot/protocol_qualification.json; mainline_snapshot/analysis_plan.json",
+      "project": "scripts/runtime.py:loader/train_step/eval_stage",
+      "note": "CT保持3D原尺寸；不读dev/test做实现取舍"
+    },
+    {
+      "item": "共同encoder",
+      "previous": "同协议/seed医学DINO",
+      "decision": "只复用合格共同encoder，丢旧head及方法状态；P2L真实自身T0",
+      "evidence_category": "公共benchmark覆盖",
+      "source": "evidence/encoder_qualification.json",
+      "project": "scripts/runtime.py:create_model/enc_asset",
+      "note": "本次不引入P2L自身T0跨协议复用"
+    }
+  ]
+}

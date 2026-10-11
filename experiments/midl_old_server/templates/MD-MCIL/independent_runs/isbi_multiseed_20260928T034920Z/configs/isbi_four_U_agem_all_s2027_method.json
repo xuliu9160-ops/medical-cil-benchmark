@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "method": "agem",
+  "method_hyperparameters": {
+    "capacity": 500,
+    "replay_batch_size": 4,
+    "seed": 2027
+  }
+}

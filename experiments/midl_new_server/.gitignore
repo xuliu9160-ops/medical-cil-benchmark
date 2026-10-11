@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+run/
+outputs/
+*.pt
+*.pth
+*.parquet
+*.npy
+*.npz

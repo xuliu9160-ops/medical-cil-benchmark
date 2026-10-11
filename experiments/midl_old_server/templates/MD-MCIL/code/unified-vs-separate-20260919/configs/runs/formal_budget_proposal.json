@@ -1,0 +1,131 @@
+{
+  "status": "APPROVED_2026-09-09",
+  "run_tier": "formal",
+  "data_release": "benchmark_v0.1.1",
+  "common_training": {
+    "run_id": "ASSIGNED_AT_LAUNCH",
+    "output_dir": "@WORKSPACE@/MD-MCIL/experiments/formal",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 768,
+        "depth": 12,
+        "num_heads": 12,
+        "mlp_ratio": 4.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0
+      },
+      "tokenizer_2d": {
+        "image_size": [
+          224,
+          224
+        ],
+        "patch_size": [
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "tokenizer_3d": {
+        "volume_size": [
+          112,
+          112,
+          112
+        ],
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "head_init_seed": 2027
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 10,
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "base_data_order_seed": 2027,
+    "model_init_seed": 2027,
+    "head_init_seed": 2027,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cuda:0",
+    "save_resume_every_epoch": true
+  },
+  "checkpoint_selection": "last epoch of each stage; fixed budget, no test-driven selection",
+  "seed_set": [
+    2027
+  ],
+  "method_configs": {
+    "er": {
+      "schema_version": 1,
+      "method": "er",
+      "method_hyperparameters": {
+        "capacity": 500,
+        "replay_batch_size": 4,
+        "replay_weight": 1.0,
+        "reservoir_seed": 20270001,
+        "replay_sample_seed": 20270002
+      }
+    },
+    "lwf": {
+      "schema_version": 1,
+      "method": "lwf",
+      "method_hyperparameters": {
+        "lambda_old": 1.0,
+        "temperature": 2.0
+      }
+    },
+    "derpp": {
+      "schema_version": 1,
+      "method": "derpp",
+      "method_hyperparameters": {
+        "capacity": 500,
+        "replay_batch_size": 4,
+        "alpha": 0.5,
+        "beta": 0.5,
+        "reservoir_seed": 20270001,
+        "dark_sample_seed": 20270003,
+        "label_sample_seed": 20270002
+      }
+    },
+    "mas": {
+      "schema_version": 1,
+      "method": "mas",
+      "method_hyperparameters": {
+        "lambda_mas": 1.0
+      }
+    },
+    "vanilla": {
+      "schema_version": 1,
+      "method": "vanilla",
+      "method_hyperparameters": {}
+    },
+    "ewc": {
+      "schema_version": 1,
+      "method": "ewc",
+      "method_hyperparameters": {
+        "lambda_ewc": 1.0
+      }
+    }
+  },
+  "parameter_rule": "Approved fixed first-round values; supersedes unexecuted dev-grid requirement for seed 2027 first round. No test-based selection.",
+  "execution": "one GPU, same physical GPU for all methods; no DDP budget change",
+  "cost_estimate": "Vanilla 3-6 GPU hours including IO/evaluation after cache binding; six methods approximately 30-50 GPU hours, importance/IO uncertain; no raw conversion estimate included",
+  "basis": "DER++ NeurIPS 2020 section 4.1: fixed batch/update budgets across methods, dataset-dependent epochs. MedCoSS CVPR 2024 section 4.2: shared ViT, AdamW, warmup/cosine precedent. Exact 10 epochs and source batches 32/8 are MD-MCIL registered compute/VRAM choices, not a claimed literature optimum.",
+  "approval": "User: 全部按建议执行。 Training budget must have accepted-paper or defensible benchmark-specific basis."
+}

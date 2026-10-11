@@ -1,0 +1,83 @@
+{
+  "data": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "method": {
+    "capacity": 500,
+    "replay_batch_size": 4,
+    "seed": 2027
+  },
+  "run": {
+    "base_data_order_seed": 2027,
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "device": "cuda:0",
+    "drop_last": false,
+    "epochs_per_stage": 10,
+    "head_init_seed": 2027,
+    "min_lr_ratio": 0.1,
+    "model_config": {
+      "encoder": {
+        "attention_dropout": 0.0,
+        "depth": 12,
+        "dropout": 0.0,
+        "embed_dim": 768,
+        "mlp_ratio": 4.0,
+        "num_heads": 12
+      },
+      "head_init_seed": 2027,
+      "tokenizer_2d": {
+        "embed_dim": 768,
+        "image_size": [
+          224,
+          224
+        ],
+        "in_channels": 1,
+        "patch_size": [
+          16,
+          16
+        ]
+      },
+      "tokenizer_3d": {
+        "embed_dim": 768,
+        "in_channels": 1,
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "volume_size": [
+          112,
+          112,
+          112
+        ]
+      }
+    },
+    "model_init_seed": 2027,
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "learning_rate": 0.0001,
+      "name": "adamw",
+      "weight_decay": 0.05
+    },
+    "release_freeze": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_agem_all_s2027_freeze.json",
+    "run_id": "isbi_four_U_agem_all_s2027",
+    "run_tier": "formal",
+    "warmup_ratio": 0.1
+  }
+}

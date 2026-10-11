@@ -1,0 +1,23 @@
+{
+  "kind": "sfull",
+  "run_id": "isbi_four_Sfull_vanilla_native_3d_s2027",
+  "code": "@WORKSPACE@/MD-MCIL/code/unified-vs-separate-20260919",
+  "gpu": 0,
+  "gpu_uuid": "@GPU0_UUID@",
+  "seed": 2027,
+  "priority": 1,
+  "source": "native_3d",
+  "method": "vanilla",
+  "reference_run_id": "uvs_four_vanilla_native_3d_20260919_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_vanilla_native_3d_20260919_r1",
+  "dependencies": [],
+  "expected_updates": [
+    9050,
+    6040,
+    6040,
+    6040
+  ],
+  "config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_Sfull_vanilla_native_3d_s2027_sfull.json",
+  "t0_acquisition": "natural source-only original FT T0-T3 on GPU0; compare CT MAS T0 before T1",
+  "expected_t0_hash": "950d9a44df74633666bb1c358823c1f77777bfcbb3c3c52677ebcc1617c3ab0e"
+}

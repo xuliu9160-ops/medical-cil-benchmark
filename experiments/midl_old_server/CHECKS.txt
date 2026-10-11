@@ -1,0 +1,19 @@
+2026-10-11 basic packaging checks
+PASS Python AST parsing: 1862 files (no bytecode/cache writes)
+PASS JSON parsing: 971 files
+PASS materialize.py: rendered a separate /tmp workspace from configurable roots
+PASS CPU-only four-stage registry: Vanilla, ER, DER++, LwF, EWC, MAS
+PASS CPU-only additional registry: SI, A-GEM, MIR, RCLP, RebLL, RL-DAM also present
+PASS internal offline evaluate --help
+PASS portable run_method --describe (no model/data construction)
+PASS CheXpert pure core import and observed/unknown label parsing
+PASS one frozen CT test recipe: 3039 rows, every field and row order matches source
+PASS one patient assignment recipe: 20000 rows, every ID/fold and row order matches source (CSV newline bytes differ)
+PASS scientific source commits compared against final run catalog for seven named versioned roots; S-full catalog commit NA retained
+PASS literal project source reference checks; code/formal references resolve under their own V/V2 roots
+PASS basic prohibited artifact/credential scan (credential-pattern matches were validator regex literals)
+Included 87 manifest membership/mask/exclusion recipes and 8 hashed patient assignment tables.
+No training, model forward, GPU calls/jobs, full test suite, package install or new-environment reproduction.
+Historical execution/statistics commands in README were NOT rerun.
+Full historical frozen-identity dependencies and private input availability were NOT certified.
+SHA256SUMS covers archive members; archive membership/content checked during packaging.

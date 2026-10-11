@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "protocol_id": "synthetic_mixed_2stage_tiny",
+  "protocol_version": "0.1.0",
+  "supervision_policy": "introduced_only",
+  "sources": [
+    {
+      "name": "source_a",
+      "tensor_rank": 4,
+      "dataset": "synthetic_2d"
+    },
+    {
+      "name": "source_b",
+      "tensor_rank": 5,
+      "dataset": "synthetic_3d"
+    }
+  ],
+  "global_classes": [
+    "k0",
+    "k1",
+    "k2",
+    "k3"
+  ],
+  "stages": [
+    {
+      "name": "T0",
+      "introduced_classes": [
+        "k0",
+        "k1"
+      ],
+      "supervised_classes_by_source": {
+        "source_a": [
+          "k0"
+        ],
+        "source_b": [
+          "k0",
+          "k1"
+        ]
+      }
+    },
+    {
+      "name": "T1",
+      "introduced_classes": [
+        "k2",
+        "k3"
+      ],
+      "supervised_classes_by_source": {
+        "source_a": [
+          "k2"
+        ],
+        "source_b": [
+          "k2",
+          "k3"
+        ]
+      }
+    }
+  ],
+  "source_sampling": {
+    "anchor_source": "source_b",
+    "companion_policy": "deterministic_cycle",
+    "loss_weights": {
+      "source_a": 0.5,
+      "source_b": 0.5
+    }
+  },
+  "data_binding": {
+    "preprocessing_version": "synthetic-v0",
+    "label_version": "synthetic-v0",
+    "manifest_sha256": {}
+  }
+}

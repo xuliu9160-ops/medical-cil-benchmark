@@ -1,0 +1,36 @@
+{
+  "common_config_sha256": "56f54f929a9f68acda404d16c42c89215eb311346cd2158e3ef99e14a570df85",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.3.0_delayed/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "codex/cr-candidates-20260913",
+    "commit": "fb3799c061be0ee43897bcd88e11383eebe1977a",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/cr-candidates",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "d71bdf8ac097681bb63500c6bb75e04d3c3f8dad164c959a03d6b79b1f1cf23e",
+  "method": "derpp",
+  "method_hyperparameters": {
+    "alpha": 0.5,
+    "beta": 0.5,
+    "capacity": 500,
+    "dark_sample_seed": 20270003,
+    "label_sample_seed": 20270002,
+    "replay_batch_size": 4,
+    "reservoir_seed": 20270001
+  },
+  "protocol_sha256": "3e3984c2faf76719f16874ddc4d80c95175000ca6e8f9b38934b71057d6da0b8",
+  "run_id": "cr_delayed_derpp_s2027_20260913_r1",
+  "run_tier": "formal"
+}

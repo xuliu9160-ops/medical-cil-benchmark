@@ -1,0 +1,8 @@
+old_run_id,replacement_run_id,system_id,fixed_adoption_reason,status
+formal_v020_4stage_s2027_20260912_r1_vanilla,isbi_four_U_vanilla_all_s2027,isbi_four_U_vanilla_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED
+formal_v020_4stage_s2027_20260912_r1_er,isbi_four_U_er_all_s2027,isbi_four_U_er_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED
+formal_v020_4stage_s2027_20260912_r1_derpp,isbi_four_U_derpp_all_s2027,isbi_four_U_derpp_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED
+additional_four_agem_20260919_r1,isbi_four_U_agem_all_s2027,isbi_four_U_agem_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED
+additional_four_rclp_20260919_r1,isbi_four_U_rclp_all_s2027,isbi_four_U_rclp_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED
+uvs_four_vanilla_native_3d_20260919_r1,isbi_four_Sfull_vanilla_native_3d_s2027,isbi_four_Sfull_vanilla_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED
+ewc_strength_2,isbi_four_U_ewc_all_s2027,isbi_four_U_ewc_s2027,user increment: fixed GPU and designated common T0; unconditional adoption independent of scores,COMPLETED

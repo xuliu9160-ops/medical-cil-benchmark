@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "output": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0",
+  "previous_release": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.1.1",
+  "mimic_root": "@MIMIC_ROOT@",
+  "cache_root": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+  "supplemental_cache_root": "@CACHE_ROOT@/releases/benchmark_v0.2.0_additional",
+  "approval": "User explicitly authorized the four-stage 6/4/4/4 proposal and train-only patient redistribution on 2026-09-12.",
+  "source_input_sha256": {
+    "@WORKSPACE@/MD-MCIL/data/benchmark_v0.1.1/protocol.json": "ad716fbff1d8360742f5fe7acfd37d9473c9aff437c6e340e67c2291c9646b30",
+    "@WORKSPACE@/MD-MCIL/data/benchmark_v0.1.1/label_mapping.yaml": "6c08d1d96fd9b8d62895b3258840a7b0af52522c9dd4607dc03bbd6762c98f88",
+    "@WORKSPACE@/MD-MCIL/audit_workspace/wp4/mimic_patient_stage_assignment.csv": "c1da300e6cee53d81e5841ae1187bb6d708cd62464012309a8be99f8d8b10e33",
+    "@WORKSPACE@/MD-MCIL/audit_workspace/wp4/ctrate_patient_fold_assignment.csv": "00118972b3b9f0e9f8c9be750c45124d25110011bea58cc0bb92a963fffeb741",
+    "@WORKSPACE@/MD-MCIL/audit_workspace/wp2/mimic_jpg_absent_paths.txt": "cee238cc8352f9273c7816add31facdde674146d0f7899176a9a6872112d1043",
+    "@WORKSPACE@/MD-MCIL/audit_workspace/wp2/mimic_jpg_checksum_verify_mismatched_paths.txt": "3e90de2f685559dc1d9b36c6a448dcfd7bd392a168e9d775d645504b7a30d5c6"
+  },
+  "preprocessing_code_sha256": {
+    "@WORKSPACE@/MD-MCIL/code/four-stage/src/remcil/data/manifest_dataset.py": "30222cdc9f3bf10c80e2ef9af1f41a3a5cf458688fde88a71c4af5ccc4315146",
+    "@WORKSPACE@/MD-MCIL/code/four-stage/src/remcil/data/volume_preprocess.py": "7040be6fe2dc4698dbf7af03c10894b5294ca0c516befa5c7c572212f21c854c",
+    "@WORKSPACE@/MD-MCIL/code/four-stage/scripts/wp7_convert_ct.py": "b109225a29ad370478bceb2b7637143b9d47716aa4aa13285f2faa4ce20e23a4",
+    "@WORKSPACE@/MD-MCIL/code/four-stage/preprocessing/mimic_2d_v1.yaml": "32c8d8c17c4d23621882e9285421a88181f18c39c72b3743ecd2b44996fa1d7f"
+  }
+}

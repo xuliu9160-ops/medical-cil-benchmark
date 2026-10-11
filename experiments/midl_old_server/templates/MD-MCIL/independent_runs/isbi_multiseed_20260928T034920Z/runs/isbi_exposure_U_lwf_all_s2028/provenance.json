@@ -1,0 +1,31 @@
+{
+  "common_config_sha256": "d796e2f45cbd1a74799ca31aa2235bbfa075bb449dbbf17864a459ea61265088",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.3.0_exposure/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "codex/cr-candidates-20260913",
+    "commit": "fb3799c061be0ee43897bcd88e11383eebe1977a",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/cr-candidates",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "6ed128dc77cfb49b6aca5a375d9b1deba6ba8f7ec609d4e537a5aa0e7f803b13",
+  "method": "lwf",
+  "method_hyperparameters": {
+    "lambda_old": 1.0,
+    "temperature": 2.0
+  },
+  "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+  "run_id": "isbi_exposure_U_lwf_all_s2028",
+  "run_tier": "formal"
+}

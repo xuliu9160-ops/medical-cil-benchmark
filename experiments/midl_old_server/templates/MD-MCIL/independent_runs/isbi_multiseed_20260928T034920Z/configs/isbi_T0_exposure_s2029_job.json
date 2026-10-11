@@ -1,0 +1,43 @@
+{
+  "kind": "t0",
+  "run_id": "isbi_T0_exposure_s2029",
+  "code": "@WORKSPACE@/MD-MCIL/code/cr-candidates",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_exposure_s2029_plan.json",
+  "reference_run_id": "cr_exposure_vanilla_s2027_20260913_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/experiments/formal/cr_candidates_s2027_20260913_r1/independent_runs/cr_exposure_vanilla_s2027_20260913_r1",
+  "gpu": 1,
+  "gpu_uuid": "@GPU1_UUID@",
+  "seed": 2029,
+  "priority": 3,
+  "family": "exposure",
+  "capture_methods": {
+    "er": {
+      "schema_version": 1,
+      "method": "er",
+      "method_hyperparameters": {
+        "capacity": 500,
+        "replay_batch_size": 4,
+        "replay_sample_seed": 20290002,
+        "replay_weight": 1.0,
+        "reservoir_seed": 20290001
+      }
+    },
+    "derpp": {
+      "schema_version": 1,
+      "method": "derpp",
+      "method_hyperparameters": {
+        "alpha": 0.5,
+        "beta": 0.5,
+        "capacity": 500,
+        "dark_sample_seed": 20290003,
+        "label_sample_seed": 20290002,
+        "replay_batch_size": 4,
+        "reservoir_seed": 20290001
+      }
+    }
+  },
+  "expected_updates": [
+    9050
+  ],
+  "dependencies": []
+}

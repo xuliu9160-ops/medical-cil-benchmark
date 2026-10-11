@@ -1,0 +1,17 @@
+{
+  "id": "uvs_four_joint_native_2d_20260919_r1",
+  "initial_state_path": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/initialization/four_native_2d_joint.pt",
+  "initial_state_sha256": "be7d2616d8c19e721c8faa58f72bacf8b0093d8702c1212911e2a5e773ac8e91",
+  "initialization": "reconstructed_public_scratch_before_T0",
+  "method": "joint",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/plans/four.json",
+  "pretrained_weights": null,
+  "protocol": "four",
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_joint_native_2d_20260919_r1",
+  "seed": 2027,
+  "source": "native_2d",
+  "streams": {
+    "T3": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/plans/four_native_2d_joint.json.gz"
+  },
+  "suite": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919"
+}

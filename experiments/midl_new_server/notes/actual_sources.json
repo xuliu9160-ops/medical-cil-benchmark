@@ -1,0 +1,9 @@
+{
+  "new_methods": "/data/liujiax/midl_new_methods/20261008T052000Z",
+  "p2l": "/data/liujiax/midl_new_methods/20261008T052000Z/queue_revisions/20261010T022717Z/p2l_execution",
+  "validation": "/data/liujiax/midl_validation/20261006T052600Z",
+  "history/dino_mas": "/data/liujiax/cvpr_dino_mas/20261001T041108Z",
+  "history/pretraining": "/data/liujiax/cvpr_preparation/20260930T032705Z",
+  "history/readout": "/data/liujiax/cvpr_readout_diagnostic/20261001T015511Z",
+  "history/source_bce": "/data/liujiax/cvpr_source_bce/20261001T032749Z"
+}

@@ -1,0 +1,13 @@
+{
+  "CACHE_ROOT": "/replace/cache",
+  "MIMIC_ROOT": "/replace/mimic-cxr-jpg-2.1.0",
+  "CT_ROOT": "/replace/ct-rate-media",
+  "CHEXPERT_ROOT": "/replace/chexpert",
+  "RAD_ROOT": "/replace/rad-chestct",
+  "LICENSED_ROOT": "/replace/licensed-metadata",
+  "PYTHON": "/replace/venv/bin/python",
+  "GPU0_UUID": "GPU-replace-device-0",
+  "GPU1_UUID": "GPU-replace-device-1",
+  "CT_METADATA_ROOT": "/replace/ct-rate-metadata",
+  "SHARED_STORAGE": "/replace/shared-filesystem"
+}

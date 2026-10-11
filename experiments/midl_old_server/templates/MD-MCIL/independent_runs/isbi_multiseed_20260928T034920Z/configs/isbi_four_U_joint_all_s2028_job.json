@@ -1,0 +1,27 @@
+{
+  "family": "four",
+  "method": "joint",
+  "system": "U",
+  "source": "all",
+  "group": "A",
+  "reference_run_id": "formal_joint_four_stage_s2027_20260913_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_joint_four_stage_s2027_20260913_r1",
+  "code": "@WORKSPACE@/MD-MCIL/code/joint-references",
+  "code_commit": "65f74bae484412db0b5b886353181e8d826b2b02",
+  "historical_visible": "0",
+  "historical_gpu_name": "NVIDIA RTX 4000 Ada Generation",
+  "status": "PENDING_PREPARATION",
+  "seed": 2028,
+  "priority": 1,
+  "run_id": "isbi_four_U_joint_all_s2028",
+  "system_id": "isbi_four_U_joint_s2028",
+  "gpu": 0,
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_joint_all_s2028",
+  "kind": "joint",
+  "config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_joint_all_s2028_joint.json",
+  "dependencies": [],
+  "gpu_uuid": "@GPU0_UUID@",
+  "expected_updates": [
+    27170
+  ]
+}

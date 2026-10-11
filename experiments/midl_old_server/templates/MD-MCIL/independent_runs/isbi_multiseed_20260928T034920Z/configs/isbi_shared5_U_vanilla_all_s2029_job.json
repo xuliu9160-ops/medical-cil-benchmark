@@ -1,0 +1,35 @@
+{
+  "family": "shared5",
+  "method": "vanilla",
+  "system": "U",
+  "source": "all",
+  "group": "D",
+  "reference_run_id": "shared5_vanilla_s2027_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/runs/shared5_vanilla_s2027_r1",
+  "code": "@WORKSPACE@/MD-MCIL/code/shared5_three_stage_s2027_20260919_r1",
+  "code_commit": "8c36710e67dfbd1ac4bd5b3618138a6fca5e04c8",
+  "historical_visible": "0",
+  "historical_gpu_name": null,
+  "status": "PENDING_PREPARATION",
+  "seed": 2029,
+  "priority": 2,
+  "run_id": "isbi_shared5_U_vanilla_all_s2029",
+  "system_id": "isbi_shared5_U_vanilla_s2029",
+  "gpu": 1,
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_shared5_U_vanilla_all_s2029",
+  "kind": "cil",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_vanilla_all_s2029_plan.json",
+  "method_config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_vanilla_all_s2029_method.json",
+  "gpu_uuid": "@GPU1_UUID@",
+  "expected_updates": [
+    9050,
+    9050,
+    9050
+  ],
+  "dependencies": [
+    "isbi_T0_shared5_s2029"
+  ],
+  "t0_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_shared5_s2029/checkpoints/complete_T0.pt",
+  "t0_source_plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_shared5_s2029_plan.json",
+  "state_mode": "boundary"
+}

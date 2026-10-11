@@ -1,0 +1,34 @@
+{
+  "git_commit": "7264f7adaaef708d1795ed2e03eba7b5eae9e524",
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "common_config_sha256": "f6887c209aa35bcfe109ee3f7c1d475a50e467b347261496013767a02633f609",
+  "method_hyperparameters": {
+    "rldam": {
+      "capacity": 500,
+      "replay_batch_size": 4,
+      "seed": 2029,
+      "margin_strength": 1.0,
+      "margin_power": 0.25,
+      "wru_candidates": 200
+    }
+  },
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "readiness": "GO",
+  "budget_approval": "explicit user ISBI multiseed fixed matrix",
+  "execution": {
+    "cuda_visible_devices": "1"
+  },
+  "reference_run_id": "additional_four_rldam_20260919_r1",
+  "adapter_sha256": "bef8ad3e765c9f140aab96fbd8ec5ce1a3ff4b69c2d4e3c248c5a6cbadc7fdc7"
+}

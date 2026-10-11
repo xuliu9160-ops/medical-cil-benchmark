@@ -1,0 +1,26 @@
+[
+  {
+    "name": "adaptformer",
+    "repo": "ShoufaChen/AdaptFormer",
+    "commit": "6967d676c1a5e5a11be2e2768a6e5c604bb043ed",
+    "archive_sha256": "c47e5a155562435ba9bbbfff74875618ef69f755938fce69500f536f0bee7791"
+  },
+  {
+    "name": "l2p",
+    "repo": "google-research/l2p",
+    "commit": "dd8836e6e372df29f03d83bf3dc3a806114e9d8e",
+    "archive_sha256": "5556cc544399c8d24332889f4c14711a02b1c53e3fff3f2dee30b72c21dbb8fe"
+  },
+  {
+    "name": "multi_lane",
+    "repo": "tdemin16/multi-lane",
+    "commit": "5ee982c9298d4cfd6af471d9bb2ef3c0aad05373",
+    "archive_sha256": "dfe84ea31f6d7e51877c2661791c716aed7d888b8d783d16ce067cb8ce022d49"
+  },
+  {
+    "name": "asl",
+    "repo": "Alibaba-MIIL/ASL",
+    "commit": "8c9e0bd8d5d450cf19093363fc08aa7244ad4408",
+    "archive_sha256": "13f05d7846d711bc4dedb7eeef24eb434ea77e630d9db0446fdfa8be2d865e26"
+  }
+]

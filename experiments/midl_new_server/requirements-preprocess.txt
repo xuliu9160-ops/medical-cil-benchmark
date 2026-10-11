@@ -1,0 +1,3 @@
+# Optional raw NIfTI preparation; bound-cache training does not need these.
+nibabel>=5
+scipy>=1.12

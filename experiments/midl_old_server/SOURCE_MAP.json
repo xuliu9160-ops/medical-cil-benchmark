@@ -1,0 +1,82 @@
+[
+  {
+    "package": "MD-MCIL/code/four-stage",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/four-stage",
+    "commit": "edacd24e67434a383e7c458d9ea2dc8b0b0bde32"
+  },
+  {
+    "package": "MD-MCIL/code/formal-readiness",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/formal-readiness",
+    "commit": "0d62297e7b1554cefd8c969e68d60f779e0f0f4d"
+  },
+  {
+    "package": "MD-MCIL/code/cr-candidates",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/cr-candidates",
+    "commit": "fb3799c061be0ee43897bcd88e11383eebe1977a"
+  },
+  {
+    "package": "MD-MCIL/code/joint-references",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/joint-references",
+    "commit": "65f74bae484412db0b5b886353181e8d826b2b02"
+  },
+  {
+    "package": "MD-MCIL/code/unified-vs-separate-20260919",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/unified-vs-separate-20260919",
+    "commit": "7e4d6e91a7c2cb55fa1c2feeae7490183fa438d9"
+  },
+  {
+    "package": "MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+    "commit": "7264f7adaaef708d1795ed2e03eba7b5eae9e524"
+  },
+  {
+    "package": "MD-MCIL/code/regularizer-mechanism-20260925",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/regularizer-mechanism-20260925",
+    "commit": "a090028efa370c79714a1be1d6fe459040f67ff3"
+  },
+  {
+    "package": "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/shared5_three_stage_s2027_20260919_r1",
+    "commit": "8c36710e67dfbd1ac4bd5b3618138a6fca5e04c8"
+  },
+  {
+    "package": "MD-MCIL/code/RE-MCIL",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/RE-MCIL",
+    "commit": "c7b3915a20c660bd2657927ea4a0b4fcc98c09ad"
+  },
+  {
+    "package": "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z",
+    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  },
+  {
+    "package": "midl_validation/20261005T012001Z",
+    "original": "/mnt/cv_data/users/liujiax/midl_validation/20261005T012001Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  },
+  {
+    "package": "midl_validation_round2/20261006T142459Z",
+    "original": "/mnt/cv_data/users/liujiax/midl_validation_round2/20261006T142459Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  },
+  {
+    "package": "chexpert_test_preparation/20261006T233406Z",
+    "original": "/mnt/cv_data/users/liujiax/chexpert_test_preparation/20261006T233406Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  },
+  {
+    "package": "chexpert_test_evaluation/20261008T000517Z",
+    "original": "/mnt/cv_data/users/liujiax/chexpert_test_evaluation/20261008T000517Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  },
+  {
+    "package": "chexpert_pool20_completion/20261008T011410Z",
+    "original": "/mnt/cv_data/users/liujiax/chexpert_pool20_completion/20261008T011410Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  },
+  {
+    "package": "rad_external_evaluation/20261008T151802Z",
+    "original": "/mnt/cv_data/users/liujiax/rad_external_evaluation/20261008T151802Z",
+    "purpose": "actual historical scripts/configs; no patient outputs"
+  }
+]

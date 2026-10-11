@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "protocol_id": "md_mcil_v0.1_17class",
+  "protocol_version": "0.2.0",
+  "supervision_policy": "introduced_only",
+  "sources": [
+    {
+      "name": "native_2d",
+      "tensor_rank": 4,
+      "dataset": "mimic_cxr_jpg"
+    },
+    {
+      "name": "native_3d",
+      "tensor_rank": 5,
+      "dataset": "ct_rate"
+    }
+  ],
+  "global_classes": [
+    "Lung Opacity",
+    "Cardiomegaly",
+    "Lung Nodule",
+    "Medical Material",
+    "Pericardial Effusion",
+    "Bronchiectasis",
+    "Atelectasis",
+    "Pleural Effusion",
+    "Arterial Wall Calcification",
+    "Hiatal Hernia",
+    "Mosaic Attenuation Pattern",
+    "Interlobular Septal Thickening",
+    "Consolidation",
+    "Coronary Artery Wall Calcification",
+    "Emphysema",
+    "Pulmonary Fibrotic Sequela",
+    "Peribronchial Thickening"
+  ],
+  "stages": [
+    {
+      "name": "T0",
+      "introduced_classes": [
+        "Lung Opacity",
+        "Cardiomegaly",
+        "Lung Nodule",
+        "Medical Material",
+        "Pericardial Effusion",
+        "Bronchiectasis"
+      ],
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Lung Opacity",
+          "Cardiomegaly"
+        ],
+        "native_3d": [
+          "Lung Opacity",
+          "Cardiomegaly",
+          "Lung Nodule",
+          "Medical Material",
+          "Pericardial Effusion",
+          "Bronchiectasis"
+        ]
+      }
+    },
+    {
+      "name": "T1",
+      "introduced_classes": [
+        "Atelectasis",
+        "Pleural Effusion",
+        "Arterial Wall Calcification",
+        "Hiatal Hernia",
+        "Mosaic Attenuation Pattern",
+        "Interlobular Septal Thickening"
+      ],
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Atelectasis",
+          "Pleural Effusion"
+        ],
+        "native_3d": [
+          "Atelectasis",
+          "Pleural Effusion",
+          "Arterial Wall Calcification",
+          "Hiatal Hernia",
+          "Mosaic Attenuation Pattern",
+          "Interlobular Septal Thickening"
+        ]
+      }
+    },
+    {
+      "name": "T2",
+      "introduced_classes": [
+        "Consolidation",
+        "Coronary Artery Wall Calcification",
+        "Emphysema",
+        "Pulmonary Fibrotic Sequela",
+        "Peribronchial Thickening"
+      ],
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Consolidation"
+        ],
+        "native_3d": [
+          "Consolidation",
+          "Coronary Artery Wall Calcification",
+          "Emphysema",
+          "Pulmonary Fibrotic Sequela",
+          "Peribronchial Thickening"
+        ]
+      }
+    }
+  ],
+  "source_sampling": {
+    "anchor_source": "native_3d",
+    "companion_policy": "deterministic_cycle",
+    "loss_weights": {
+      "native_2d": 0.5,
+      "native_3d": 0.5
+    }
+  },
+  "data_binding": {
+    "preprocessing_version": "PENDING",
+    "label_version": "0.1.0",
+    "manifest_sha256": {
+      "mimic_t0_train": "33f8e496070aeea2a50bf25c26dbd606498f530d05953e565209c6db25052de9",
+      "mimic_t0_dev": "c8efda4ba143dcd7db10f990fa0c9e7d6b1f2f0c9dce9ce98186993929adba9f",
+      "mimic_t1_train": "ba6d6f34e44d42a1536af531e7d73d31802f078d16aa28f520de90f0d3ed9758",
+      "mimic_t1_dev": "cadadf55895a6bdf18d874c6243dc13c7e2560039a40e53216762b7bfa91f6b5",
+      "mimic_t2_train": "f645111240d4fc97f41eb1f9c33f815c96d0a9a83b3bf984bebf0f88643d0158",
+      "mimic_t2_dev": "0d2de769a6b3ad1ac8c5797b54a49f1ac301fb7f350579a7bb95f7267d3831d0",
+      "mimic_silver_test": "83d9e609570fbb8a0ddd0f8237509a574403276513c3850b6d6e69bd3a913f71",
+      "mimic_expert_test": "0ab8bd08422b0e79c9ebe192d2b3c50f3daa307d9225c5c660720183c15f68f7",
+      "ctrate_t0_train": "024c94541cf1bc3c4e3a1ffcfb67fcad0a3adfa9a57401d72452c150bbf1ec22",
+      "ctrate_t0_dev": "3a7d453be6ab5974741bf0a8c98794999a35c05c1ad629d1b7f511b77f64307c",
+      "ctrate_t1_train": "82b677d5c2b86888ed0bc75f17ee01a3915f9db00e5d486358955183cf396fa3",
+      "ctrate_t1_dev": "2a07be7de391b987df26decd178d23b25baf68c31a06ecba2018e7947b2a0e6e",
+      "ctrate_t2_train": "a880f22b889337d03796407b17ba51f2aa431897793fae543c6e4c372fc7a2b8",
+      "ctrate_t2_dev": "07a8ca53913c600f4cd2cd32d958d6209d5299f7ecb254563cd7f011cd300122",
+      "ctrate_test": "ae097dc87328bc1a8befe3ef1226360e444ef4291183cde028b635d863db1e5a"
+    }
+  }
+}

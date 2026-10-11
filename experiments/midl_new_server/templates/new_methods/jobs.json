@@ -1,0 +1,752 @@
+[
+  {
+    "run_id": "ordinary4_s2027_AdaptFormer64_seqFT",
+    "seed": 2027,
+    "protocol": "ordinary4",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2027_L2P",
+    "seed": 2027,
+    "protocol": "ordinary4",
+    "method": "L2P",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2027_MULTI_LANE",
+    "seed": 2027,
+    "protocol": "ordinary4",
+    "method": "MULTI_LANE",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2027_FT_matched",
+    "seed": 2027,
+    "protocol": "ordinary4",
+    "method": "FT_matched",
+    "wave": "A",
+    "depends": [
+      "ordinary4_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2027_MAS_matched_lambda1",
+    "seed": 2027,
+    "protocol": "ordinary4",
+    "method": "MAS_matched_lambda1",
+    "wave": "A",
+    "depends": [
+      "ordinary4_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2027_matched_T0",
+    "seed": 2027,
+    "protocol": "ordinary4",
+    "method": "matched_T0",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary3_s2027_AdaptFormer64_seqFT",
+    "seed": 2027,
+    "protocol": "ordinary3",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "A",
+    "depends": [
+      "ordinary4_s2027_AdaptFormer64_seqFT"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2027_L2P",
+    "seed": 2027,
+    "protocol": "ordinary3",
+    "method": "L2P",
+    "wave": "A",
+    "depends": [
+      "ordinary4_s2027_L2P"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2027_MULTI_LANE",
+    "seed": 2027,
+    "protocol": "ordinary3",
+    "method": "MULTI_LANE",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary3_s2027_FT_matched",
+    "seed": 2027,
+    "protocol": "ordinary3",
+    "method": "FT_matched",
+    "wave": "A",
+    "depends": [
+      "ordinary3_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2027_MAS_matched_lambda1",
+    "seed": 2027,
+    "protocol": "ordinary3",
+    "method": "MAS_matched_lambda1",
+    "wave": "A",
+    "depends": [
+      "ordinary3_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2027_matched_T0",
+    "seed": 2027,
+    "protocol": "ordinary3",
+    "method": "matched_T0",
+    "wave": "A",
+    "depends": [
+      "ordinary4_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2027_AdaptFormer64_seqFT",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "A",
+    "depends": [
+      "exposure4_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2027_L2P",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "L2P",
+    "wave": "A",
+    "depends": [
+      "exposure4_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2027_MULTI_LANE",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "MULTI_LANE",
+    "wave": "A",
+    "depends": [
+      "exposure4_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2027_FT_matched",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "FT_matched",
+    "wave": "A",
+    "depends": [
+      "exposure4_s2027_preadapt",
+      "exposure4_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2027_MAS_matched_lambda1",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "MAS_matched_lambda1",
+    "wave": "A",
+    "depends": [
+      "exposure4_s2027_preadapt",
+      "exposure4_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2027_preadapt",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "preadapt",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "exposure4_s2027_matched_T0",
+    "seed": 2027,
+    "protocol": "exposure4",
+    "method": "matched_T0",
+    "wave": "A",
+    "depends": [
+      "exposure4_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2027_AdaptFormer64_seqFT",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "A",
+    "depends": [
+      "shared5_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2027_L2P",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "L2P",
+    "wave": "A",
+    "depends": [
+      "shared5_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2027_MULTI_LANE",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "MULTI_LANE",
+    "wave": "A",
+    "depends": [
+      "shared5_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2027_FT_matched",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "FT_matched",
+    "wave": "A",
+    "depends": [
+      "shared5_s2027_preadapt",
+      "shared5_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "shared5_s2027_MAS_matched_lambda1",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "MAS_matched_lambda1",
+    "wave": "A",
+    "depends": [
+      "shared5_s2027_preadapt",
+      "shared5_s2027_matched_T0"
+    ]
+  },
+  {
+    "run_id": "shared5_s2027_preadapt",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "preadapt",
+    "wave": "A",
+    "depends": []
+  },
+  {
+    "run_id": "shared5_s2027_matched_T0",
+    "seed": 2027,
+    "protocol": "shared5",
+    "method": "matched_T0",
+    "wave": "A",
+    "depends": [
+      "shared5_s2027_preadapt"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2028_AdaptFormer64_seqFT",
+    "seed": 2028,
+    "protocol": "ordinary4",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2028_L2P",
+    "seed": 2028,
+    "protocol": "ordinary4",
+    "method": "L2P",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2028_MULTI_LANE",
+    "seed": 2028,
+    "protocol": "ordinary4",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2028_FT_matched",
+    "seed": 2028,
+    "protocol": "ordinary4",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2028_MAS_matched_lambda1",
+    "seed": 2028,
+    "protocol": "ordinary4",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2028_matched_T0",
+    "seed": 2028,
+    "protocol": "ordinary4",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary3_s2028_AdaptFormer64_seqFT",
+    "seed": 2028,
+    "protocol": "ordinary3",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2028_AdaptFormer64_seqFT"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2028_L2P",
+    "seed": 2028,
+    "protocol": "ordinary3",
+    "method": "L2P",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2028_L2P"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2028_MULTI_LANE",
+    "seed": 2028,
+    "protocol": "ordinary3",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary3_s2028_FT_matched",
+    "seed": 2028,
+    "protocol": "ordinary3",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "ordinary3_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2028_MAS_matched_lambda1",
+    "seed": 2028,
+    "protocol": "ordinary3",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "ordinary3_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2028_matched_T0",
+    "seed": 2028,
+    "protocol": "ordinary3",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2028_AdaptFormer64_seqFT",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2028_L2P",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "L2P",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2028_MULTI_LANE",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2028_FT_matched",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2028_preadapt",
+      "exposure4_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2028_MAS_matched_lambda1",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2028_preadapt",
+      "exposure4_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2028_preadapt",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "preadapt",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "exposure4_s2028_matched_T0",
+    "seed": 2028,
+    "protocol": "exposure4",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2028_AdaptFormer64_seqFT",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": [
+      "shared5_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2028_L2P",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "L2P",
+    "wave": "B",
+    "depends": [
+      "shared5_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2028_MULTI_LANE",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": [
+      "shared5_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2028_FT_matched",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "shared5_s2028_preadapt",
+      "shared5_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "shared5_s2028_MAS_matched_lambda1",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "shared5_s2028_preadapt",
+      "shared5_s2028_matched_T0"
+    ]
+  },
+  {
+    "run_id": "shared5_s2028_preadapt",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "preadapt",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "shared5_s2028_matched_T0",
+    "seed": 2028,
+    "protocol": "shared5",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": [
+      "shared5_s2028_preadapt"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2029_AdaptFormer64_seqFT",
+    "seed": 2029,
+    "protocol": "ordinary4",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2029_L2P",
+    "seed": 2029,
+    "protocol": "ordinary4",
+    "method": "L2P",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2029_MULTI_LANE",
+    "seed": 2029,
+    "protocol": "ordinary4",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary4_s2029_FT_matched",
+    "seed": 2029,
+    "protocol": "ordinary4",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2029_MAS_matched_lambda1",
+    "seed": 2029,
+    "protocol": "ordinary4",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary4_s2029_matched_T0",
+    "seed": 2029,
+    "protocol": "ordinary4",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary3_s2029_AdaptFormer64_seqFT",
+    "seed": 2029,
+    "protocol": "ordinary3",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2029_AdaptFormer64_seqFT"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2029_L2P",
+    "seed": 2029,
+    "protocol": "ordinary3",
+    "method": "L2P",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2029_L2P"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2029_MULTI_LANE",
+    "seed": 2029,
+    "protocol": "ordinary3",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "ordinary3_s2029_FT_matched",
+    "seed": 2029,
+    "protocol": "ordinary3",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "ordinary3_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2029_MAS_matched_lambda1",
+    "seed": 2029,
+    "protocol": "ordinary3",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "ordinary3_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "ordinary3_s2029_matched_T0",
+    "seed": 2029,
+    "protocol": "ordinary3",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": [
+      "ordinary4_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2029_AdaptFormer64_seqFT",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2029_L2P",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "L2P",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2029_MULTI_LANE",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2029_FT_matched",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2029_preadapt",
+      "exposure4_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2029_MAS_matched_lambda1",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2029_preadapt",
+      "exposure4_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "exposure4_s2029_preadapt",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "preadapt",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "exposure4_s2029_matched_T0",
+    "seed": 2029,
+    "protocol": "exposure4",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": [
+      "exposure4_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2029_AdaptFormer64_seqFT",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "AdaptFormer64_seqFT",
+    "wave": "B",
+    "depends": [
+      "shared5_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2029_L2P",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "L2P",
+    "wave": "B",
+    "depends": [
+      "shared5_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2029_MULTI_LANE",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "MULTI_LANE",
+    "wave": "B",
+    "depends": [
+      "shared5_s2029_preadapt"
+    ]
+  },
+  {
+    "run_id": "shared5_s2029_FT_matched",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "FT_matched",
+    "wave": "B",
+    "depends": [
+      "shared5_s2029_preadapt",
+      "shared5_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "shared5_s2029_MAS_matched_lambda1",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "MAS_matched_lambda1",
+    "wave": "B",
+    "depends": [
+      "shared5_s2029_preadapt",
+      "shared5_s2029_matched_T0"
+    ]
+  },
+  {
+    "run_id": "shared5_s2029_preadapt",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "preadapt",
+    "wave": "B",
+    "depends": []
+  },
+  {
+    "run_id": "shared5_s2029_matched_T0",
+    "seed": 2029,
+    "protocol": "shared5",
+    "method": "matched_T0",
+    "wave": "B",
+    "depends": [
+      "shared5_s2029_preadapt"
+    ]
+  }
+]

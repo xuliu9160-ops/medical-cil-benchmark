@@ -1,0 +1,80 @@
+{
+  "source_sha256": "b23aaeecd055db56f3a27885f092ab1944e3590b17ffe542589680e124d2909e",
+  "original_frozen_utc": "2026-10-07T22:26:22.116145+00:00",
+  "selections": [
+    {
+      "pool": 20,
+      "seed": 2027,
+      "criterion": "max_mAP",
+      "epsilon": 0.02,
+      "status": "SELECTED",
+      "key": "si_low",
+      "dev_mAP": 0.4068696138624568,
+      "dev_Fws": 0.050689396157714506,
+      "objective": "mAP",
+      "objective_value": 0.4068696138624568
+    },
+    {
+      "pool": 20,
+      "seed": 2027,
+      "criterion": "constrained",
+      "epsilon": 0.02,
+      "status": "SELECTED",
+      "key": "si",
+      "dev_mAP": 0.4004932013055313,
+      "dev_Fws": 0.00761964174316021,
+      "objective": "mAP",
+      "objective_value": 0.4004932013055313
+    },
+    {
+      "pool": 20,
+      "seed": 2028,
+      "criterion": "max_mAP",
+      "epsilon": 0.02,
+      "status": "SELECTED",
+      "key": "mas_lambda_0p25",
+      "dev_mAP": 0.41207612872439514,
+      "dev_Fws": 0.0727589850662661,
+      "objective": "mAP",
+      "objective_value": 0.41207612872439514
+    },
+    {
+      "pool": 20,
+      "seed": 2028,
+      "criterion": "constrained",
+      "epsilon": 0.02,
+      "status": "SELECTED",
+      "key": "si",
+      "dev_mAP": 0.40843032602995116,
+      "dev_Fws": 0.013151361605153733,
+      "objective": "mAP",
+      "objective_value": 0.40843032602995116
+    },
+    {
+      "pool": 20,
+      "seed": 2029,
+      "criterion": "max_mAP",
+      "epsilon": 0.02,
+      "status": "SELECTED",
+      "key": "si_low",
+      "dev_mAP": 0.40663601520181364,
+      "dev_Fws": 0.04478847059722202,
+      "objective": "mAP",
+      "objective_value": 0.40663601520181364
+    },
+    {
+      "pool": 20,
+      "seed": 2029,
+      "criterion": "constrained",
+      "epsilon": 0.02,
+      "status": "SELECTED",
+      "key": "ewc_high",
+      "dev_mAP": 0.398664361064621,
+      "dev_Fws": 0.013722256970110536,
+      "objective": "mAP",
+      "objective_value": 0.398664361064621
+    }
+  ],
+  "E_results_previously_visible": true,
+  "new_objects_chosen_only_by_prior_internal_dev": true
+}

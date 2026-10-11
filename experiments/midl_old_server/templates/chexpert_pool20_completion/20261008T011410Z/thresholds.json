@@ -1,0 +1,464 @@
+[
+  {
+    "key": "si_low",
+    "seed": 2027,
+    "class_id": 1,
+    "class_name": "Cardiomegaly",
+    "stage_locked": "T0",
+    "point": "sensitivity90",
+    "threshold": 0.47808340191841125,
+    "unit": "frontal study max",
+    "studies": 915,
+    "positive": 686,
+    "negative": 229,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "EXACT_T0_ALIAS",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/predictions/dev_T0.parquet",
+      "prediction_sha256": "9acb17978e687e24b767fbd615a4cf335cd9ec71c5c00f9ee6116091452f4dfa",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t0_dev.parquet",
+        "sha256": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+      "run_verification_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": {
+      "source_key": "si",
+      "source_seed": 2027,
+      "source_stage": "T0",
+      "source_csv_sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+      "reference_prediction_sha256": "9acb17978e687e24b767fbd615a4cf335cd9ec71c5c00f9ee6116091452f4dfa",
+      "exact_dev_predictions_targets_masks_and_ids_equal": true
+    }
+  },
+  {
+    "key": "si_low",
+    "seed": 2027,
+    "class_id": 1,
+    "class_name": "Cardiomegaly",
+    "stage_locked": "T0",
+    "point": "youden",
+    "threshold": 0.7091929912567139,
+    "unit": "frontal study max",
+    "studies": 915,
+    "positive": 686,
+    "negative": 229,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "EXACT_T0_ALIAS",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/predictions/dev_T0.parquet",
+      "prediction_sha256": "9acb17978e687e24b767fbd615a4cf335cd9ec71c5c00f9ee6116091452f4dfa",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t0_dev.parquet",
+        "sha256": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+      "run_verification_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": {
+      "source_key": "si",
+      "source_seed": 2027,
+      "source_stage": "T0",
+      "source_csv_sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+      "reference_prediction_sha256": "9acb17978e687e24b767fbd615a4cf335cd9ec71c5c00f9ee6116091452f4dfa",
+      "exact_dev_predictions_targets_masks_and_ids_equal": true
+    }
+  },
+  {
+    "key": "si_low",
+    "seed": 2027,
+    "class_id": 10,
+    "class_name": "Pleural Effusion",
+    "stage_locked": "T2",
+    "point": "sensitivity90",
+    "threshold": 0.4356514513492584,
+    "unit": "frontal study max",
+    "studies": 1205,
+    "positive": 818,
+    "negative": 387,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "ORIGINAL_INTERNAL_DEV_STUDY_MAX",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/predictions/dev_T2.parquet",
+      "prediction_sha256": "8de1fb9dffc87c428760b3a72d644185684f3db842706b3faace130e35ccc3c2",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t2_dev.parquet",
+        "sha256": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "06814ecce17845aa33cfdceaaa59690a9fef57ea94e5b2fe18d17e388872133e",
+      "run_verification_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": null
+  },
+  {
+    "key": "si_low",
+    "seed": 2027,
+    "class_id": 10,
+    "class_name": "Pleural Effusion",
+    "stage_locked": "T2",
+    "point": "youden",
+    "threshold": 0.6268836855888367,
+    "unit": "frontal study max",
+    "studies": 1205,
+    "positive": 818,
+    "negative": 387,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "ORIGINAL_INTERNAL_DEV_STUDY_MAX",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/predictions/dev_T2.parquet",
+      "prediction_sha256": "8de1fb9dffc87c428760b3a72d644185684f3db842706b3faace130e35ccc3c2",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t2_dev.parquet",
+        "sha256": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "06814ecce17845aa33cfdceaaa59690a9fef57ea94e5b2fe18d17e388872133e",
+      "run_verification_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": null
+  },
+  {
+    "key": "si_low",
+    "seed": 2029,
+    "class_id": 1,
+    "class_name": "Cardiomegaly",
+    "stage_locked": "T0",
+    "point": "sensitivity90",
+    "threshold": 0.6656375527381897,
+    "unit": "frontal study max",
+    "studies": 915,
+    "positive": 686,
+    "negative": 229,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "EXACT_T0_ALIAS",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/predictions/dev_T0.parquet",
+      "prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t0_dev.parquet",
+        "sha256": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+      "run_verification_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": {
+      "source_key": "si",
+      "source_seed": 2029,
+      "source_stage": "T0",
+      "source_csv_sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+      "reference_prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "exact_dev_predictions_targets_masks_and_ids_equal": true
+    }
+  },
+  {
+    "key": "si_low",
+    "seed": 2029,
+    "class_id": 1,
+    "class_name": "Cardiomegaly",
+    "stage_locked": "T0",
+    "point": "youden",
+    "threshold": 0.8650373220443726,
+    "unit": "frontal study max",
+    "studies": 915,
+    "positive": 686,
+    "negative": 229,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "EXACT_T0_ALIAS",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/predictions/dev_T0.parquet",
+      "prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t0_dev.parquet",
+        "sha256": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+      "run_verification_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": {
+      "source_key": "si",
+      "source_seed": 2029,
+      "source_stage": "T0",
+      "source_csv_sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+      "reference_prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "exact_dev_predictions_targets_masks_and_ids_equal": true
+    }
+  },
+  {
+    "key": "si_low",
+    "seed": 2029,
+    "class_id": 10,
+    "class_name": "Pleural Effusion",
+    "stage_locked": "T2",
+    "point": "sensitivity90",
+    "threshold": 0.48727869987487793,
+    "unit": "frontal study max",
+    "studies": 1205,
+    "positive": 818,
+    "negative": 387,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "ORIGINAL_INTERNAL_DEV_STUDY_MAX",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/predictions/dev_T2.parquet",
+      "prediction_sha256": "c95ba905e65cb1c75e9e64785b85d68b4c018f4a62baa87bbb76c0f0b2d331b7",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t2_dev.parquet",
+        "sha256": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "770f3faadb5ee376e5ec615fea4acb71831e2c7a42dfd74488a39e5f50a18344",
+      "run_verification_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": null
+  },
+  {
+    "key": "si_low",
+    "seed": 2029,
+    "class_id": 10,
+    "class_name": "Pleural Effusion",
+    "stage_locked": "T2",
+    "point": "youden",
+    "threshold": 0.7613215446472168,
+    "unit": "frontal study max",
+    "studies": 1205,
+    "positive": 818,
+    "negative": 387,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "ORIGINAL_INTERNAL_DEV_STUDY_MAX",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/predictions/dev_T2.parquet",
+      "prediction_sha256": "c95ba905e65cb1c75e9e64785b85d68b4c018f4a62baa87bbb76c0f0b2d331b7",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t2_dev.parquet",
+        "sha256": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "770f3faadb5ee376e5ec615fea4acb71831e2c7a42dfd74488a39e5f50a18344",
+      "run_verification_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": null
+  },
+  {
+    "key": "ewc_high",
+    "seed": 2029,
+    "class_id": 1,
+    "class_name": "Cardiomegaly",
+    "stage_locked": "T0",
+    "point": "sensitivity90",
+    "threshold": 0.6656375527381897,
+    "unit": "frontal study max",
+    "studies": 915,
+    "positive": 686,
+    "negative": 229,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "EXACT_T0_ALIAS",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/predictions/dev_T0.parquet",
+      "prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t0_dev.parquet",
+        "sha256": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+      "run_verification_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": {
+      "source_key": "ewc",
+      "source_seed": 2029,
+      "source_stage": "T0",
+      "source_csv_sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+      "reference_prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "exact_dev_predictions_targets_masks_and_ids_equal": true
+    }
+  },
+  {
+    "key": "ewc_high",
+    "seed": 2029,
+    "class_id": 1,
+    "class_name": "Cardiomegaly",
+    "stage_locked": "T0",
+    "point": "youden",
+    "threshold": 0.8650373220443726,
+    "unit": "frontal study max",
+    "studies": 915,
+    "positive": 686,
+    "negative": 229,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "EXACT_T0_ALIAS",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/predictions/dev_T0.parquet",
+      "prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t0_dev.parquet",
+        "sha256": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+      "run_verification_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": {
+      "source_key": "ewc",
+      "source_seed": 2029,
+      "source_stage": "T0",
+      "source_csv_sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+      "reference_prediction_sha256": "e64fb2d702681d5aa5020f65979be1c579c729c571d3229b2975b78686ee2f9e",
+      "exact_dev_predictions_targets_masks_and_ids_equal": true
+    }
+  },
+  {
+    "key": "ewc_high",
+    "seed": 2029,
+    "class_id": 10,
+    "class_name": "Pleural Effusion",
+    "stage_locked": "T2",
+    "point": "sensitivity90",
+    "threshold": 0.5104517936706543,
+    "unit": "frontal study max",
+    "studies": 1205,
+    "positive": 818,
+    "negative": 387,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "ORIGINAL_INTERNAL_DEV_STUDY_MAX",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/predictions/dev_T2.parquet",
+      "prediction_sha256": "8873793102db7c09866a7c7981c57cdda967be48ed55305d995115e50f5eff91",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t2_dev.parquet",
+        "sha256": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "5c81a8597c922ca3cd3d0496b244b4da8707d009ebc41928c82bc09b87656362",
+      "run_verification_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": null
+  },
+  {
+    "key": "ewc_high",
+    "seed": 2029,
+    "class_id": 10,
+    "class_name": "Pleural Effusion",
+    "stage_locked": "T2",
+    "point": "youden",
+    "threshold": 0.751855731010437,
+    "unit": "frontal study max",
+    "studies": 1205,
+    "positive": 818,
+    "negative": 387,
+    "status": "AVAILABLE",
+    "reason": null,
+    "source_mode": "ORIGINAL_INTERNAL_DEV_STUDY_MAX",
+    "source": {
+      "prediction_path": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/predictions/dev_T2.parquet",
+      "prediction_sha256": "8873793102db7c09866a7c7981c57cdda967be48ed55305d995115e50f5eff91",
+      "manifest": {
+        "path": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests/mimic_t2_dev.parquet",
+        "sha256": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+        "rows": 3431
+      },
+      "model_tensor_sha256": "5c81a8597c922ca3cd3d0496b244b4da8707d009ebc41928c82bc09b87656362",
+      "run_verification_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+      "views": {
+        "frontal_ap": 2052,
+        "frontal_pa": 1379
+      },
+      "unmatched": 0,
+      "conflicts": 0,
+      "internal_dev_only": true
+    },
+    "alias": null
+  }
+]

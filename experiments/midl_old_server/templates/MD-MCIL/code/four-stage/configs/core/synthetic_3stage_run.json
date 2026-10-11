@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "protocol": "configs/protocols/synthetic_mixed_3stage.json",
+  "run": {
+    "run_id": "synthetic_3stage_smoke",
+    "output_dir": "runs",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 64,
+        "depth": 2,
+        "num_heads": 4,
+        "mlp_ratio": 2.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0
+      },
+      "tokenizer_2d": {
+        "image_size": [32, 32],
+        "patch_size": [8, 8],
+        "in_channels": 3,
+        "embed_dim": 64
+      },
+      "tokenizer_3d": {
+        "volume_size": [8, 32, 32],
+        "patch_size": [4, 8, 8],
+        "in_channels": 1,
+        "embed_dim": 64
+      },
+      "head_init_seed": 7
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "betas": [0.9, 0.999],
+      "eps": 1e-8
+    },
+    "epochs_per_stage": 2,
+    "batch_size": { "source_a": 2, "source_b": 2 },
+    "base_data_order_seed": 2027,
+    "model_init_seed": 5,
+    "head_init_seed": 7,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cpu",
+    "save_resume_every_epoch": true
+  },
+  "data": {
+    "provider": "synthetic",
+    "input_shapes": {
+      "source_a": [3, 32, 32],
+      "source_b": [1, 8, 32, 32]
+    },
+    "train_samples": { "source_a": 12, "source_b": 8 },
+    "eval_samples": 24,
+    "train_seed": 100,
+    "eval_seed": 5000,
+    "eval_batch_size": 8,
+    "samples_per_patient": 2,
+    "label_positive_rate": 0.5,
+    "label_missing_rate": 0.0
+  }
+}

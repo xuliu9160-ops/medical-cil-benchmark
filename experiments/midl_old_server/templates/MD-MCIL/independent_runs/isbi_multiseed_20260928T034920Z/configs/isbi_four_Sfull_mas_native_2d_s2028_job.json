@@ -1,0 +1,23 @@
+{
+  "kind": "sfull",
+  "run_id": "isbi_four_Sfull_mas_native_2d_s2028",
+  "code": "@WORKSPACE@/MD-MCIL/code/unified-vs-separate-20260919",
+  "gpu": 0,
+  "gpu_uuid": "@GPU0_UUID@",
+  "seed": 2028,
+  "priority": 1,
+  "source": "native_2d",
+  "method": "mas",
+  "reference_run_id": "uvs_four_mas_native_2d_20260919_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_mas_native_2d_20260919_r1",
+  "dependencies": [
+    "isbi_T0_sfull_native_2d_s2028"
+  ],
+  "expected_updates": [
+    9050,
+    6040,
+    6040,
+    6040
+  ],
+  "config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_Sfull_mas_native_2d_s2028_sfull.json"
+}

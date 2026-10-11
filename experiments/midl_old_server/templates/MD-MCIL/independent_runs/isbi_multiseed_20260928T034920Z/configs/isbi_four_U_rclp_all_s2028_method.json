@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "method": "rclp",
+  "method_hyperparameters": {
+    "capacity": 500,
+    "feature_layer_fraction": 0.75,
+    "feature_strength": 1.0,
+    "replay_batch_size": 4,
+    "seed": 2028
+  }
+}

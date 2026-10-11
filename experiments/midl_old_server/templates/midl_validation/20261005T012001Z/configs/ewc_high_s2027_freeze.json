@@ -1,0 +1,30 @@
+{
+  "git_commit": "e953418384468cf308991a72f03322fd92d9a9ef",
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "common_config_sha256": "17101d922222e5380610d021ee1a866dcb740d6d51e899d608a430cf4bcb7a72",
+  "method_hyperparameters": {
+    "ewc": {
+      "lambda_ewc": 30000.0,
+      "study_variant": "original"
+    }
+  },
+  "data_config": {
+    "provider": "manifest",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "eval_batch_size": 8
+  },
+  "readiness": "GO",
+  "budget_approval": "user fixed six strength scan, 18120 updates each, no T0 training",
+  "execution": {
+    "cuda_visible_devices": "@GPU1_UUID@"
+  },
+  "test_enabled": false,
+  "adapter_sha256": "f6907710df9fcbd52f6c4d427ed5fbbfac8eca5fd215383a049c87d3fb628098"
+}

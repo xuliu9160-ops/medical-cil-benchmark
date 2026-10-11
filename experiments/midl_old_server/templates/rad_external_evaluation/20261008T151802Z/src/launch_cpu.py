@@ -1,0 +1,22 @@
+from common import *
+import subprocess,shutil
+os.umask(0o077)
+assert read(R/'evidence/runtime_acceptance.json')['status']=='PASS'
+write('evidence/technical_visual_acceptance.json',{'utc':utc(),'status':'PASS','reviewer':'Codex visual inspection of four preselected three-plane + body-box/cached-input panels','samples':4,'anatomy_checks':'superior at increasing axis0; sternum anterior/increasing axis1, vertebral column posterior/lower axis1; side orientation follows pinned DICOM coordinate provenance; no score-based flips','body_boxes':'original algorithm used; no manual recrop','orientation_screen':'one of four reports advisory fail; source code explicitly calls it a screen, not gate; visible posterior spine and release provenance consistent; retained with advisory','limitation':'visual sanity check is not per-case affine proof; global convention tied to release and per-case metadata assertions','no_model_predictions':True})
+# Preserve the final tested code identities before the full traversal.
+files=['authorization.json','label_mapping.frozen.json','preprocessing.frozen.json','technical_plan.frozen.json','statistics_plan.frozen.json','selection_mapping.frozen.json','private/cohort.before_decode.json','private/model_slots.catalog.json','private/protocol.json','outputs/internal_CT_thresholds.frozen.csv','evidence/technical_numeric_acceptance.json','evidence/technical_visual_acceptance.json','evidence/runtime_acceptance.json']
+files += [str(p.relative_to(R)) for p in (R/'src').glob('*.py')]
+files += [str(p.relative_to(R)) for p in (R/'private/frozen_model_code').rglob('*.py')]
+write('cpu_freeze.json',{'utc':utc(),'RAD_model_predictions_seen':False,'GPU_enabled':False,'training_updates':0,'files':{p:sha(R/p) for p in files}})
+(R/'cpu_freeze.sha256').write_text(sha(R/'cpu_freeze.json')+'  cpu_freeze.json\n')
+write('DATA_READINESS.json',{'utc':utc(),'status':'FULL_DECODE_PENDING','CSV':'PASS_7_MD5_MATCHED','release_scans':3630,'release_patients':3072,'official_split':{'train':2286,'valid':984,'test':360},'technical':'PASS_2_CT_RATE_EXACT_4_RAD_QC','CM_positive_before_input_QC':394,'PE_positive_before_input_QC':727,'model_slots':63,'historical_unique_states':51,'GPU':'HELD_BY_USER','training_updates':0})
+(R/'DATA_READINESS.md').write_text('# 数据资格核验：全量任务待完成\n\n7份CSV已核官方MD5、精确身份与标签，3630次检查/3072名患者；官方train/valid/test为2286/984/360。CM阳性394，PE阳性727，均为输入QC前支持量。\n\n发布记录有逐文件MD5，下载器只核字节数，需补核3630份NPZ。两例CT-RATE缓存回归逐体素一致，原Volume3DLoader实际输出与FP32转换一致；四例RAD小型QC通过，一例原方向筛查为advisory fail，已保留并有视图审阅记录，未改方向。全量MD5/SHA/CRC、解码、身体框QC与缓存仍待后台有限CPU队列完成。\n\n当前不能称全量数据已合格。GPU验收及预测未运行，训练updates=0。\n')
+(R/'REPORT.md').write_text('# RAD外部评价：CPU任务启动交接\n\n'+f'独立目录：`{R}`。\n\n'+'按用户最后指示，本轮只执行CPU准备和资格核验。GPU有其他任务，未领取设备、未运行模型forward，亦未建立自动GPU启动或监控队列。训练updates=0。\n\n'+'已完成7CSV校验与精确匹配、3630检查/3072患者队列索引、五病种标签冻结及支持量、方向来源链、两例CT-RATE精确缓存回归与四例RAD固定样本视图检查。上游代码commit和文件hash保存于evidence/upstream。\n\n'+'已冻结63个逻辑槽目录（51个历史tensor hash，完整身份去重仍由CPU队列复核）、V2两池12项选择及60个内部CT dev工作点。方案在CheXpert结果已可见后制定，已有RAD元数据访问如实留痕。\n\n'+'队列使用一进程、一计算线程、低CPU/I/O优先级，合并官方MD5、本地SHA、CRC、解码、QC和缓存生成，样本原子落盘、单实例锁和身份校验恢复。统一排除损坏/不支持schema/方向及确切重复内容，病例级记录只在private。正常完成后自动写最终CPU DATA_READINESS、REPORT、completion及轻量包并退出。\n\n'+'尚未完成：全量NPZ资格、模型当前身份复核、GPU数值验收、RAD正式推理、CT及双来源统计。不得把本启动交接称为完整评价。进程错误写queue/failure.json；只在后续用户要求时读取状态，不持续监控。\n')
+write('completion.json',{'utc':utc(),'scope':'CPU_LAUNCH_HANDOFF','CPU':'QUEUED','full_evaluation':'INCOMPLETE','GPU':'HELD_BY_USER','training_updates':0,'model_forward_calls':0,'light_package':'generated automatically only after CPU completion'})
+env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',MPLCONFIGDIR=str(R/'private/mpl'),TMPDIR=str(R/'private/tmp'))
+(R/'private/tmp').mkdir(exist_ok=True)
+log=(R/'logs/cpu_queue.log').open('ab',buffering=0)
+cmd=['nice','-n','10','ionice','-c','2','-n','7',str(PROJECT/'environment/venv/bin/python'),'-u',str(R/'src/cpu_queue.py')]
+p=subprocess.Popen(cmd,cwd=R,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+write('queue/launch.json',{'utc':utc(),'pid':p.pid,'command':cmd,'gpu_visible_devices':'','cpu_threads':1,'workers':1,'nice':10,'io_priority':'best_effort_7','finite':True,'auto_GPU_start':False})
+print(json.dumps({'R':str(R),'pid':p.pid,'CPU':'LAUNCHED','GPU':'DISABLED','training_updates':0}))

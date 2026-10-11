@@ -1,0 +1,143 @@
+[
+  {
+    "group_id": "D_s2027",
+    "order": "D",
+    "seed": 2027,
+    "t0_id": "D_s2027_T0",
+    "run_ids": [
+      "D_s2027_L1p0",
+      "D_s2027_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_PE_EARLY_s2027",
+    "order": "O_PE_EARLY",
+    "seed": 2027,
+    "t0_id": "O_PE_EARLY_s2027_T0",
+    "run_ids": [
+      "O_PE_EARLY_s2027_L1p0",
+      "O_PE_EARLY_s2027_L0p5",
+      "O_PE_EARLY_s2027_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_RANDOM1_s2027",
+    "order": "O_RANDOM1",
+    "seed": 2027,
+    "t0_id": "O_RANDOM1_s2027_T0",
+    "run_ids": [
+      "O_RANDOM1_s2027_L1p0",
+      "O_RANDOM1_s2027_L0p5",
+      "O_RANDOM1_s2027_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_RANDOM2_s2027",
+    "order": "O_RANDOM2",
+    "seed": 2027,
+    "t0_id": "O_RANDOM2_s2027_T0",
+    "run_ids": [
+      "O_RANDOM2_s2027_L1p0",
+      "O_RANDOM2_s2027_L0p5",
+      "O_RANDOM2_s2027_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "D_s2028",
+    "order": "D",
+    "seed": 2028,
+    "t0_id": "D_s2028_T0",
+    "run_ids": [
+      "D_s2028_L1p0",
+      "D_s2028_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_PE_EARLY_s2028",
+    "order": "O_PE_EARLY",
+    "seed": 2028,
+    "t0_id": "O_PE_EARLY_s2028_T0",
+    "run_ids": [
+      "O_PE_EARLY_s2028_L1p0",
+      "O_PE_EARLY_s2028_L0p5",
+      "O_PE_EARLY_s2028_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_RANDOM1_s2028",
+    "order": "O_RANDOM1",
+    "seed": 2028,
+    "t0_id": "O_RANDOM1_s2028_T0",
+    "run_ids": [
+      "O_RANDOM1_s2028_L1p0",
+      "O_RANDOM1_s2028_L0p5",
+      "O_RANDOM1_s2028_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_RANDOM2_s2028",
+    "order": "O_RANDOM2",
+    "seed": 2028,
+    "t0_id": "O_RANDOM2_s2028_T0",
+    "run_ids": [
+      "O_RANDOM2_s2028_L1p0",
+      "O_RANDOM2_s2028_L0p5",
+      "O_RANDOM2_s2028_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "D_s2029",
+    "order": "D",
+    "seed": 2029,
+    "t0_id": "D_s2029_T0",
+    "run_ids": [
+      "D_s2029_L1p0",
+      "D_s2029_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_PE_EARLY_s2029",
+    "order": "O_PE_EARLY",
+    "seed": 2029,
+    "t0_id": "O_PE_EARLY_s2029_T0",
+    "run_ids": [
+      "O_PE_EARLY_s2029_L1p0",
+      "O_PE_EARLY_s2029_L0p5",
+      "O_PE_EARLY_s2029_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_RANDOM1_s2029",
+    "order": "O_RANDOM1",
+    "seed": 2029,
+    "t0_id": "O_RANDOM1_s2029_T0",
+    "run_ids": [
+      "O_RANDOM1_s2029_L1p0",
+      "O_RANDOM1_s2029_L0p5",
+      "O_RANDOM1_s2029_L0p25"
+    ],
+    "blocked": []
+  },
+  {
+    "group_id": "O_RANDOM2_s2029",
+    "order": "O_RANDOM2",
+    "seed": 2029,
+    "t0_id": "O_RANDOM2_s2029_T0",
+    "run_ids": [
+      "O_RANDOM2_s2029_L1p0",
+      "O_RANDOM2_s2029_L0p5",
+      "O_RANDOM2_s2029_L0p25"
+    ],
+    "blocked": []
+  }
+]

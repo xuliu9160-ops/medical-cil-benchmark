@@ -1,0 +1,402 @@
+# MD-MCIL 2D preprocessing specification — MIMIC-CXR-JPG
+#
+# Brief §WP-7 requires that every 2D parameter be written here rather than left
+# implicit in the training loop. Until 2026-09-08 none of them were: 2D
+# preprocessing happened inside `Radiograph2DLoader.__call__`, with no spec, no
+# checksum, no `processed_path` on any of the 116,010 rows, and no digest over
+# the code that decides the pixels — while the 3D half of the same manifest
+# carried all four. This file is the missing half. Writing it is a correctness
+# deliverable, not an optimisation: without it the 2D tensors a run trains on
+# cannot be reproduced from the record.
+#
+# STATUS: **ruled.** `geometry.method` was the one open field; it was ruled on
+# 2026-09-08 (candidate C, `pad_square`) and the reasoning is below and in
+# freeze report §28.1. Every field is now settled and is a description of code
+# that already exists.
+#
+# This file's bytes are an operand of `pipeline_code_sha256`, exactly as
+# `volume_preprocess.py` is on the 3D side (brief §3 corollary 3). Editing it
+# obliges a rebuild of the cache, which is the intended cost: a spec that can
+# drift from the bytes is not a spec.
+
+preprocessing_id: mimic_2d_v1        # written into the manifest column
+spec_version: 1
+status: ruled
+written: 2026-09-08
+ruled: 2026-09-08                     # geometry.method; freeze report §28.1
+
+source:
+  dataset: mimic_cxr_jpg
+  version: mimic-cxr-jpg-2.1.0
+  root: @MIMIC_ROOT@
+  # `raw_path` in the manifest is relative to `root`.
+  applies_to_manifests:
+    - mimic_t0_train
+    - mimic_t1_train
+    - mimic_t2_train
+    - mimic_t0_dev
+    - mimic_t1_dev
+    - mimic_t2_dev
+    - mimic_silver_test
+    - mimic_expert_test
+  # Only rows with an empty `exclusion_reason` are converted. The pool comes
+  # from `remcil.data.manifest_dataset.rows_from_records`, never from a row
+  # count taken off the CSV (brief §3 law 12, fifth instance).
+
+decode:
+  library: PIL
+  mode: L                            # 8-bit grayscale
+  # "L" and not "1": the release stores 8-bit grayscale and mode "1" would
+  # binarise it. `in_channels = 1` in the frozen architecture, so the image
+  # stays single channel and is never tiled to three.
+  recompress: false
+  # The release's JPEGs are already lossy. They are decoded and resampled but
+  # never re-encoded; the cache holds raw uint8 pixels in `.npy`, so no second
+  # generation of JPEG loss is ever introduced (brief §WP-7).
+
+geometry:
+  target: [224, 224]
+  resample: bilinear
+  method: pad_square                 # candidate C. Ruled 2026-09-08.
+  order: resize_then_pad             # ruled 2026-09-08; see "the order inside C"
+  pad_value: 0                       # absolute, not tuned
+  padding_mode: constant
+  reflection_padding: forbidden
+  aspect_preserved: true
+  anatomy_cropped: false
+  # ------------------------------------------------------------------------
+  # THE RULING, AND WHY IT IS A DISQUALIFICATION AND NOT A PREFERENCE
+  #
+  # The brief requires what the CT side got: at least three candidate input
+  # configurations compared on a QC set before the input is fixed. Measured
+  # 2026-09-08 16:47-16:55 on a seeded sample of 600 included rows (200 from
+  # each train manifest, seed 2027), reading only the JPEG header:
+  #
+  #   aspect w/h   min 0.747  p05 0.832  p50 0.884  p95 1.201  max 1.448
+  #   93.2% of images are more than 5% off square; 30.2% more than 20% off.
+  #   167 distinct pixel sizes in 600 images; the two commonest are the same
+  #   detector stored both ways round -- 2544x3056 (180) and 3056x2544 (104).
+  #
+  #   AND IT IS ACQUISITION-CORRELATED: landscape storage is 45.3% of
+  #   frontal_ap against 20.5% of frontal_pa (n = 439 / 161) -- equivalently,
+  #   portrait is 79.5% of PA against 54.7% of AP.
+  #
+  # candidate A -- squash to 224x224 (what the code did until this ruling)
+  #
+  #   **A is disqualified, not out-scored.** The chain is brief §3 corollary 2
+  #   end to end. The aspect ratio is *inherited*: it is a property of the
+  #   detector and of how the image was stored, and it arrives with the data
+  #   whatever we do. The distortion is *introduced*: it does not exist until we
+  #   squash, and its magnitude is a function of the aspect ratio -- median
+  #   1.20x anisotropy, max 1.45x. The aspect ratio is correlated with AP/PA
+  #   (the figures above); AP/PA is a proxy for acuity, and acuity drives
+  #   prevalence -- the same pathway DM-006 named and risk 14 already discloses
+  #   (+7.71 pp AP / -6.24 pp PA in the official test split).
+  #
+  #   So A converts an acquisition-side property into a quantity that is
+  #   learnable from the tensor, and it is *we* who put it there. Corollary 2
+  #   does not ask such a property to be weighed against convenience; it asks
+  #   for it to be removed at the point where it enters. A is also, precisely,
+  #   the code that was already running with no spec and no ruling behind it --
+  #   which is the definition of implicit preprocessing, and the reason this
+  #   file exists.
+  #
+  # candidate B -- resize short side to 224, deterministic centre crop
+  #
+  #   **Worse, and worse in a specific place.** No distortion, but a median
+  #   16.8% of the long axis is discarded (max 30.9%). On portrait images that
+  #   is the apices and the costophrenic angles -- and the costophrenic angles
+  #   are where `Pleural Effusion`, a *shared* class, is read. Portrait is 79.5%
+  #   of PA against 54.7% of AP, so B removes the anatomy that decides a shared
+  #   class **differentially by view**. It converts the confound from a
+  #   distortion into a deletion, which is strictly harder to detect: a squashed
+  #   lung is still in the tensor, a cropped costophrenic angle is not.
+  #
+  # candidate C -- pad to square with 0, then resize down (letterbox) -- RULED
+  #
+  #   No anatomy lost, no distortion. Cost: at the median 16.8% of the canvas is
+  #   border, so the anatomy occupies about 224x186 instead of 224x224. That
+  #   cost is accepted, and it is disclosed in the freeze report and the paper
+  #   rather than absorbed silently.
+  #
+  #   **Separability is the reason, not aesthetics.** A's residue lives *inside*
+  #   the anatomy: there is no measurement that separates "the model learned
+  #   lung texture" from "the model learned stretched lung texture", because the
+  #   two are the same pixels. C's residue lives *outside* the anatomy, at a
+  #   position that is known and a width that is recorded per row -- so the
+  #   hypothesis "the model is reading the border" is falsifiable, and §28.1's
+  #   pre-registered shortcut test falsifies it or does not. A leak you can
+  #   regress out beats a smaller leak you cannot.
+  #
+  #   **And it is the same decision the CT side already made.** `body_iso`
+  #   resamples first, then pads/crops deterministically, never crops anatomy to
+  #   fit, and records the normalising factor per scan (DM-009). C is that rule
+  #   applied to a second modality. Two sources of different dimensionality
+  #   governed by one geometry rule is not housekeeping -- it is a property of a
+  #   mixed-dimensional benchmark, and it belongs in the paper as one sentence.
+  #
+  # THE ORDER INSIDE C: resize first, then pad. RULED 2026-09-08.
+  #
+  #   The ruling first named "pad to square, then resize"; the order was put
+  #   back with the measurement below and **resize-then-pad was then ruled**.
+  #   Both orders preserve the aspect and crop nothing, so they are the same
+  #   candidate, but they are not the same bytes, and the difference decides
+  #   whether the assertion below can be absolute. Padding in source space puts
+  #   the resampling kernel across the anatomy/border boundary: the constant is
+  #   mixed into the outermost anatomy pixels, and anatomy leaks into the
+  #   nominal border. Measured on 120 seeded images (2026-09-08 17:31):
+  #
+  #     pad-then-resize   non-zero pixels inside the nominal border on 107 of
+  #                       120 images; 3.669% of all border pixels; reaching one
+  #                       pixel deep (p50 1 px, max 1 px)
+  #     resize-then-pad   the border is exactly `pad_value` on 113 of 113
+  #                       padded images (7 of the 120 are already square)
+  #     the two differ by up to 171 grey levels at the boundary
+  #
+  #   Under pad-then-resize the law 11 assertion would have to read "the border
+  #   equals 0 except for a one-pixel band" -- a tolerance, and a tolerance
+  #   chosen after seeing the data. Under resize-then-pad it reads "the border
+  #   equals 0", with nothing to choose. The second reason is the same one that
+  #   forbids reflection padding below: pad-then-resize lets a synthetic
+  #   constant touch the anatomy. It is one pixel rather than many, and it is
+  #   still fabricated tissue.
+  #
+  # PADDING MUST BE A CONSTANT, AND THE CONSTANT IS 0.
+  #
+  #   Reflection, edge-replication and any content-aware fill are forbidden.
+  #   They manufacture plausible anatomy outside the detector, which is worse
+  #   than a visible border precisely because it *looks like data*: a border of
+  #   zeros is self-evidently not a patient and a mirrored lung apex is not. A
+  #   constant border is also the only fill under which "this pixel is not
+  #   anatomy" is decidable from the pixel.
+  #
+  # RECORDED PER ROW: `source_width`, `source_height` and the four border widths
+  # in the output frame. The widths are exactly derivable from the two sizes;
+  # they are written down anyway so the shortcut analysis is a lookup and not a
+  # re-derivation -- the same reason DM-007 R1 stores CT intercepts it could
+  # have recomputed.
+
+intensity:
+  scale: 255.0                       # uint8 -> [0, 1]
+  mean: 0.5
+  std: 0.25
+  # These are **declared constants, not dataset statistics.** They were never
+  # computed from MIMIC and must not be: a mean taken from the data would make
+  # the input scale depend on the pool, and the pool changes at every stage, so
+  # the same image would be normalised differently at T0 and at T2. Brief §3
+  # law 13 — no tuned parameters in label-free preprocessing — and the tuning
+  # here would not even be label-free, since the stage pool is defined by the
+  # labels introduced at that stage.
+  applied: at_load_time
+  # Not baked into the cache. The cache stores the resampled uint8 pixels; the
+  # normalisation is arithmetic, not data. Storing float32 would quadruple the
+  # cache and would make a change to `mean` a re-conversion.
+
+augmentation:
+  train: []
+  dev: []
+  test: []
+  # Declared empty, not omitted. v1 uses one deterministic transform for all
+  # three splits, which is what the brief requires as the *base*; it permits
+  # train-only augmentation and v1 declines it. Any future augmentation
+  # composes **after** the cache, never inside it — a cache of augmented pixels
+  # would freeze one draw of a random transform into the record.
+
+cache:
+  root: @CACHE_ROOT@/processed_2d
+  # Local NVMe, not @SHARED_STORAGE@: the NFS export costs ~191 ms per file create
+  # against ~0.04 ms locally, and this writes one file per image.
+  layout: "{sha256(dicom_id)[:2]}/{sha256(dicom_id)[2:4]}/{dicom_id}.npy"
+  dtype: uint8
+  shape: [224, 224]
+  format: npy
+  atomic_rename: true
+  resume: skip_if_destination_exists
+  size_bytes: 3_670_374_400            # measured 2026-09-08 16:59: 73,150 x 50,176
+  # The included union, enumerated through `rows_from_records` and deduplicated
+  # by `dicom_id`: 30,244 + 30,620 + 5,814 train, 3,431 dev and 3,041 silver
+  # test. `mimic_t1_dev` and `mimic_t2_dev` add nothing (the dev cohort is the
+  # same studies at every stage, evaluated cumulatively), and
+  # `mimic_expert_test` adds nothing either, because all 596 gold-labelled
+  # images are already among the 3,041 silver test images -- which the freeze
+  # report already asserts as a property of the benchmark, and which the
+  # deduplication here independently reproduces.
+
+assertions:
+  # Brief §3 law 11: the check is on the pixels, not on the metadata.
+  - decoded_mode_is_L
+  - decoded_dtype_is_uint8
+  - decoded_shape_equals_target
+  - values_within_0_255
+  - not_constant                     # p01 == p99 is a decode failure, not an image
+  - pad_region_equals_pad_value      # every padded pixel, no tolerance, no band
+  # `pad_region_equals_pad_value` is brief §3 law 11 discharged on the pixels:
+  # the geometry is derived from metadata (the source width and height), so it
+  # owes a data-layer assertion. It is implemented in
+  # `scripts/wp7_build_2d_cache.py::assert_pad_is_pad`, runs on every row, and
+  # raises rather than warns. It is absolute only because the resize precedes
+  # the pad; see "the order inside C" above.
+  # `not_constant` is the only pre-registered *verdict*, and it is absolute:
+  # it needs no threshold, so law 13 cannot be violated by it. It is evaluated
+  # on **every** row and its count is reported even when zero (brief §8.3.8).
+
+qc_sidecar:
+  # Keyed by `remcil.data.manifest_schema.sidecar_row_key`. A sidecar and not a
+  # manifest column: the column set closes at the WP-7 re-freeze (§22), and
+  # this route costs no digest and no re-freeze.
+  columns:
+    - source_width
+    - source_height
+    - source_aspect
+    - pad_left                       # output frame, in pixels of the 224 canvas
+    - pad_top
+    - pad_right
+    - pad_bottom
+    - pad_pixels
+    - pad_fraction                   # pad_pixels / 50,176
+    - zero_border                    # 1 if the source was square and needed none
+  # `zero_border` is recorded and not derived from `pad_fraction == 0`. It is a
+  # pre-registered *feature* of the border-shortcut analysis below, and addendum
+  # 1's rule applies: a quantity the analysis needs is written down so the
+  # analysis is a lookup, not a re-derivation someone repeats differently.
+    - decoded_p01
+    - decoded_p50
+    - decoded_p99
+    - saturated_fraction             # share of pixels at 0 or 255
+    - image_verdict                  # pass | degenerate_image
+  # `saturated_fraction` is recorded **without** a verdict, deliberately. There
+  # is no pre-registered physical threshold for it, and inventing one from the
+  # observed distribution would be a quantile rule wearing a physical name
+  # (law 13). Same treatment as `body_box_air_fraction`: record the number,
+  # rule later if it turns out to matter.
+
+preregistered_analyses:
+  # Registered 2026-09-08, before the cache is built and therefore before any
+  # number it could produce exists. Brief §8.3.8 applies: a criterion that only
+  # exists when it fires is not pre-registered, so this runs on every stage and
+  # reports its coefficients even when they are indistinguishable from zero.
+  #
+  # Upgraded the same day, on referral, in two ways that change what it is:
+  # a second, *categorical* feature, and an estimand that is a bias in the
+  # metric rather than a correlation coefficient.
+  - id: border_shortcut_2d
+    question: >
+      Not "does the predicted score depend on the border" but "how much of a
+      train -> evaluation gap could that dependence explain". A correlation is a
+      warning; a bounded bias is a number, which is what DM-003 did for
+      vendor -> prevalence and what this does for border -> view.
+    features:
+      - name: pad_fraction
+        type: continuous
+        note: >
+          Nearly flat across views at the median (p50 0.1696 AP vs 0.1674 PA)
+          and separated in the mean (0.1565 vs 0.1281).
+      - name: zero_border
+        type: categorical            # 1 if the source was square and needed none
+        note: >
+          Registered separately and not as a special case of pad_fraction,
+          because it is a **step** and a continuous test averages a step away.
+          It is close to a view label on its own: 21 of 134 PA rows against
+          1 of 466 AP rows. If AP images were square at the PA rate, about 73 of
+          those 466 would be; one is. Stated as power rather than as a ratio,
+          since the ratio rests on a single event (§8.3.3).
+    statistic: >
+      Per class, per stage, on dev and on test: the dependence of the predicted
+      score on each feature (slope b_pad, contrast b_zero), and then the induced
+      cohort bias b_pad * d E[pad_fraction] + b_zero * d P(zero_border).
+    shift_constants:
+      # Fixed here, before the run exists -- which is the point. The slopes come
+      # from the run; multiplying them by a shift chosen afterwards would be a
+      # bias estimate tuned to its own outcome.
+      # Generated by scripts/wp7_border_shift_constants.py (2026-09-08 22:27),
+      # cohorts taken through rows_from_records, per-view border statistics from
+      # the 600-row sample of 21:10.
+      per_view:
+        pad_mean:  {frontal_ap: 0.1565, frontal_pa: 0.1281}
+        zero_rate: {frontal_ap: 0.002146, frontal_pa: 0.156716}
+      ap_share_served:
+        mimic_t0_train: 0.7402
+        mimic_t1_train: 0.7468
+        mimic_t2_train: 0.7117
+        mimic_t0_dev: 0.5981         # all three dev manifests are the same rows
+        mimic_silver_test: 0.7096
+        mimic_expert_test: 0.7081
+      d_expected_pad_fraction:
+        t0_to_dev: -0.004037
+        t1_to_dev: -0.004223
+        t2_to_dev: -0.003228
+        t0_to_silver_test: -0.000868
+        t1_to_silver_test: -0.001055
+        t2_to_silver_test: -0.000060
+      d_p_zero_border:
+        t0_to_dev: +0.021970
+        t1_to_dev: +0.022983
+        t2_to_dev: +0.017568
+        t0_to_silver_test: +0.004726
+        t1_to_silver_test: +0.005739
+        t2_to_silver_test: +0.000324
+      sign_note: >
+        DM-006's +7.71 pp AP enrichment is measured over *all images* in the
+        official release. These shifts are over the **served** rows -- one
+        canonical frontal per study, after the view rule and the exclusions --
+        and on that population the evaluation cohorts are **less** AP than
+        train, not more. Both numbers are true and they are about different
+        populations; this is the one that multiplies a slope fitted on served
+        images. Recorded because quoting the other one here would be law 12
+        exactly: a bound attached to the wrong quantity.
+      largest_shift_note: >
+        The biggest border shift in the benchmark is train -> **dev**, not
+        train -> test: -0.0040 in E[pad] and +0.0220 in P(zero) at T0, four to
+        five times the train -> test shift, because dev is 59.8% AP against
+        train's 74.0%. Dev is where checkpoints are chosen, so this is the arm
+        that can move a decision rather than only a reported number.
+    stratified_by:
+      - stage_id
+      - view_position                # frontal_ap vs frontal_pa
+    reported_when_null: true
+    verdict: none
+    why_per_stage: >
+      T2 shows each 2D image about 50 times against about 9.6 at T0 (freeze
+      report §27), so if the border is learnable at all it is most learnable at
+      T2. One pooled coefficient would average the stage where the risk is
+      concentrated together with two where it is not.
+    why_no_threshold: >
+      A cut-off invented now would be a number with no physical meaning
+      (law 13); a cut-off invented after seeing the coefficients would be a
+      threshold set from its own outcome. The obligation registered here is to
+      compute it, print it beside every 2D metric, and rule afterwards with the
+      number already public.
+    what_it_cashes: >
+      This is where candidate C's advantage over candidate A stops being an
+      argument and becomes a measurement. Under A the question cannot be asked
+      at all: the residue is inside the anatomy and has no column.
+
+build_discipline:
+  # Added 2026-09-08 on referral, after the digest moved three times in four
+  # hours while not one tensor byte changed (smoke batch, `ruff format`, a
+  # docstring edit). The existing guard is `assert_uniform_conversion`, and it
+  # runs at backfill -- an hour after a 73,150-image build would have started
+  # writing tensors under a digest that no longer exists.
+  freeze_pipeline_sources_during_build: true
+  window: >
+    Record `pipeline_code_sha256` immediately before the build and declare the
+    window open. While it is open, none of `pipeline_code_sha256.sources` may be
+    edited -- docstrings and comments included, because the digest covers bytes
+    and not behaviour. A change that is genuinely required closes the window and
+    **restarts** the build; it does not resume into it.
+  enforcement: >
+    Declared here and enforced in code: the builder writes a lock file naming
+    the digest and the moment the window opened, re-computes the digest before
+    it writes any sidecar, and refuses to write if it moved. A comment warning
+    about a known trap is not a guard -- only a check that fails is
+    (freeze report §20.1).
+
+pipeline_code_sha256:
+  # Corollary 3: the digest covers the source that decides the bytes. Listed
+  # deliberately wide. Two of the 3D digest's four files decide no bytes, and
+  # the re-conversion proved that over-coverage costs a re-run while
+  # under-coverage corrupts the record silently.
+  sources:
+    - scripts/wp7_build_2d_cache.py
+    - src/remcil/data/manifest_dataset.py
+    - preprocessing/mimic_2d_v1.yaml

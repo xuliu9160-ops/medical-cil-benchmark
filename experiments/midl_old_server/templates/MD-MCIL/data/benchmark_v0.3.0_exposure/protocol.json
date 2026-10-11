@@ -1,0 +1,176 @@
+{
+  "data_binding": {
+    "label_version": "0.2.0",
+    "manifest_sha256": {
+      "ctrate_t0_dev": "c440e910595a43aa6eab1edd33b929100e27dcdc51ca7e8cfc5009fcf508bc37",
+      "ctrate_t0_train": "2ef1c02577d55350fab093de3303cf6ff77f7438c59e76c960c18783a6013c89",
+      "ctrate_t1_dev": "60483c4699066191c51cf2c57a718c0b0bd3aa8f636fff29fb876877c53adce4",
+      "ctrate_t1_train": "53dd12232b4778e694c03fd605505b56589b8a6516a4547834daed465be99feb",
+      "ctrate_t2_dev": "87e1cafb9b9cdc01b776fb4130afee1b3f37a83dd4b9efa2a981474c99c68bb7",
+      "ctrate_t2_train": "0e6a8a85abfba10ee38060782cb6e7c5eb891eb1102faaf35d936094e1ee809d",
+      "ctrate_t3_dev": "3c719ad99a19bd4c38ba6e890db0432c9d099f99f6f7a1d0f7849fd0a397fadc",
+      "ctrate_t3_train": "4218ec71aa06d5eaa50eda8cc68a87c35d11703628ffba4cd8d9f13bfe507694",
+      "ctrate_test": "35569453042a46da33647ca9e25da8b5a05881d289b03996e3b029625350daaf",
+      "mimic_expert_test": "72f0463e3fbe118e9f65d11b988538c366b5521160a4e5537321c6e7e111ef68",
+      "mimic_silver_test": "28f535358db086e4bb65aec301f1e620d458cd8f3125358b1839daa6538d79ca",
+      "mimic_t0_dev": "eca49bd9d8ab19247b9ce769238c9b45f68c56a6a447e445bc2e03f2247b97a2",
+      "mimic_t0_train": "65dc94c084c6029879e74aed9dc49a5201dad91298b3179f47ea21da2d2c148a",
+      "mimic_t1_dev": "3e5361c3046b0bce3adf45bb7233971b0c135c4ee995d6e29f1451659c636637",
+      "mimic_t1_train": "684b700c041ec7d46a39451101cd806e408f060e6221fd45f054ae20a43a89fc",
+      "mimic_t2_dev": "9b43501fa788d858c6db1708e1338d632387d60f3efd1b17392566b3a471281f",
+      "mimic_t2_train": "e8712799b8e39f2ecdb7c826c1fbe3d8ce10c856a3e3d6db03c4ddafa414dd82",
+      "mimic_t3_dev": "df51d88d4e3474164b79d66a57f5a4ef55dece87f695a1a848109dacc5ede827",
+      "mimic_t3_train": "d919bf1edfe299aa9f52f64bbc0cc55b3fc205fa3987007e8c632b8c4d420f5a"
+    },
+    "preprocessing_version": "md_mcil_bound_pixels_v0.1.1"
+  },
+  "global_classes": [
+    "Lung Opacity",
+    "Cardiomegaly",
+    "Lung Nodule",
+    "Medical Material",
+    "Pericardial Effusion",
+    "Bronchiectasis",
+    "Atelectasis",
+    "Arterial Wall Calcification",
+    "Hiatal Hernia",
+    "Mosaic Attenuation Pattern",
+    "Pleural Effusion",
+    "Interlobular Septal Thickening",
+    "Coronary Artery Wall Calcification",
+    "Lymphadenopathy",
+    "Consolidation",
+    "Emphysema",
+    "Pulmonary Fibrotic Sequela",
+    "Peribronchial Thickening"
+  ],
+  "protocol_id": "md_mcil_p_exposure_v0.3",
+  "protocol_version": "0.1.0",
+  "schema_version": 2,
+  "source_sampling": {
+    "anchor_source": "native_3d",
+    "companion_policy": "deterministic_cycle",
+    "exposure_by_stage": {
+      "T0": {
+        "native_2d": 0.5,
+        "native_3d": 0.5
+      },
+      "T1": {
+        "native_2d": 0.25,
+        "native_3d": 0.75
+      },
+      "T2": {
+        "native_2d": 0.75,
+        "native_3d": 0.25
+      },
+      "T3": {
+        "native_2d": 0.5,
+        "native_3d": 0.5
+      }
+    },
+    "loss_weights": {
+      "native_2d": 0.5,
+      "native_3d": 0.5
+    }
+  },
+  "sources": [
+    {
+      "dataset": "mimic_cxr_jpg",
+      "name": "native_2d",
+      "tensor_rank": 4
+    },
+    {
+      "dataset": "ct_rate",
+      "name": "native_3d",
+      "tensor_rank": 5
+    }
+  ],
+  "stages": [
+    {
+      "introduced_classes": [
+        "Lung Opacity",
+        "Cardiomegaly",
+        "Lung Nodule",
+        "Medical Material",
+        "Pericardial Effusion",
+        "Bronchiectasis"
+      ],
+      "name": "T0",
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Lung Opacity",
+          "Cardiomegaly"
+        ],
+        "native_3d": [
+          "Lung Opacity",
+          "Cardiomegaly",
+          "Lung Nodule",
+          "Medical Material",
+          "Pericardial Effusion",
+          "Bronchiectasis"
+        ]
+      }
+    },
+    {
+      "introduced_classes": [
+        "Atelectasis",
+        "Arterial Wall Calcification",
+        "Hiatal Hernia",
+        "Mosaic Attenuation Pattern"
+      ],
+      "name": "T1",
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Atelectasis"
+        ],
+        "native_3d": [
+          "Atelectasis",
+          "Arterial Wall Calcification",
+          "Hiatal Hernia",
+          "Mosaic Attenuation Pattern"
+        ]
+      }
+    },
+    {
+      "introduced_classes": [
+        "Pleural Effusion",
+        "Interlobular Septal Thickening",
+        "Coronary Artery Wall Calcification",
+        "Lymphadenopathy"
+      ],
+      "name": "T2",
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Pleural Effusion"
+        ],
+        "native_3d": [
+          "Pleural Effusion",
+          "Interlobular Septal Thickening",
+          "Coronary Artery Wall Calcification",
+          "Lymphadenopathy"
+        ]
+      }
+    },
+    {
+      "introduced_classes": [
+        "Consolidation",
+        "Emphysema",
+        "Pulmonary Fibrotic Sequela",
+        "Peribronchial Thickening"
+      ],
+      "name": "T3",
+      "supervised_classes_by_source": {
+        "native_2d": [
+          "Consolidation"
+        ],
+        "native_3d": [
+          "Consolidation",
+          "Emphysema",
+          "Pulmonary Fibrotic Sequela",
+          "Peribronchial Thickening"
+        ]
+      }
+    }
+  ],
+  "supervision_policy": "introduced_only"
+}

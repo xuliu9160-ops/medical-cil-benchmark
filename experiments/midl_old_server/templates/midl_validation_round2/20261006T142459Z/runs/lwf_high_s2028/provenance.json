@@ -1,0 +1,31 @@
+{
+  "common_config_sha256": "5ef9a336056ddad2f856b1435633f56a56a61c53e41296cf18beb896bf39a313",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "master",
+    "commit": "e953418384468cf308991a72f03322fd92d9a9ef",
+    "dirty": false,
+    "repository": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/code/formal",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "52c468448cae84c5b14cba5e49a7b56864cf8808777eaf65d7bf0d5fa3eb222a",
+  "method": "lwf",
+  "method_hyperparameters": {
+    "lambda_old": 3.0,
+    "temperature": 2.0
+  },
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "run_id": "lwf_high_s2028",
+  "run_tier": "formal"
+}

@@ -1,0 +1,156 @@
+"""RE-MCIL package: remcil/training (shared training infrastructure).
+
+Contains the device contract, the stage-boundary head transition, canonical
+checkpointing, the shared optimizer/scheduler factories, and the mixed-
+dimensional training engine. No CIL method (replay, KD, Fisher, MAS, DER++)
+lives here.
+"""
+
+from remcil.training.checkpoint import (
+    CANONICAL_KIND,
+    CHECKPOINT_FORMAT_VERSION,
+    LEGAL_KINDS,
+    RESUME_KIND,
+    CheckpointConsistencyError,
+    CheckpointError,
+    CheckpointFormatError,
+    CheckpointIntegrityError,
+    CheckpointProtocolMismatch,
+    IllegalStageTransition,
+    LoadedCheckpoint,
+    architecture_sha256,
+    assert_legal_stage_transition,
+    load_canonical_checkpoint,
+    load_checkpoint,
+    load_for_stage,
+    model_state_sha256,
+    protocol_sha256,
+    protocol_snapshot,
+    save_canonical_checkpoint,
+    save_checkpoint,
+    save_resume_checkpoint,
+    state_sha256,
+)
+from remcil.training.config import OptimizerConfig, SchedulerConfig
+from remcil.training.data_provider import (
+    DataProviderError,
+    StageDataProvider,
+    SyntheticDataProvider,
+    check_sources,
+)
+from remcil.training.device import (
+    DeviceContractError,
+    assert_batch_ready,
+    assert_on_device,
+    model_device,
+    model_dtype,
+    move_memory_batch,
+    move_mixed_batch,
+    move_source_batch,
+    to_model,
+)
+from remcil.training.engine import (
+    CurrentTaskLoss,
+    EngineError,
+    EpochSummary,
+    SourceLossResult,
+    StepResult,
+    compute_current_task_loss,
+    mixed_train_epoch,
+    mixed_train_step,
+)
+from remcil.training.method import MethodAdapter, NullMethod
+from remcil.training.optimizer import build_optimizer
+from remcil.training.rng import capture_rng_state, restore_rng_state
+from remcil.training.runner import (
+    RUN_PLAN_SCHEMA_VERSION,
+    ContinualRunner,
+    RunConfig,
+    RunLayout,
+    RunnerError,
+    RunPlan,
+    RunResult,
+    StageContext,
+    StageResult,
+)
+from remcil.training.scheduler import (
+    WarmupCosineScheduler,
+    build_scheduler,
+    lr_multiplier,
+)
+from remcil.training.snapshot import (
+    FrozenSnapshot,
+    SnapshotError,
+    load_frozen_snapshot,
+)
+from remcil.training.stage_transition import prepare_model_for_stage
+
+__all__ = [
+    "CHECKPOINT_FORMAT_VERSION",
+    "CheckpointError",
+    "CheckpointFormatError",
+    "CheckpointIntegrityError",
+    "CheckpointProtocolMismatch",
+    "CheckpointConsistencyError",
+    "IllegalStageTransition",
+    "CANONICAL_KIND",
+    "RESUME_KIND",
+    "LEGAL_KINDS",
+    "LoadedCheckpoint",
+    "load_checkpoint",
+    "load_canonical_checkpoint",
+    "load_for_stage",
+    "save_checkpoint",
+    "save_canonical_checkpoint",
+    "save_resume_checkpoint",
+    "assert_legal_stage_transition",
+    "model_state_sha256",
+    "architecture_sha256",
+    "state_sha256",
+    "protocol_sha256",
+    "protocol_snapshot",
+    "capture_rng_state",
+    "restore_rng_state",
+    "prepare_model_for_stage",
+    "OptimizerConfig",
+    "SchedulerConfig",
+    "DeviceContractError",
+    "model_device",
+    "model_dtype",
+    "move_source_batch",
+    "move_mixed_batch",
+    "move_memory_batch",
+    "to_model",
+    "assert_on_device",
+    "assert_batch_ready",
+    "CurrentTaskLoss",
+    "SourceLossResult",
+    "StepResult",
+    "EpochSummary",
+    "EngineError",
+    "compute_current_task_loss",
+    "mixed_train_step",
+    "mixed_train_epoch",
+    "build_optimizer",
+    "FrozenSnapshot",
+    "SnapshotError",
+    "load_frozen_snapshot",
+    "MethodAdapter",
+    "NullMethod",
+    "StageDataProvider",
+    "SyntheticDataProvider",
+    "DataProviderError",
+    "check_sources",
+    "RunConfig",
+    "RunPlan",
+    "RUN_PLAN_SCHEMA_VERSION",
+    "RunLayout",
+    "StageContext",
+    "StageResult",
+    "RunResult",
+    "RunnerError",
+    "ContinualRunner",
+    "WarmupCosineScheduler",
+    "build_scheduler",
+    "lr_multiplier",
+]

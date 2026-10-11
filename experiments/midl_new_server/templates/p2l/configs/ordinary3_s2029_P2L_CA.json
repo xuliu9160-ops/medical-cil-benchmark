@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "protocol": "${WORK}/new_methods/protocols/ordinary3/protocol.json",
+  "run": {
+    "run_id": "ordinary3_s2029_P2L_CA",
+    "output_dir": "${WORK}/p2l/outputs",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 768,
+        "depth": 12,
+        "num_heads": 12,
+        "mlp_ratio": 4.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0,
+        "layer_norm_eps": 1e-06
+      },
+      "tokenizer_2d": {
+        "image_size": [
+          224,
+          224
+        ],
+        "patch_size": [
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "tokenizer_3d": {
+        "volume_size": [
+          112,
+          112,
+          112
+        ],
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "head_init_seed": 2029
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 10,
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "base_data_order_seed": 2029,
+    "model_init_seed": 2029,
+    "head_init_seed": 2029,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cuda:0",
+    "save_resume_every_epoch": true,
+    "run_tier": "qualification",
+    "release_freeze": null
+  },
+  "data": {
+    "provider": "manifest",
+    "manifest_dir": "${WORK}/new_methods/protocols/ordinary3/manifests",
+    "roots": {
+      "native_2d": "${MIMIC}",
+      "native_3d": "${CTRATE}"
+    },
+    "image_cache_dir": "${CACHE}/releases/benchmark_v0.1.1",
+    "volume_cache_dir": "${CACHE}/releases/benchmark_v0.1.1",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "eval_batch_size": 8,
+    "runtime_paths": {
+      "prefix_map": {
+        "/home/liujiax/md-mcil-cache": "${CACHE}",
+        "/mnt/cv_data/users/liujiax/MD-MCIL": "${DATA}"
+      },
+      "allowed_cache_root": "${CACHE}",
+      "overlay": null
+    }
+  },
+  "_initialization": {
+    "mode": "dino",
+    "weight": {
+      "url": "https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth",
+      "path": "${WEIGHTS}/dino_vitbase16_pretrain.pth",
+      "bytes": 343242485,
+      "sha256": "bf34ad0f424b9029b593e8dc3ed553bf26e88bcba0d32bf3e62a6209cb64c85e"
+    },
+    "official_commit": "7c446df5b9f45747937fb0d72314eb9f7b66930a"
+  },
+  "method": "P2L_CA",
+  "_new": {
+    "protocol": "ordinary3",
+    "seed": 2029,
+    "counts": [
+      6,
+      12,
+      18
+    ],
+    "stage_updates": [
+      9050,
+      9050,
+      9050
+    ],
+    "encoder_dependency": "ordinary3_s2029_preadapt",
+    "wave": "B",
+    "status": "QUEUED_B_AFTER_SUPPLEMENT",
+    "t0_fork": null
+  },
+  "_p2l_alignment": {
+    "commit": "eb848581b556bb900297ec87e772158293c8d6e3",
+    "ca_scale": 0.1,
+    "ca_dropout": 0.1,
+    "ca_layernorm": "none",
+    "down_init": "kaiming_uniform_a_sqrt5",
+    "up_and_bias": "zeros",
+    "ca_input": "raw_a",
+    "ca_layers_zero_based": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "prompt_insert_before_zero_based_block": 6,
+    "prompts_per_class": 1,
+    "prompt_init": "normal_std_.02 disclosed convention",
+    "head_init": "torch Linear default disclosed convention",
+    "source_scope": "paper mechanism + author CA + benchmark public recipe",
+    "GPU_admission_required": true
+  },
+  "_queue_revision": "${WORK}/new_methods/queue_revisions/20261010T022717Z"
+}

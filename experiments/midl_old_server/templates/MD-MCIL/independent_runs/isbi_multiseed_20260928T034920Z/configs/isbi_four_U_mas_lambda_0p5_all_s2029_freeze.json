@@ -1,0 +1,29 @@
+{
+  "git_commit": "edacd24e67434a383e7c458d9ea2dc8b0b0bde32",
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "common_config_sha256": "785de0a71c89ba8b2389c4bf2b3c9429432da97d5bfb12497a2a042b4d49abda",
+  "method_hyperparameters": {
+    "mas": {
+      "lambda_mas": 0.5
+    }
+  },
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "readiness": "GO",
+  "budget_approval": "explicit user ISBI multiseed fixed matrix",
+  "execution": {
+    "cuda_visible_devices": "1"
+  },
+  "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_mas",
+  "adapter_sha256": "8c4411127ea44bf437048f04b343c93cda0057766dcbedb27ed97702fe7b50aa"
+}

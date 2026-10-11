@@ -1,0 +1,107 @@
+{
+  "created_utc": "2026-10-05T01:26:26.758613+00:00",
+  "status": "FROZEN_DEFINITIONS_BEFORE_NEW_STATISTICS",
+  "protocol": "benchmark_v0.2.0",
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "methods": [
+    "FT",
+    "EWC10000",
+    "SI1000_xi0.1",
+    "MAS1",
+    "MAS0.5",
+    "MAS0.25",
+    "LwF1_T2",
+    "RebLL",
+    "DER++",
+    "Joint"
+  ],
+  "point_unit": "image_or_volume_internal; study_max_frontal_external",
+  "probabilities": "existing probabilities verified against sigmoid(logits), no double sigmoid",
+  "thresholds": {
+    "first_legal_stage": true,
+    "sensitivity90": "largest empirical threshold satisfying sensitivity>=0.9",
+    "youden": "max sensitivity+specificity-1; ties specificity then threshold",
+    "tie_tolerance": 1e-12,
+    "positive_rule": "p>=threshold",
+    "endpoints": "0 and nextafter(max_score,+inf)",
+    "both_classes_required": true
+  },
+  "calibration": {
+    "bins": 10,
+    "range": [
+      0,
+      1
+    ],
+    "interval": "left closed, right open, last includes 1",
+    "metrics": [
+      "ECE",
+      "Brier"
+    ]
+  },
+  "bootstrap": {
+    "repetitions": 1000,
+    "seed": 314159,
+    "unit": "patient clusters with replacement; paired shared weights within source; sources independent",
+    "CI": "percentile .025/.975 only valid>=900",
+    "thresholds_fixed": true,
+    "Fws_recomputed": true
+  },
+  "primary_comparisons": [
+    "MAS0.5 minus MAS1 CXR Cardiomegaly AUROC retention",
+    "MAS0.25 minus MAS1 CXR Cardiomegaly AUROC retention"
+  ],
+  "secondary": "all other predefined main methods vs FT, own first-to-final, C candidates vs family reference; descriptive exploratory",
+  "seed_aggregation": "metrics per seed then mean and sample SD ddof=1; no pooling",
+  "external": {
+    "classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion",
+      "Consolidation"
+    ],
+    "views": [
+      "AP",
+      "PA"
+    ],
+    "aggregation": "max probability per study",
+    "threshold_source": "internal MIMIC dev first legal stage, frontal study max",
+    "validation_and_test_separate": true,
+    "c_candidates_excluded": true
+  },
+  "C": {
+    "monitor": [
+      "Cardiomegaly_CXR",
+      "Cardiomegaly_CT",
+      "Pleural Effusion_CXR",
+      "Pleural Effusion_CT"
+    ],
+    "first_stage": [
+      "T0",
+      "T0",
+      "T2",
+      "T2"
+    ],
+    "unit": "[0,1]",
+    "signed": true,
+    "Fws": "max first AUROC minus final AUROC",
+    "Fmean": "mean of four signed losses",
+    "signal": "Fws(best_map)-Fws(best_fws)>=0.03",
+    "tie_order": [
+      "reference",
+      "low",
+      "high"
+    ],
+    "tie_tolerance": 1e-12,
+    "missing": "INDETERMINATE",
+    "test_open": "only after all six dev and reference coverage frozen gate, or sealed genuinely blocked partial gate",
+    "historical_reference_test_visible": true
+  },
+  "known_CT_limits": "three duplicate-content pairs; observed label differences7/2/3; no cleaning; independence limitation and effect unknown",
+  "AP_forgetting": "original 14 old classes, separate from AUROC losses",
+  "power_5pp_10pp": "NOT_ESTIMATED_PENDING_SPECIFICATION"
+}

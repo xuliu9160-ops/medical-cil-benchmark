@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "method": "derpp",
+  "method_hyperparameters": {
+    "alpha": 0.5,
+    "beta": 0.5,
+    "capacity": 500,
+    "dark_sample_seed": 20270003,
+    "label_sample_seed": 20270002,
+    "replay_batch_size": 4,
+    "reservoir_seed": 20270001
+  }
+}

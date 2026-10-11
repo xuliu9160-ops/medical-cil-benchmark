@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "method": "mir",
+  "method_hyperparameters": {
+    "candidates": 50,
+    "capacity": 500,
+    "replay_batch_size": 4,
+    "seed": 2028
+  }
+}

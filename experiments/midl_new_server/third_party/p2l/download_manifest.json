@@ -1,0 +1,79 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/README.md",
+    "path": "author/README.md",
+    "sha256": "635264da460428a0e72af5b60b0b3544d45ed0918c6bc360d5ae4253e708731a",
+    "bytes": 2550,
+    "fetched_utc": "2026-10-10T00:58:43.468724+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/LICENSE",
+    "path": "author/LICENSE",
+    "sha256": "b208c52b00a2df2c8f4c3298c34407bf2bfe409968213372251c91fcc737a1a5",
+    "bytes": 11354,
+    "fetched_utc": "2026-10-10T00:58:43.533089+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/models/ca_model/vit_adapter_21k.py",
+    "path": "author/models/ca_model/vit_adapter_21k.py",
+    "sha256": "e0b1bb5bfe0ca3a9e4af36cc81dd2a9ab170a0a2d9012f69e480fa1ce4e2a6b1",
+    "bytes": 17542,
+    "fetched_utc": "2026-10-10T00:58:43.600796+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/models/ca_model/ca_model.py",
+    "path": "author/models/ca_model/ca_model.py",
+    "sha256": "42a225d55c837f96364856aa86f6f3de4468a256e33538268cf157d07feafd14",
+    "bytes": 5318,
+    "fetched_utc": "2026-10-10T00:58:43.667840+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/models/ca_p2l/clip/model_adapter.py",
+    "path": "author/models/ca_p2l/clip/model_adapter.py",
+    "sha256": "6692e8fa2b566a541f90a2026fd4ad6930723c7472fd260f9458aa26bf2595c5",
+    "bytes": 24497,
+    "fetched_utc": "2026-10-10T00:58:43.735217+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/models/ca_p2l/ca_p2l.py",
+    "path": "author/models/ca_p2l/ca_p2l.py",
+    "sha256": "dbf90b41378fe9514e262d4076e86866c1d36bb52324aaceb142226b29337f33",
+    "bytes": 3037,
+    "fetched_utc": "2026-10-10T00:58:43.801052+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/engine.py",
+    "path": "author/engine.py",
+    "sha256": "0d1c11542e957501ad0d32917244544e797e5a82685c124f1731c07079ddbd7f",
+    "bytes": 19631,
+    "fetched_utc": "2026-10-10T00:58:43.864406+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/configs/ca_p2l.yaml",
+    "path": "author/configs/ca_p2l.yaml",
+    "sha256": "019f5b604471e1331e84360789fbbb5dd2ec2ea42dc717ae1709455332d39ed4",
+    "bytes": 1231,
+    "fetched_utc": "2026-10-10T00:58:43.938763+00:00"
+  },
+  {
+    "url": "https://api.github.com/repos/Songlin-Dong/MLCIL_P2L-CA/commits/eb848581b556bb900297ec87e772158293c8d6e3",
+    "path": "sources/commit.json",
+    "sha256": "dfece592d509391d48efc27c23d23afa3fbb890c466ebf77165240847cfbf9a0",
+    "bytes": 5328,
+    "fetched_utc": "2026-10-10T00:58:44.124101+00:00"
+  },
+  {
+    "url": "https://api.github.com/repos/Songlin-Dong/MLCIL_P2L-CA/git/trees/eb848581b556bb900297ec87e772158293c8d6e3?recursive=1",
+    "path": "sources/tree.json",
+    "sha256": "1cc5072cdfe1d254763bcd708d7719cc673c5ca032a7f88618de08f6bc544b0b",
+    "bytes": 37979,
+    "fetched_utc": "2026-10-10T00:58:44.253714+00:00"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Songlin-Dong/MLCIL_P2L-CA/eb848581b556bb900297ec87e772158293c8d6e3/models/ca_model/clip/prompt_learner.py",
+    "path": "author/models/ca_model/clip/prompt_learner.py",
+    "sha256": "2ce770994d5761707138bba42b0d9ed89ab4224440d8c3f7d16d07cecbf63d05",
+    "bytes": 9700,
+    "fetched_utc": "2026-10-10T01:07:18.676977+00:00"
+  }
+]

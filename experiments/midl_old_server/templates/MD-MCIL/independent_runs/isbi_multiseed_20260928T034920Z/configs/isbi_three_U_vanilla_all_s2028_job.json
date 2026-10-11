@@ -1,0 +1,35 @@
+{
+  "family": "three",
+  "method": "vanilla",
+  "system": "U",
+  "source": "all",
+  "group": "C",
+  "reference_run_id": "formal_v011_s2027_20260909_r3_vanilla",
+  "reference_path": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v011_s2027_20260909_r3_vanilla",
+  "code": "@WORKSPACE@/MD-MCIL/code/formal-readiness",
+  "code_commit": "0d62297e7b1554cefd8c969e68d60f779e0f0f4d",
+  "historical_visible": "1",
+  "historical_gpu_name": null,
+  "status": "PENDING_PREPARATION",
+  "seed": 2028,
+  "priority": 2,
+  "run_id": "isbi_three_U_vanilla_all_s2028",
+  "system_id": "isbi_three_U_vanilla_s2028",
+  "gpu": 0,
+  "run_root": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_three_U_vanilla_all_s2028",
+  "kind": "cil",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_vanilla_all_s2028_plan.json",
+  "method_config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_vanilla_all_s2028_method.json",
+  "gpu_uuid": "@GPU0_UUID@",
+  "expected_updates": [
+    9050,
+    9050,
+    9050
+  ],
+  "dependencies": [
+    "isbi_T0_four_s2028"
+  ],
+  "t0_source": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_T0_four_s2028/checkpoints/complete_T0.pt",
+  "t0_source_plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_four_s2028_plan.json",
+  "state_mode": "boundary"
+}

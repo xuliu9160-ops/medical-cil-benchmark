@@ -1,0 +1,35 @@
+{
+  "source": "/data/liujiax/cvpr_preparation/20260930T032705Z/outputs/cost_summary.json",
+  "sha256": "acca1ee5a7069a27a00efbc4ce2154c7a3c8a8dfbacbf0f6b79a13700ebdb2c1",
+  "historical_cost": {
+    "arms": {
+      "scratch": {
+        "training_and_dev_seconds_including_failed_attempts": 4834.709183856961,
+        "minutes": 80.57848639761602,
+        "peak_allocated_gib": 7.125751972198486,
+        "peak_reserved_gib": 7.8125,
+        "excluded_time": "queue waiting, environment/bootstrap and CPU technical verification"
+      },
+      "dino": {
+        "training_and_dev_seconds_including_failed_attempts": 4684.0520847131265,
+        "minutes": 78.06753474521878,
+        "peak_allocated_gib": 7.125874042510986,
+        "peak_reserved_gib": 7.890625,
+        "excluded_time": "queue waiting, environment/bootstrap and CPU technical verification"
+      }
+    },
+    "effective_research_updates": 18100,
+    "discarded_failed_attempt_updates": {
+      "scratch": 122,
+      "dino": 151
+    },
+    "technical_updates": 4,
+    "total_completed_optimizer_updates_including_replays_and_checks": 18377,
+    "failed_forward_attempts_without_update": 2
+  },
+  "scope": "existing scratch + DINO arms; common encoder uses DINO portion only; no new work",
+  "DINO_effective_updates": 9050,
+  "DINO_replays": 151,
+  "technical_updates_all_arms": 4,
+  "attribution_limit": "4 technical checks not attributed solely to the common encoder; no future-seed cost invented"
+}

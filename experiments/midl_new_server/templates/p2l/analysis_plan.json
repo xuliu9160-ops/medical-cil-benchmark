@@ -1,0 +1,68 @@
+{
+  "frozen_before_formal_train": true,
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "all_72_retained": true,
+  "mAP": "mean of within-disease legal-source AP means",
+  "F": "signed historical pre-final maximum AP minus final, classes first learned before final only",
+  "Fmean_Fws": "mean/max of CM/PE x CXR/CT first-to-final AUROC loss; signed",
+  "source_cohorts": [
+    "CXR silver",
+    "CXR expert",
+    "CT; report once, never mix silver/expert populations"
+  ],
+  "bootstrap": {
+    "replicates": 10000,
+    "comparisons": [
+      [
+        "AdaptFormer64_seqFT",
+        "FT_matched"
+      ],
+      [
+        "AdaptFormer64_seqFT",
+        "MAS_matched_lambda1"
+      ],
+      [
+        "P2L_CA",
+        "FT_matched"
+      ],
+      [
+        "P2L_CA",
+        "MAS_matched_lambda1"
+      ],
+      [
+        "L2P",
+        "FT_matched"
+      ],
+      [
+        "L2P",
+        "MAS_matched_lambda1"
+      ],
+      [
+        "MULTI_LANE",
+        "FT_matched"
+      ],
+      [
+        "MULTI_LANE",
+        "MAS_matched_lambda1"
+      ]
+    ],
+    "endpoints": [
+      "CM/PE source-specific final AP and AUROC differences",
+      "CM/PE source-specific first-to-final AP/AUROC change differences"
+    ],
+    "case_pairing": "same protocol/seed/source/case; sources independent",
+    "degenerate": "undefined resamples excluded without replacement, count disclosed",
+    "interval": "95% descriptive percentile",
+    "seed_uncertainty": false,
+    "three_seed": "mean/sample SD ddof1; synchronized patient-cluster CI of mean fitted-model effect, not training-seed CI"
+  },
+  "eval_batch_size": 8,
+  "shuffle": false,
+  "drop_last": false,
+  "checkpoint": "epoch10; no best selection",
+  "supplement_rule": "immutable A version remains; later resolved cells require explicit specification amendment before new jobs"
+}

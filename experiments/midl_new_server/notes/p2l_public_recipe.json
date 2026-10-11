@@ -1,0 +1,313 @@
+{
+  "schema_version": 2,
+  "authority": "user handover V2; supersedes native training recipes",
+  "profile": "target_dual_source_benchmark",
+  "safety": {
+    "enabled": true,
+    "allow_training": true,
+    "allowed_GPU_UUIDs": [
+      "GPU-b8ae316c-0631-ec12-14d6-56065338d48a",
+      "GPU-b47a7e91-db36-553f-d2ad-3bf0986880f3",
+      "GPU-51d1adb3-50da-1f50-7b37-b8c73de8e523",
+      "GPU-1ed81a4a-7465-26e4-d444-4df23fdaad10"
+    ],
+    "authority": "current user four protocols/three seeds; first A publication then B"
+  },
+  "recipe": {
+    "epochs_per_stage": 10,
+    "optimizer": {
+      "name": "AdamW",
+      "base_lr": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "trainable_non_classifier_weight_decay": 0.05,
+      "final_disease_classifier_weight_decay": 0.0,
+      "grouping": "explicit parameter identity; frozen excluded; no bias/norm exemption",
+      "lr_scaling": false,
+      "prompt_key_lr_multiplier": 1
+    },
+    "scheduler": {
+      "name": "frozen WarmupCosineScheduler",
+      "unit": "optimizer_updates",
+      "warmup_ratio": 0.1,
+      "warmup_rounding": "int(total_steps * 0.1)",
+      "min_lr_ratio": 0.1,
+      "construction": "applies step 0 LR",
+      "call_order": "after each actual optimizer update",
+      "last_update_index": "total_steps-1"
+    },
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "anchor": "native_3d",
+    "companion_policy": "deterministic_cycle",
+    "drop_last": false,
+    "source_weights": {
+      "native_2d": 0.5,
+      "native_3d": 0.5
+    },
+    "dtype": "float32",
+    "amp": false,
+    "gradient_clip": null,
+    "gradient_accumulation": 1,
+    "updates_per_logical_batch": 1,
+    "checkpoint_selection": "complete epoch 10 stage end",
+    "stage_order": [
+      "T0",
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "cumulative_classes": [
+      6,
+      10,
+      14,
+      18
+    ],
+    "supervision_policy": "introduced_only",
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "protocol_stage_counts": {
+      "ordinary4": [
+        6,
+        4,
+        4,
+        4
+      ],
+      "ordinary3": [
+        6,
+        6,
+        6
+      ],
+      "exposure4": [
+        6,
+        4,
+        4,
+        4
+      ],
+      "shared5": [
+        2,
+        2,
+        1
+      ]
+    }
+  },
+  "protocol": {
+    "path": "/data/liujiax/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+    "sha256": "874c69b337211cdd54fc3b64dc587b6d0a6f0339a416d1e682b8541225a8776a",
+    "global_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Lung Nodule",
+      "Medical Material",
+      "Pericardial Effusion",
+      "Bronchiectasis",
+      "Atelectasis",
+      "Arterial Wall Calcification",
+      "Hiatal Hernia",
+      "Mosaic Attenuation Pattern",
+      "Pleural Effusion",
+      "Interlobular Septal Thickening",
+      "Coronary Artery Wall Calcification",
+      "Lymphadenopathy",
+      "Consolidation",
+      "Emphysema",
+      "Pulmonary Fibrotic Sequela",
+      "Peribronchial Thickening"
+    ],
+    "stages": [
+      {
+        "name": "T0",
+        "introduced_classes": [
+          "Lung Opacity",
+          "Cardiomegaly",
+          "Lung Nodule",
+          "Medical Material",
+          "Pericardial Effusion",
+          "Bronchiectasis"
+        ],
+        "supervised_classes_by_source": {
+          "native_2d": [
+            "Lung Opacity",
+            "Cardiomegaly"
+          ],
+          "native_3d": [
+            "Lung Opacity",
+            "Cardiomegaly",
+            "Lung Nodule",
+            "Medical Material",
+            "Pericardial Effusion",
+            "Bronchiectasis"
+          ]
+        }
+      },
+      {
+        "name": "T1",
+        "introduced_classes": [
+          "Atelectasis",
+          "Arterial Wall Calcification",
+          "Hiatal Hernia",
+          "Mosaic Attenuation Pattern"
+        ],
+        "supervised_classes_by_source": {
+          "native_2d": [
+            "Atelectasis"
+          ],
+          "native_3d": [
+            "Atelectasis",
+            "Arterial Wall Calcification",
+            "Hiatal Hernia",
+            "Mosaic Attenuation Pattern"
+          ]
+        }
+      },
+      {
+        "name": "T2",
+        "introduced_classes": [
+          "Pleural Effusion",
+          "Interlobular Septal Thickening",
+          "Coronary Artery Wall Calcification",
+          "Lymphadenopathy"
+        ],
+        "supervised_classes_by_source": {
+          "native_2d": [
+            "Pleural Effusion"
+          ],
+          "native_3d": [
+            "Pleural Effusion",
+            "Interlobular Septal Thickening",
+            "Coronary Artery Wall Calcification",
+            "Lymphadenopathy"
+          ]
+        }
+      },
+      {
+        "name": "T3",
+        "introduced_classes": [
+          "Consolidation",
+          "Emphysema",
+          "Pulmonary Fibrotic Sequela",
+          "Peribronchial Thickening"
+        ],
+        "supervised_classes_by_source": {
+          "native_2d": [
+            "Consolidation"
+          ],
+          "native_3d": [
+            "Consolidation",
+            "Emphysema",
+            "Pulmonary Fibrotic Sequela",
+            "Peribronchial Thickening"
+          ]
+        }
+      }
+    ],
+    "patient_split_seed": "unchanged frozen manifest release",
+    "native_inputs": {
+      "CXR": [
+        1,
+        224,
+        224
+      ],
+      "CT": [
+        1,
+        112,
+        112,
+        112
+      ]
+    },
+    "paired": false,
+    "CT_slices_as_samples": false
+  },
+  "initialization": {
+    "group": "same_seed_medical_DINO_T0_encoder_then_own_method_T0",
+    "load": "two tokenizers + backbone tokens/positions/norms only",
+    "discard": [
+      "old head",
+      "old optimizer",
+      "old scheduler",
+      "old Omega/anchor",
+      "old method state"
+    ],
+    "same_seed_encoder_hash_required": true,
+    "method_T0_required": true,
+    "shared_preadaptation_updates_per_seed": 9050
+  },
+  "stage_lifecycle": [
+    "expand/copy modules and classifiers",
+    "freeze old modules and establish explicit trainable whitelist",
+    "method on_stage_start with persistent state",
+    "build new optimizer",
+    "build scheduler",
+    "do not rebuild between epochs",
+    "resume restores saved model/optimizer/scheduler/method/RNG instead of stage reinitialization"
+  ],
+  "source_loss_formula": "Lsup = 0.5 * sum(Mcxr*ell)/max(1,sum(Mcxr)) + 0.5 * sum(Mct*ell)/max(1,sum(Mct)); M=source_valid_label_mask AND observedness AND current_legal_supervision. Invalid targets sanitized before elementwise loss; zero source mask gives 0 without renormalizing other weight.",
+  "auxiliary_losses": {
+    "L2P": "Lsup - sum_n,sum_selected_k cosine(query_n,key_k)/actual_N; coefficient 1; no division by k; all queries retained even if disease mask zero",
+    "P2L_CA": "ASL elements rather than BCE; no auxiliary loss",
+    "MAS_matched_lambda1": "Lsup + 1 * sum Omega*(theta-anchor)^2, no half; fresh Omega at own T0"
+  },
+  "randomness": {
+    "data_order": "epoch_seed = seed*7919+epoch; source_seed=epoch_seed*2+source_index",
+    "modules": "CPU isolated_rng(seed*1000003+732451+stage+1); preserve global CPU RNG",
+    "head": "benchmark deterministic per-class row RNG except source-defined L2P zeros / MULTI-LANE trunc_normal / P2L Linear default; detailed ledger",
+    "split_seed": "unchanged"
+  },
+  "evaluation_future": {
+    "enabled": true,
+    "dev_before_test_seal": true,
+    "historical_test_never_seen_claim": false,
+    "eval_batch_size_per_source": 8,
+    "shuffle": false,
+    "drop_last": false,
+    "order": "frozen manifest included-row order within each existing source loader",
+    "L2P": "one batchwise vote per actual evaluation source batch (including short tail); no arbitrary microchunking; batch dependent predictions",
+    "task_id": false,
+    "source_disease_table_selects_module": false,
+    "metrics": [
+      "mAP",
+      "signed AP forgetting F",
+      "disease x source AP/AUROC",
+      "CM/PE first-to-final retention",
+      "Fmean",
+      "Fws",
+      "legal support",
+      "per-case predictions",
+      "cost"
+    ]
+  },
+  "budget": {
+    "planned_trajectories": 72,
+    "wave_A_trajectories": 24,
+    "wave_B_trajectories": 48,
+    "method_updates_unduplicated": 1955520,
+    "preadapt_max": 81450,
+    "ordinary3_encoder_reuse": true,
+    "FT_MAS_shared_own_T0_savings": 108600,
+    "new_updates_if_all72": 1819770,
+    "SPEC_GAP_planned_cells": 12,
+    "do_not_shrink_matrix": true,
+    "technical_omega_inference_statistics": "separate",
+    "historical_ordinary4_preadapt_updates": 27150,
+    "additional_cross_protocol_own_T0_savings": 81450,
+    "new_updates_currently_executable": 1493850
+  },
+  "non_goals": [
+    "new datasets",
+    "old server",
+    "GPU4-7",
+    "DDP",
+    "strength grids",
+    "delayed",
+    "order full cross"
+  ],
+  "source_loss_exposure_exception": "actual per-step source sample fraction; original ExposureLoader; MAS Omega always .5/.5 full pools"
+}

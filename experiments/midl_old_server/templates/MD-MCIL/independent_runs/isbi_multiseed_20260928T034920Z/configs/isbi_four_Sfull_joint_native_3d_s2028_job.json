@@ -1,0 +1,18 @@
+{
+  "kind": "sfull",
+  "run_id": "isbi_four_Sfull_joint_native_3d_s2028",
+  "code": "@WORKSPACE@/MD-MCIL/code/unified-vs-separate-20260919",
+  "gpu": 0,
+  "gpu_uuid": "@GPU0_UUID@",
+  "seed": 2028,
+  "priority": 1,
+  "source": "native_3d",
+  "method": "joint",
+  "reference_run_id": "uvs_four_joint_native_3d_20260919_r1",
+  "reference_path": "@WORKSPACE@/MD-MCIL/independent_runs/unified_vs_separate_20260919/runs/uvs_four_joint_native_3d_20260919_r1",
+  "dependencies": [],
+  "expected_updates": [
+    27170
+  ],
+  "config": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_Sfull_joint_native_3d_s2028_sfull.json"
+}

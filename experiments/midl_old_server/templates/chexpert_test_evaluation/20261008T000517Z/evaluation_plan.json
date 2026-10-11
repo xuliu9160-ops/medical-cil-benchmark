@@ -1,0 +1,181 @@
+{
+  "frozen_utc": "2026-10-06T23:38:19.915884+00:00",
+  "status": "FROZEN_BEFORE_THIS_RUN_TEST_DECODE_AND_ANY_TEST_PREDICTION",
+  "prior_access": "I accessed test labels/identities and sampled images before this freeze; B/B2 validation results previously visible. No claim entire study externally unseen. B2 snapshot checked. No actual test outcome used.",
+  "scope": {
+    "incremental_configurations": 9,
+    "stages": [
+      "T0",
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "seeds": [
+      2027,
+      2028,
+      2029
+    ],
+    "incremental_slots": 108,
+    "Joint_endpoints": 3,
+    "logical_slots": 111,
+    "new_training": false
+  },
+  "classes": [
+    {
+      "name": "Lung Opacity",
+      "global_class_id": 0,
+      "first_legal_stage": "T0"
+    },
+    {
+      "name": "Cardiomegaly",
+      "global_class_id": 1,
+      "first_legal_stage": "T0"
+    },
+    {
+      "name": "Atelectasis",
+      "global_class_id": 6,
+      "first_legal_stage": "T1"
+    },
+    {
+      "name": "Pleural Effusion",
+      "global_class_id": 10,
+      "first_legal_stage": "T2"
+    },
+    {
+      "name": "Consolidation",
+      "global_class_id": 14,
+      "first_legal_stage": "T3"
+    }
+  ],
+  "unit": "Study; classwise max probability over all eligible frontal images; patient cluster for uncertainty",
+  "positive_patient_four_cells": "Patient positive if any valid positive Study for disease. Old/new detection = any eligible positive Study detected at fixed threshold. Unknown Studies never negative. Study operating points reported separately.",
+  "label_rules": "explicit 0/1 numeric and boolean; -1/blank/unknown masked; only learned classes; AP and AUROC NA if either class absent; ECE/Brier defined with observed labels even single class; missing predictions invalidate that metric row rather than silently reducing cohort",
+  "preprocessing": "exact B decoder and normalise; L, bilinear longest224, centered zero padding, uint8/255 mean.5 std.25 single channel",
+  "forward": {
+    "eval": true,
+    "deterministic": true,
+    "order": "lexicographic full metadata Path",
+    "batch": 8,
+    "precision": "FP32",
+    "autocast": false,
+    "TF32": false,
+    "sigmoid_once": true,
+    "TTA": false,
+    "device": "UNASSIGNED_OWNER_HANDOFF_REQUIRED"
+  },
+  "thresholds": {
+    "source": "B internal MIMIC dev first legal stage Study max",
+    "sha256": "eacabe4a2076b45346e76d1c9f143c2ad1e1ad572f4720926dba6dcfceb37ba2",
+    "rows_expected": 300,
+    "keys": [
+      "key",
+      "seed",
+      "class_id",
+      "point"
+    ],
+    "points": [
+      "sensitivity90",
+      "youden"
+    ],
+    "subsequent_stages": "same exact frozen threshold",
+    "positive_rule": "probability >= threshold",
+    "refit_or_calibration": false,
+    "warning": "internal empirical sensitivity90 does not guarantee external sensitivity 90%"
+  },
+  "Joint": {
+    "own_endpoint": "own frozen Joint thresholds only, distinct table",
+    "shared_old_comparison": "separate table; each pair cites frozen old model/seed/class/point row; no fit",
+    "retention": "NA; offline endpoint only"
+  },
+  "metrics": [
+    "AP",
+    "AUROC",
+    "ECE",
+    "Brier",
+    "support",
+    "sensitivity",
+    "specificity"
+  ],
+  "calibration": {
+    "bins": 10,
+    "edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "closure": "left closed right open; last includes 1",
+    "B_semantics": true
+  },
+  "retention": {
+    "definition": "signed final minus first legal stage",
+    "Consolidation": "T3 first; NO_POST_INTRODUCTION_WINDOW, not zero-success",
+    "focus": [
+      "Cardiomegaly",
+      "Pleural Effusion"
+    ]
+  },
+  "primary": {
+    "method": "mas_lambda_0p25",
+    "reference": "mas",
+    "source": "CXR",
+    "disease": "Cardiomegaly",
+    "metric": "AUROC",
+    "contrast": "(AUROC_T3-AUROC_tau)_.25 - (AUROC_T3-AUROC_tau)_1",
+    "tau": "T0",
+    "direct_paired_contrast_CI": true
+  },
+  "secondary": {
+    "disease": "Pleural Effusion",
+    "tau": "T2",
+    "same_method_contrast": true,
+    "supplemental": [
+      "mas_lambda_0p5 versus mas",
+      "other fixed 111-slot methods"
+    ],
+    "operating_points": "paired final-minus-first sensitivity/specificity; paired difference of those changes; positive-patient 2x2 and distinct lost/all-positive vs lost/old-TP"
+  },
+  "bootstrap": {
+    "primary_paired_repetitions": 10000,
+    "descriptive_repetitions": 1000,
+    "seed": 271828,
+    "descriptive_seed": 314159,
+    "rng": "numpy default_rng PCG64 multinomial patient multiplicities; sorted full eligible patient population including all-unknown-label patients",
+    "sharing": "one 10000-draw patient index matrix shared across every method, stage, class and model seed; a separate shared 1000 matrix for descriptive summaries",
+    "confidence": 0.95,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "quantile_method": "linear",
+    "valid_required_fraction": 0.9,
+    "invalid": "no positive/no negative/missing endpoint -> invalid draw; report valid/invalid; fewer than 9000 or 900 respectively -> NA CI",
+    "patient_uncertainty": "conditional on trained models; not training-seed uncertainty"
+  },
+  "seed_summary": "each seed separately then mean and sample SD ddof=1 across all 3; no pooling; incomplete triplet -> NA aggregate with available count",
+  "multiplicity": "single named primary contrast evaluated per seed; no pooled confirmatory hypothesis test; per-seed CIs unadjusted marginal. PE secondary and all other contrasts descriptive, no familywise claim.",
+  "selection": "only existing internal-dev frozen selection mapping; OUT_OF_PREPARED_MATRIX if absent; no candidate expansion or external winner selection",
+  "reporting": "CXR-only retention/capability cost; never double-source Fws/Gamma; validation/test separate; five project classes differ from official competition five (Edema excluded here)",
+  "limitations": "No automatic clinical noninferiority or deployment safety conclusion; inherited aspect ratio/padding and unknown AP/PA mix disclosed, no subtype analysis; all exclusions fixed independently of outcome",
+  "execution": {
+    "real_model_load": false,
+    "real_inference": false,
+    "real_evaluation": false,
+    "automatic_resume": false
+  },
+  "formal_execution": {
+    "frozen_utc": "2026-10-08T00:08:54.128708+00:00",
+    "authorization": "current user explicit fixed111 inference+statistics; training0",
+    "P_plan_sha256": "387c28f70fcfa485c6b9c1fa93850a9f9335522734da747ad745b4892f8a61cd",
+    "positive_four_cells": "Primary four-cell report in positive Study units as explicitly requested this turn; P positive-patient companion retained. This dataset has one Study per patient.",
+    "selection_tables": "V2 frozen pool14 and pool20 mapping; macro-AP mean of five test CXR T3 classes only when all valid; CM/PE signed changes and CXR two-class worst loss; capability cost=max_mAP selection macroAP minus constrained selection macroAP. Primary mapping epsilon .02; all mappings archived; out-of-matrix never replaced.",
+    "execution": true
+  }
+}

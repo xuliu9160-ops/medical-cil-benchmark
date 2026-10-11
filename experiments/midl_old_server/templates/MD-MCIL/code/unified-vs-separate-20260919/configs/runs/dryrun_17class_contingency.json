@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "protocol": "configs/protocols/md_mcil_v0.1_17class.json",
+  "run": {
+    "run_id": "dryrun_17class_contingency",
+    "output_dir": "runs",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 768,
+        "depth": 12,
+        "num_heads": 12,
+        "mlp_ratio": 4.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0
+      },
+      "tokenizer_2d": {
+        "image_size": [
+          224,
+          224
+        ],
+        "patch_size": [
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "tokenizer_3d": {
+        "volume_size": [
+          112,
+          112,
+          112
+        ],
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "head_init_seed": 2027
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 1,
+    "batch_size": {
+      "native_2d": 1,
+      "native_3d": 1
+    },
+    "base_data_order_seed": 2027,
+    "model_init_seed": 2027,
+    "head_init_seed": 2027,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cpu",
+    "save_resume_every_epoch": true
+  },
+  "data": {
+    "provider": "manifest",
+    "manifest_dir": "@LICENSED_ROOT@/CIL/data/benchmark_v0.1.0/manifests_17class",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@/.."
+    },
+    "hu_intercepts": "@LICENSED_ROOT@/CIL/data/benchmark_v0.1.0/ct_rescale_intercepts.json",
+    "image_size": 224,
+    "volume_shape": [
+      112,
+      112,
+      112
+    ],
+    "allow_missing_volumes": true,
+    "eval_batch_size": 2,
+    "limit_rows": 64
+  },
+  "_comment": [
+    "Rehearsal of the pre-registered Lymphadenopathy contingency (freeze report \u00a715).",
+    "An un-rehearsed contingency is not a contingency: this plan binds the 17-class",
+    "protocol to its own manifest set -- built from the SAME patient assignment, so",
+    "the cohorts are row-for-row identical to the 18-class set -- and runs T0 end to",
+    "end so that 'we can drop Lymphadenopathy' is a demonstrated fact rather than an",
+    "intention. CT volumes still come from the placeholder path."
+  ]
+}

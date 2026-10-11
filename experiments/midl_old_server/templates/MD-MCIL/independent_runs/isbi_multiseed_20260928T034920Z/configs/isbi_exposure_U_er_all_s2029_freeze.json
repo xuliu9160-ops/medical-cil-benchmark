@@ -1,0 +1,33 @@
+{
+  "git_commit": "fb3799c061be0ee43897bcd88e11383eebe1977a",
+  "protocol_sha256": "bc83f3acf04ee3b23ef5f1216e85f604304393fb9c6806c9616e882dd98cf373",
+  "common_config_sha256": "60e31d2937b58b14ea51b76fcda2d8ada38c9c3ac269f936d3550ea637905afc",
+  "method_hyperparameters": {
+    "er": {
+      "capacity": 500,
+      "replay_batch_size": 4,
+      "replay_weight": 1.0,
+      "reservoir_seed": 20290001,
+      "replay_sample_seed": 20290002
+    }
+  },
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.3.0_exposure/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "readiness": "GO",
+  "budget_approval": "explicit user ISBI multiseed fixed matrix",
+  "execution": {
+    "cuda_visible_devices": "1"
+  },
+  "reference_run_id": "cr_exposure_er_s2027_20260913_r1",
+  "adapter_sha256": "bef8ad3e765c9f140aab96fbd8ec5ce1a3ff4b69c2d4e3c248c5a6cbadc7fdc7"
+}

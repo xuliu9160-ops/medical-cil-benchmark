@@ -1,0 +1,30 @@
+{
+  "git_commit": "8c36710e67dfbd1ac4bd5b3618138a6fca5e04c8",
+  "protocol_sha256": "717cfa642befd7cc34de85b5fa02570c47f0209a854e79dae4c4f130e663868b",
+  "common_config_sha256": "5d0be40da28c3e1e9d5d80eaf15f99275068599fbe355ad539131fb0734ab3f3",
+  "method_hyperparameters": {
+    "mas": {
+      "lambda_mas": 1.0
+    }
+  },
+  "readiness": "GO",
+  "budget_approval": "User authorized Shared5 seed2027; 9050 updates/stage; GPU preflight required by DAG",
+  "data_config": {
+    "provider": "manifest",
+    "manifest_dir": "/mnt/cv_data/users/liujiax/MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/data/manifests",
+    "roots": {
+      "native_2d": "/mnt/cv_data/users/liujiax/MD-MCIL/source_data/mimic_cxr_jpg_2.1.0",
+      "native_3d": "/mnt/cv_data/users/liujiax/MD-MCIL/source_data/ctrate_media"
+    },
+    "image_cache_dir": "/home/liujiax/md-mcil-cache/releases/benchmark_v0.1.1",
+    "volume_cache_dir": "/home/liujiax/md-mcil-cache/releases/benchmark_v0.1.1",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "eval_batch_size": 8
+  },
+  "execution": {
+    "allowed_cuda_visible_devices": [
+      "0",
+      "1"
+    ]
+  }
+}

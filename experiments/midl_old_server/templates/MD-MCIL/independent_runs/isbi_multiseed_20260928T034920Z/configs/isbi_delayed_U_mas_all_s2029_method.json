@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "method": "mas",
+  "method_hyperparameters": {
+    "lambda_mas": 1.0
+  }
+}

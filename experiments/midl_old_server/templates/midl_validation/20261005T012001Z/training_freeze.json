@@ -1,0 +1,995 @@
+{
+  "utc": "2026-10-05T01:44:56.562453+00:00",
+  "matrix": [
+    {
+      "name": "ewc_low_s2027",
+      "method": "ewc",
+      "strength": 3000.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/ewc_low_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2027",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "ewc_high_s2027",
+      "method": "ewc",
+      "strength": 30000.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/ewc_high_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_ewc/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2027",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "si_low_s2027",
+      "method": "si",
+      "strength": 300.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/si_low_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/si_strength_2",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "si_high_s2027",
+      "method": "si",
+      "strength": 3000.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/si_high_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/new_baselines_20260919/runs/additional_four_si_20260919_r1/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/regularizer_mechanism_20260925T035000Z/runs/si_strength_2",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "lwf_low_s2027",
+      "method": "lwf",
+      "strength": 0.5,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_low_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "lwf_high_s2027",
+      "method": "lwf",
+      "strength": 3.0,
+      "plan": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_high_s2027_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_lwf",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false
+    }
+  ],
+  "formal_total_updates": 108720,
+  "per_stage_new_updates": [
+    6040,
+    6040,
+    6040
+  ],
+  "inherited_T0_updates_per_sequence": 9050,
+  "T0_new_updates": 0,
+  "GPU_UUID": "@GPU1_UUID@",
+  "logical_device": "cuda:0",
+  "seed": 2027,
+  "precision": "float32 AMP false",
+  "data_loader_workers": 0,
+  "cpu_threads": 1,
+  "optimizer_and_data_config": {
+    "ewc_low_s2027": {
+      "schema_version": 1,
+      "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+      "run": {
+        "run_id": "ewc_low_s2027",
+        "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+        "model_config": {
+          "encoder": {
+            "embed_dim": 768,
+            "depth": 12,
+            "num_heads": 12,
+            "mlp_ratio": 4.0,
+            "dropout": 0.0,
+            "attention_dropout": 0.0
+          },
+          "tokenizer_2d": {
+            "image_size": [
+              224,
+              224
+            ],
+            "patch_size": [
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "tokenizer_3d": {
+            "volume_size": [
+              112,
+              112,
+              112
+            ],
+            "patch_size": [
+              16,
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "head_init_seed": 2027
+        },
+        "optimizer": {
+          "name": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "epochs_per_stage": 10,
+        "batch_size": {
+          "native_2d": 32,
+          "native_3d": 8
+        },
+        "base_data_order_seed": 2027,
+        "model_init_seed": 2027,
+        "head_init_seed": 2027,
+        "warmup_ratio": 0.1,
+        "min_lr_ratio": 0.1,
+        "drop_last": false,
+        "device": "cuda:0",
+        "save_resume_every_epoch": true,
+        "run_tier": "formal",
+        "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/ewc_low_s2027_freeze.json"
+      },
+      "data": {
+        "provider": "manifest",
+        "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+        "roots": {
+          "native_2d": "@MIMIC_ROOT@",
+          "native_3d": "@CT_ROOT@"
+        },
+        "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+        "eval_batch_size": 8
+      }
+    },
+    "ewc_high_s2027": {
+      "schema_version": 1,
+      "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+      "run": {
+        "run_id": "ewc_high_s2027",
+        "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+        "model_config": {
+          "encoder": {
+            "embed_dim": 768,
+            "depth": 12,
+            "num_heads": 12,
+            "mlp_ratio": 4.0,
+            "dropout": 0.0,
+            "attention_dropout": 0.0
+          },
+          "tokenizer_2d": {
+            "image_size": [
+              224,
+              224
+            ],
+            "patch_size": [
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "tokenizer_3d": {
+            "volume_size": [
+              112,
+              112,
+              112
+            ],
+            "patch_size": [
+              16,
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "head_init_seed": 2027
+        },
+        "optimizer": {
+          "name": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "epochs_per_stage": 10,
+        "batch_size": {
+          "native_2d": 32,
+          "native_3d": 8
+        },
+        "base_data_order_seed": 2027,
+        "model_init_seed": 2027,
+        "head_init_seed": 2027,
+        "warmup_ratio": 0.1,
+        "min_lr_ratio": 0.1,
+        "drop_last": false,
+        "device": "cuda:0",
+        "save_resume_every_epoch": true,
+        "run_tier": "formal",
+        "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/ewc_high_s2027_freeze.json"
+      },
+      "data": {
+        "provider": "manifest",
+        "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+        "roots": {
+          "native_2d": "@MIMIC_ROOT@",
+          "native_3d": "@CT_ROOT@"
+        },
+        "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+        "eval_batch_size": 8
+      }
+    },
+    "si_low_s2027": {
+      "schema_version": 1,
+      "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+      "run": {
+        "run_id": "si_low_s2027",
+        "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+        "model_config": {
+          "encoder": {
+            "embed_dim": 768,
+            "depth": 12,
+            "num_heads": 12,
+            "mlp_ratio": 4.0,
+            "dropout": 0.0,
+            "attention_dropout": 0.0
+          },
+          "tokenizer_2d": {
+            "image_size": [
+              224,
+              224
+            ],
+            "patch_size": [
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "tokenizer_3d": {
+            "volume_size": [
+              112,
+              112,
+              112
+            ],
+            "patch_size": [
+              16,
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "head_init_seed": 2027
+        },
+        "optimizer": {
+          "name": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "epochs_per_stage": 10,
+        "batch_size": {
+          "native_2d": 32,
+          "native_3d": 8
+        },
+        "base_data_order_seed": 2027,
+        "model_init_seed": 2027,
+        "head_init_seed": 2027,
+        "warmup_ratio": 0.1,
+        "min_lr_ratio": 0.1,
+        "drop_last": false,
+        "device": "cuda:0",
+        "save_resume_every_epoch": true,
+        "run_tier": "formal",
+        "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/si_low_s2027_freeze.json"
+      },
+      "data": {
+        "provider": "manifest",
+        "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+        "roots": {
+          "native_2d": "@MIMIC_ROOT@",
+          "native_3d": "@CT_ROOT@"
+        },
+        "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+        "eval_batch_size": 8
+      }
+    },
+    "si_high_s2027": {
+      "schema_version": 1,
+      "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+      "run": {
+        "run_id": "si_high_s2027",
+        "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+        "model_config": {
+          "encoder": {
+            "embed_dim": 768,
+            "depth": 12,
+            "num_heads": 12,
+            "mlp_ratio": 4.0,
+            "dropout": 0.0,
+            "attention_dropout": 0.0
+          },
+          "tokenizer_2d": {
+            "image_size": [
+              224,
+              224
+            ],
+            "patch_size": [
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "tokenizer_3d": {
+            "volume_size": [
+              112,
+              112,
+              112
+            ],
+            "patch_size": [
+              16,
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "head_init_seed": 2027
+        },
+        "optimizer": {
+          "name": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "epochs_per_stage": 10,
+        "batch_size": {
+          "native_2d": 32,
+          "native_3d": 8
+        },
+        "base_data_order_seed": 2027,
+        "model_init_seed": 2027,
+        "head_init_seed": 2027,
+        "warmup_ratio": 0.1,
+        "min_lr_ratio": 0.1,
+        "drop_last": false,
+        "device": "cuda:0",
+        "save_resume_every_epoch": true,
+        "run_tier": "formal",
+        "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/si_high_s2027_freeze.json"
+      },
+      "data": {
+        "provider": "manifest",
+        "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+        "roots": {
+          "native_2d": "@MIMIC_ROOT@",
+          "native_3d": "@CT_ROOT@"
+        },
+        "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+        "eval_batch_size": 8
+      }
+    },
+    "lwf_low_s2027": {
+      "schema_version": 1,
+      "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+      "run": {
+        "run_id": "lwf_low_s2027",
+        "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+        "model_config": {
+          "encoder": {
+            "embed_dim": 768,
+            "depth": 12,
+            "num_heads": 12,
+            "mlp_ratio": 4.0,
+            "dropout": 0.0,
+            "attention_dropout": 0.0
+          },
+          "tokenizer_2d": {
+            "image_size": [
+              224,
+              224
+            ],
+            "patch_size": [
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "tokenizer_3d": {
+            "volume_size": [
+              112,
+              112,
+              112
+            ],
+            "patch_size": [
+              16,
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "head_init_seed": 2027
+        },
+        "optimizer": {
+          "name": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "epochs_per_stage": 10,
+        "batch_size": {
+          "native_2d": 32,
+          "native_3d": 8
+        },
+        "base_data_order_seed": 2027,
+        "model_init_seed": 2027,
+        "head_init_seed": 2027,
+        "warmup_ratio": 0.1,
+        "min_lr_ratio": 0.1,
+        "drop_last": false,
+        "device": "cuda:0",
+        "save_resume_every_epoch": true,
+        "run_tier": "formal",
+        "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_low_s2027_freeze.json"
+      },
+      "data": {
+        "provider": "manifest",
+        "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+        "roots": {
+          "native_2d": "@MIMIC_ROOT@",
+          "native_3d": "@CT_ROOT@"
+        },
+        "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+        "eval_batch_size": 8
+      }
+    },
+    "lwf_high_s2027": {
+      "schema_version": 1,
+      "protocol": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/protocol.json",
+      "run": {
+        "run_id": "lwf_high_s2027",
+        "output_dir": "@WORKSPACE@/midl_validation/20261005T012001Z/runs",
+        "model_config": {
+          "encoder": {
+            "embed_dim": 768,
+            "depth": 12,
+            "num_heads": 12,
+            "mlp_ratio": 4.0,
+            "dropout": 0.0,
+            "attention_dropout": 0.0
+          },
+          "tokenizer_2d": {
+            "image_size": [
+              224,
+              224
+            ],
+            "patch_size": [
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "tokenizer_3d": {
+            "volume_size": [
+              112,
+              112,
+              112
+            ],
+            "patch_size": [
+              16,
+              16,
+              16
+            ],
+            "in_channels": 1,
+            "embed_dim": 768
+          },
+          "head_init_seed": 2027
+        },
+        "optimizer": {
+          "name": "adamw",
+          "learning_rate": 0.0001,
+          "weight_decay": 0.05,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08
+        },
+        "epochs_per_stage": 10,
+        "batch_size": {
+          "native_2d": 32,
+          "native_3d": 8
+        },
+        "base_data_order_seed": 2027,
+        "model_init_seed": 2027,
+        "head_init_seed": 2027,
+        "warmup_ratio": 0.1,
+        "min_lr_ratio": 0.1,
+        "drop_last": false,
+        "device": "cuda:0",
+        "save_resume_every_epoch": true,
+        "run_tier": "formal",
+        "release_freeze": "@WORKSPACE@/midl_validation/20261005T012001Z/configs/lwf_high_s2027_freeze.json"
+      },
+      "data": {
+        "provider": "manifest",
+        "manifest_dir": "@WORKSPACE@/MD-MCIL/data/benchmark_v0.2.0/manifests",
+        "roots": {
+          "native_2d": "@MIMIC_ROOT@",
+          "native_3d": "@CT_ROOT@"
+        },
+        "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+        "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+        "eval_batch_size": 8
+      }
+    }
+  },
+  "model_T0_hash": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+  "static_method_state_hashes": {
+    "ewc": "a75f1ae5f8662df000f47d45fe4ada5d35044f886e8dc9761ed6e1ce2df80f97",
+    "si": "1f3b448b6b87866d605c455fbe1cf61e7b404564adcea39a336f8e97052e1f7d",
+    "lwf": "51d7771748444aae3dbb89de9e8e190b9cccca279c829ecd86f2d2ce20b1adf0"
+  },
+  "source_code_copy": {
+    "source": "@WORKSPACE@/MD-MCIL/code/regularizer-mechanism-20260925",
+    "source_commit": "a090028efa370c79714a1be1d6fe459040f67ff3",
+    "files": [
+      {
+        "path": "src/remcil/__init__.py",
+        "sha256": "39e4f58e0e65ae49003d3b64b464b0844c0b9c034733f45887c4777316a0a23a"
+      },
+      {
+        "path": "src/remcil/cli/__init__.py",
+        "sha256": "aabbf31a251084f7faff3e604042716bb98cc32156c462fb1cbaeac2c2bda847"
+      },
+      {
+        "path": "src/remcil/cli/evaluate.py",
+        "sha256": "384b845a90832690cf344832c5d0118ab81a7c2ca757f2548f8124a586a31a0a"
+      },
+      {
+        "path": "src/remcil/cli/registry.py",
+        "sha256": "cd8e7bb3f1df07b300fbe34899d38b838140aa7c8d183f5256b61357eae1452a"
+      },
+      {
+        "path": "src/remcil/cli/run.py",
+        "sha256": "afb971edd81fba76e7a28c88409a67cf816a37c443b40b655eb5dee4de67506e"
+      },
+      {
+        "path": "src/remcil/data/__init__.py",
+        "sha256": "f9ba22ea79501f8d1da2721ecf3e029bed5384a947648b8ec9ddcb0b36d45e17"
+      },
+      {
+        "path": "src/remcil/data/batch.py",
+        "sha256": "d87149ccccc59315b337181b3fa07b243b0c60c1fef67f5ae8044d0dfc13fb7d"
+      },
+      {
+        "path": "src/remcil/data/expert_labels.py",
+        "sha256": "547e2a2ee176a5008ede709c42af82c3b270d30fae4fd7b358587de9b47eebe6"
+      },
+      {
+        "path": "src/remcil/data/labels.py",
+        "sha256": "5951776cb2f86419aedba3b5c5e64e2a3450dbda31e1ec3ef5081afc52a8e337"
+      },
+      {
+        "path": "src/remcil/data/leakage.py",
+        "sha256": "c5076c884d96099a4bad3dfcf6e17f088da8db7d2fca3f5ec90c605ff45973bf"
+      },
+      {
+        "path": "src/remcil/data/manifest.py",
+        "sha256": "e8a1bec64788217a48885689082b914d7e13e4eb7f1078f627b2e62020dc25a4"
+      },
+      {
+        "path": "src/remcil/data/manifest_dataset.py",
+        "sha256": "30222cdc9f3bf10c80e2ef9af1f41a3a5cf458688fde88a71c4af5ccc4315146"
+      },
+      {
+        "path": "src/remcil/data/manifest_schema.py",
+        "sha256": "ff49ca1a52fe476498e5fb8ff9fc044a74274c00d13d4d769414e3c8d634d6fd"
+      },
+      {
+        "path": "src/remcil/data/qc_instrument.py",
+        "sha256": "9234e5a5145497e501c3b0678758de502cc52d6b7803ee6b15a0e24fd6804894"
+      },
+      {
+        "path": "src/remcil/data/quarantine.py",
+        "sha256": "a48071c635c2b4e6d95dd0ff2360e1e3bf4ab47a086b2886b9a0b268f5d05d3e"
+      },
+      {
+        "path": "src/remcil/data/reconstruction.py",
+        "sha256": "818effc7141ebb02bfafa604460393818bfcfa2cfa4220b187ba0899e799263e"
+      },
+      {
+        "path": "src/remcil/data/splitting.py",
+        "sha256": "05197fb91c9e232f4df77a84877a96cacb9d36c190c4884ef2efadfec0b79074"
+      },
+      {
+        "path": "src/remcil/data/synthetic.py",
+        "sha256": "49c9bd8089bb242366328f72c0de7bcf6896964ead4ed7eee507d9f8bf8aa601"
+      },
+      {
+        "path": "src/remcil/data/texture_stats.py",
+        "sha256": "75b620fd5210d27c2eafbcc4d78cb8704043096e88355ea578159c320c631f07"
+      },
+      {
+        "path": "src/remcil/data/views.py",
+        "sha256": "afaa380338663793c78084d389aad38e3c3bf180d025172d495c5999ab753931"
+      },
+      {
+        "path": "src/remcil/data/volume_preprocess.py",
+        "sha256": "7040be6fe2dc4698dbf7af03c10894b5294ca0c516befa5c7c572212f21c854c"
+      },
+      {
+        "path": "src/remcil/data/volume_qc.py",
+        "sha256": "3049a1462e5ac1078839b7284a2d1ac333996ba273fd48e88055abf65162216b"
+      },
+      {
+        "path": "src/remcil/evaluation/__init__.py",
+        "sha256": "2f2a4446ae67bd9264205a9722e776752700fe3f7030e855ba9180706dccaaf5"
+      },
+      {
+        "path": "src/remcil/evaluation/aggregate.py",
+        "sha256": "10b58fbaac88dda1132b4f348d764a97d6851ac97be9c5912ff5736d892cac9f"
+      },
+      {
+        "path": "src/remcil/evaluation/artifacts.py",
+        "sha256": "ce06eaebebecc1f1e4ae0f722d5b24d059f4a77b27f9239efd192a3187b98b91"
+      },
+      {
+        "path": "src/remcil/evaluation/auroc.py",
+        "sha256": "540ca78c12e61a6276206ac4c68955b66f5b87ea5deddfce0d38fb09abea13a6"
+      },
+      {
+        "path": "src/remcil/evaluation/average_precision.py",
+        "sha256": "4ad446c2dc9fd7dfb80aa8ad08c71812f46b563a4ec0b328eea3f13281f72985"
+      },
+      {
+        "path": "src/remcil/evaluation/bootstrap.py",
+        "sha256": "0484de3fbb177bc8c8572d70ff1d9f82ebb350f92f1176463dd4660805e60e25"
+      },
+      {
+        "path": "src/remcil/evaluation/cil_metrics.py",
+        "sha256": "c928ed5c8db19236b96e90552ba0998b2b9bc60407315becb1679eac05c0e620"
+      },
+      {
+        "path": "src/remcil/evaluation/predictions.py",
+        "sha256": "3fb6d8d208c4f8d62a859ae0c6d116fcb87a59dc97c4708b73336d3eaced1a6c"
+      },
+      {
+        "path": "src/remcil/evaluation/stage_report.py",
+        "sha256": "edf7eeb946627797b5d53578c637e8bd67955eda916951fd233f0cf122c4252f"
+      },
+      {
+        "path": "src/remcil/losses/__init__.py",
+        "sha256": "e1e5940158229be962e9c79c8bf7877469f2c31f1bc3bd41152ae63998de24bf"
+      },
+      {
+        "path": "src/remcil/losses/masked_bce.py",
+        "sha256": "60b8400d9f7208193632aba55720a8037be38c76bde8636213cbec67d4efb7dc"
+      },
+      {
+        "path": "src/remcil/losses/pooled.py",
+        "sha256": "42a33bf6acef0052e5bb3b3f040ce08912f97257a00cfca2608d3a89aa9a7f21"
+      },
+      {
+        "path": "src/remcil/memory/__init__.py",
+        "sha256": "1c9d59659fe1c96f28599aa042dccdeea95da469d342bd3c06f28d4d390e8aa4"
+      },
+      {
+        "path": "src/remcil/memory/record.py",
+        "sha256": "4f29f5604a133dd39bd28dd64ccd7164bcbafe61a1f292f2efb3cbbd8d35a92b"
+      },
+      {
+        "path": "src/remcil/memory/reservoir.py",
+        "sha256": "5f2c539422b4811399ab318223b6273604bf378cdf5a1115601207334ad91d33"
+      },
+      {
+        "path": "src/remcil/methods/__init__.py",
+        "sha256": "881dd86067551d347783bbb02b2bd851f5b5f655dfad1bebd1acee7159275273"
+      },
+      {
+        "path": "src/remcil/methods/additional_common.py",
+        "sha256": "724e245878c25f40c604b319812c565d47530b866657766be4a00f5996bc9ca3"
+      },
+      {
+        "path": "src/remcil/methods/agem.py",
+        "sha256": "321b5d99ebf280ecdd6d038937c14d3c83b5ba2492fdaff0b9b9e77f069abf0a"
+      },
+      {
+        "path": "src/remcil/methods/derpp.py",
+        "sha256": "6db4e76518b8f8480272f7043b4743f10ec447463df53d73f0c4d78f4581416f"
+      },
+      {
+        "path": "src/remcil/methods/er.py",
+        "sha256": "ffee06fc0986b7c2b46222e4447ee6243a3d694bd598234027cb5cd33a1d412e"
+      },
+      {
+        "path": "src/remcil/methods/ewc.py",
+        "sha256": "108e97ce8bf425c712dfc6b5fa217daa94eb65f6e538719b7b2ef09b72009f15"
+      },
+      {
+        "path": "src/remcil/methods/lwf.py",
+        "sha256": "2352db160bbd47ecff4f17a016b5ad60e1b7fda11b022e4702db0c7f1892ea1a"
+      },
+      {
+        "path": "src/remcil/methods/mas.py",
+        "sha256": "0babb48c2878f2304ac37c42ba85d197b0e5fc8eb5a59942bedc0e9cb6d844a9"
+      },
+      {
+        "path": "src/remcil/methods/mir.py",
+        "sha256": "999d7bc31db19917fdde2983fff0d51779d10bbad9cf48a871f3567ef5a364e4"
+      },
+      {
+        "path": "src/remcil/methods/rclp.py",
+        "sha256": "9e699e8239d3c9cced9407eb9bdeb019548e0fa784392f706a470edb5e34dfdd"
+      },
+      {
+        "path": "src/remcil/methods/rebll.py",
+        "sha256": "9e6c3319b4906a0f9171a41716e16c30516ac006d593929bda4f33662735c85d"
+      },
+      {
+        "path": "src/remcil/methods/regularizer_study.py",
+        "sha256": "f37db0f4114a66cc65d8a6f25235033b1f4851aa466448504d8b31012ddb4062"
+      },
+      {
+        "path": "src/remcil/methods/rldam.py",
+        "sha256": "e6a22c7eff0f53079ff7993f8c84cb5e5c37ec7df88a94bef81a0bdc333f9e5e"
+      },
+      {
+        "path": "src/remcil/methods/si.py",
+        "sha256": "f75d365f0b0649bf49a5214234628fd84e98e083bcebf917d13e1af740b4d621"
+      },
+      {
+        "path": "src/remcil/methods/vanilla.py",
+        "sha256": "b4ce37298c4150965770d2346d31d4cfffee4f285899e289b5c3b615bcdc25cf"
+      },
+      {
+        "path": "src/remcil/models/__init__.py",
+        "sha256": "3d87ad1a3f402820abfabc542e84e0bf98a841a463cfd119e52f371cfcada2fd"
+      },
+      {
+        "path": "src/remcil/models/config.py",
+        "sha256": "52af5cddb6ee030b85593864e4219e4049181f24fe214a74a982cbfa8da3a046"
+      },
+      {
+        "path": "src/remcil/models/factory.py",
+        "sha256": "b8448e261cbc16631e30c92340bbcd65e32524dd95c66ac04f4be9359b069640"
+      },
+      {
+        "path": "src/remcil/models/head.py",
+        "sha256": "02b4903ae7fd856f9e4609e7757fa637871d0998147435b2c8d1fcc64524b0dd"
+      },
+      {
+        "path": "src/remcil/models/model.py",
+        "sha256": "4a60f994ceb1f88b630213a05b17c855be8a07ccaa6acb2d9aa0ffd68393d411"
+      },
+      {
+        "path": "src/remcil/models/tokenizers.py",
+        "sha256": "f0715482737a71b7c3f84e7e3745225d364e1d4369514d3688d57cd09a3face0"
+      },
+      {
+        "path": "src/remcil/models/vit.py",
+        "sha256": "5b7c8effa449cc1356b08dff9a00505fb044b18727859321fa9eeaaafb7d64b1"
+      },
+      {
+        "path": "src/remcil/protocol.py",
+        "sha256": "0d2084ed8585a943e0ea0388be14f98cd0f88ce39a456f9b593d16de21b06bb0"
+      },
+      {
+        "path": "src/remcil/regularization/__init__.py",
+        "sha256": "8dad223ce40afe7bf7c432e4e7e16a68bde0c4183c848a7065bdbbb9bf9010e7"
+      },
+      {
+        "path": "src/remcil/regularization/estimate.py",
+        "sha256": "a82f5608181d6f2e1555ef63be6b45e94244cb9bbbbeb8e1c2308045fda7ce6e"
+      },
+      {
+        "path": "src/remcil/regularization/importance.py",
+        "sha256": "82df8904e8996935a9dd770142f6944820058a6de8f2696de1a5bd60aa986502"
+      },
+      {
+        "path": "src/remcil/training/__init__.py",
+        "sha256": "09b9b6e13fc5c1901f921949ca45342a3d6068551056795ef8eac94ce685a521"
+      },
+      {
+        "path": "src/remcil/training/checkpoint.py",
+        "sha256": "7cf77b77d48087489dbb2456ca825942dd04e8fc46d04a5a30cf2aeb6506c102"
+      },
+      {
+        "path": "src/remcil/training/config.py",
+        "sha256": "de1858c0e4b2fc8cebfb526fed1ab49e83700b1d04799720524fb6f1f73ae3dc"
+      },
+      {
+        "path": "src/remcil/training/data_provider.py",
+        "sha256": "64edac9afa38f8a382bdb087fa792705787d1354004dec4dc128b58b6ec8b80e"
+      },
+      {
+        "path": "src/remcil/training/device.py",
+        "sha256": "0e0ab993ea765cfd496a7a510acd6998e592cbf4361d0bf3439032d4cb7cbfa0"
+      },
+      {
+        "path": "src/remcil/training/engine.py",
+        "sha256": "a149eb782e1137574c299833b27d698214426d3f3e4a621fd8057c40431a2960"
+      },
+      {
+        "path": "src/remcil/training/manifest_provider.py",
+        "sha256": "bbcb14a8df3ac631e7f88afff246d3746ea9bb9a12d1a69da9ead38629d42d04"
+      },
+      {
+        "path": "src/remcil/training/method.py",
+        "sha256": "4aba1cf37256cc01ae58e45d93fa23fa3e674f12196fd0ae6130caccfce27623"
+      },
+      {
+        "path": "src/remcil/training/optimizer.py",
+        "sha256": "93e0662bb2396baa028871aa29506c736f781a008fe9aea1bfae45aef66ed320"
+      },
+      {
+        "path": "src/remcil/training/provenance.py",
+        "sha256": "ae85b16a2d5e9f443803ad692d3c86d7239fc0a068dff94d66511e37faf0df47"
+      },
+      {
+        "path": "src/remcil/training/rng.py",
+        "sha256": "86253be30619a5dea0b862f1b383c9281b3b68d2b173dda32df98a378c22fd7c"
+      },
+      {
+        "path": "src/remcil/training/run_lock.py",
+        "sha256": "e9e32347edc1a7e8b67c7a6fe42f2e4d91d8b3c9ccd5c3994374178b3ee0ac8b"
+      },
+      {
+        "path": "src/remcil/training/runner.py",
+        "sha256": "18258c28bf00efe815e2efe177de86a05fb1baed715b31469581b92124efabf4"
+      },
+      {
+        "path": "src/remcil/training/runtime.py",
+        "sha256": "a3611105ce4470f3b844a274da5e36856058017cc9669ded48c39f74613813a1"
+      },
+      {
+        "path": "src/remcil/training/scheduler.py",
+        "sha256": "fe1dac971809597429ea858792549948d75f121270d291f1f931bd06b75efe26"
+      },
+      {
+        "path": "src/remcil/training/snapshot.py",
+        "sha256": "abd4a4b49eda1fa816c9d2c38484445e02e03a390262635b2a0776d40481ca67"
+      },
+      {
+        "path": "src/remcil/training/stage_transition.py",
+        "sha256": "cf84460fa92958daed35b506a6226f801c52d26cb7e20701aaf2e1744186d674"
+      },
+      {
+        "path": "src/remcil/visualization/__init__.py",
+        "sha256": "cf45af4394d4d0724bb98100b77c1ca17fb8f577d55be1beef24775a86367a01"
+      },
+      {
+        "path": "src/remcil/visualization/attribution.py",
+        "sha256": "a615e5c06cb18c4dc7f9938b1f9773c36070372c093e6233d56c0b7d855d33e5"
+      },
+      {
+        "path": "src/remcil/visualization/io.py",
+        "sha256": "171c6f6b6c27c5b7d654cf68d8b904f16e215f3887db870364b72ef0a8d44594"
+      },
+      {
+        "path": "src/remcil/visualization/population.py",
+        "sha256": "ca9ef3ad606bdcff59ba18941d8483d231db5507ee47c3dc64958de91ca5bc49"
+      }
+    ]
+  },
+  "execution_code_hashes": {
+    "scripts/c_runtime.py": "f6907710df9fcbd52f6c4d427ed5fbbfac8eca5fd215383a049c87d3fb628098",
+    "scripts/c_acceptance.py": "d8e163895ce77bde76ac7974bb4690e51c89cb46d0411ae44ecadbbe0d978523",
+    "scripts/worker.py": "e706b1cc15cd2a2407f01fc1b3feabb796663faf469e0b336002bbb03aaa0e83",
+    "scripts/common.py": "e89d673138e0520fd8e063198772e7fbff88c739c961350e1604b175c46afcf4",
+    "scripts/freeze_c.py": "f1dcdc8d01526365447e6d11be437bf2f83a81e6952ebb1f8178d8bca96b73bd"
+  },
+  "evaluation_plan_sha256": "d442828ad68b9065d728e73ce3bebe8b0681b13fd27e1bd8057c409c3af98d45",
+  "acceptance": {
+    "ewc": {
+      "status": "PASS",
+      "family": "ewc",
+      "utc": "2026-10-05T01:36:24.999621+00:00",
+      "technical_updates": 25,
+      "formal_updates": 0,
+      "reference_dev_recomputed": true,
+      "wall_seconds": 157.0462883929722,
+      "gpu_uuid": "@GPU1_UUID@",
+      "test_accessed": false
+    },
+    "si": {
+      "status": "PASS",
+      "family": "si",
+      "utc": "2026-10-05T01:41:53.687848+00:00",
+      "technical_updates": 25,
+      "formal_updates": 0,
+      "reference_dev_recomputed": true,
+      "wall_seconds": 188.38128145225346,
+      "gpu_uuid": "@GPU1_UUID@",
+      "test_accessed": false
+    },
+    "lwf": {
+      "status": "PASS",
+      "family": "lwf",
+      "utc": "2026-10-05T01:44:45.460483+00:00",
+      "technical_updates": 25,
+      "formal_updates": 0,
+      "reference_dev_recomputed": true,
+      "wall_seconds": 158.70156442001462,
+      "gpu_uuid": "@GPU1_UUID@",
+      "test_accessed": false
+    }
+  },
+  "test_rule": "disabled in training; six dev plus reference gate must be frozen first",
+  "tie_order": [
+    "reference",
+    "low",
+    "high"
+  ],
+  "tie_tolerance": 1e-12,
+  "gate_unit": "[0,1]",
+  "gate_threshold": 0.03,
+  "known_CT_limitation": "3 same-content pairs labels differ7/2/3; G1 train/dev content limitation; unchanged frozen inputs",
+  "reference_test_previously_visible": true,
+  "RNG": "original complete T0 CPU/CUDA RNG; original head/data seeds; fresh optimizer/scheduler at stage transition; actual epoch boundary resume",
+  "no_automatic_expansion": true
+}

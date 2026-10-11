@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "protocol_id": "synthetic_mixed_3stage",
+  "protocol_version": "0.1.0",
+  "supervision_policy": "introduced_only",
+  "sources": [
+    {
+      "name": "source_a",
+      "tensor_rank": 4,
+      "dataset": "synthetic_2d"
+    },
+    {
+      "name": "source_b",
+      "tensor_rank": 5,
+      "dataset": "synthetic_3d"
+    }
+  ],
+  "global_classes": [
+    "c00",
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c12",
+    "c13",
+    "c14",
+    "c15",
+    "c16",
+    "c17"
+  ],
+  "stages": [
+    {
+      "name": "T0",
+      "introduced_classes": [
+        "c00",
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "c05"
+      ],
+      "supervised_classes_by_source": {
+        "source_a": [
+          "c00",
+          "c01"
+        ],
+        "source_b": [
+          "c00",
+          "c01",
+          "c02",
+          "c03",
+          "c04",
+          "c05"
+        ]
+      }
+    },
+    {
+      "name": "T1",
+      "introduced_classes": [
+        "c06",
+        "c07",
+        "c08",
+        "c09",
+        "c10",
+        "c11"
+      ],
+      "supervised_classes_by_source": {
+        "source_a": [
+          "c06",
+          "c07"
+        ],
+        "source_b": [
+          "c06",
+          "c07",
+          "c08",
+          "c09",
+          "c10",
+          "c11"
+        ]
+      }
+    },
+    {
+      "name": "T2",
+      "introduced_classes": [
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16",
+        "c17"
+      ],
+      "supervised_classes_by_source": {
+        "source_a": [
+          "c12"
+        ],
+        "source_b": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      }
+    }
+  ],
+  "source_sampling": {
+    "anchor_source": "source_b",
+    "companion_policy": "deterministic_cycle",
+    "loss_weights": {
+      "source_a": 0.5,
+      "source_b": 0.5
+    }
+  },
+  "data_binding": {
+    "preprocessing_version": "synthetic-v0",
+    "label_version": "synthetic-v0",
+    "manifest_sha256": {}
+  }
+}

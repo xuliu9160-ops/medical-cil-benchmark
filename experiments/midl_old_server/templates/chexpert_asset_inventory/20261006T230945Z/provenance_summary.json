@@ -1,0 +1,16 @@
+{
+  "job_log_bytes": 875614,
+  "job_log_sha256": "3192cb821f1017363fdb8a532fc6eae335d3b32b416aa270892dafa8739021a5",
+  "source_and_include_path_verified": true,
+  "successful_file_count": 669,
+  "success_paths_exactly_match_local": true,
+  "filelist_selected_test_entries": 669,
+  "filelist_test_paths_exactly_match_local": true,
+  "filelist_sizes_rounded_not_exact_hashes": true,
+  "source_command_sanitized": [
+    "2026/10/06 23:04:01 Job-Command copy https://aimistanforddatasets01.blob.core.windows.net/chexlocalize @WORKSPACE@/MD-MCIL/data/CheXpert/test_assets/official_test_download --recursive=true --include-path CheXpert/test;CheXpert/test_labels.csv"
+  ],
+  "official_repo": "https://github.com/rajpurkarlab/cheXlocalize",
+  "official_AIMI": "https://aimi.stanford.edu/datasets/chexlocalize",
+  "public_semantics": "Official repository identifies CheXpert/test/ as CheXpert test images and test_labels.csv as test ground truth; AIMI describes 668 test images from 500 patients. Public HTML consulted only; no data downloads."
+}

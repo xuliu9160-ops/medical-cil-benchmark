@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "protocol": "${WORK}/new_methods/protocols/ordinary4/protocol.json",
+  "run": {
+    "run_id": "ordinary4_s2028_MULTI_LANE",
+    "output_dir": "${WORK}/new_methods/outputs",
+    "model_config": {
+      "encoder": {
+        "embed_dim": 768,
+        "depth": 12,
+        "num_heads": 12,
+        "mlp_ratio": 4.0,
+        "dropout": 0.0,
+        "attention_dropout": 0.0,
+        "layer_norm_eps": 1e-06
+      },
+      "tokenizer_2d": {
+        "image_size": [
+          224,
+          224
+        ],
+        "patch_size": [
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "tokenizer_3d": {
+        "volume_size": [
+          112,
+          112,
+          112
+        ],
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "in_channels": 1,
+        "embed_dim": 768
+      },
+      "head_init_seed": 2028
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 10,
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "base_data_order_seed": 2028,
+    "model_init_seed": 2028,
+    "head_init_seed": 2028,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cuda:0",
+    "save_resume_every_epoch": true,
+    "run_tier": "qualification",
+    "release_freeze": null
+  },
+  "data": {
+    "provider": "manifest",
+    "manifest_dir": "${WORK}/new_methods/protocols/ordinary4/manifests",
+    "roots": {
+      "native_2d": "${MIMIC}",
+      "native_3d": "${CTRATE}"
+    },
+    "image_cache_dir": "${CACHE}/releases/benchmark_v0.1.1",
+    "volume_cache_dir": "${CACHE}/releases/benchmark_v0.1.1",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "eval_batch_size": 8,
+    "runtime_paths": {
+      "prefix_map": {
+        "/home/liujiax/md-mcil-cache": "${CACHE}",
+        "/mnt/cv_data/users/liujiax/MD-MCIL": "${DATA}"
+      },
+      "allowed_cache_root": "${CACHE}",
+      "overlay": null
+    }
+  },
+  "_initialization": {
+    "mode": "dino",
+    "weight": {
+      "url": "https://dl.fbaipublicfiles.com/dino/dino_vitbase16_pretrain/dino_vitbase16_pretrain.pth",
+      "path": "${WEIGHTS}/dino_vitbase16_pretrain.pth",
+      "bytes": 343242485,
+      "sha256": "bf34ad0f424b9029b593e8dc3ed553bf26e88bcba0d32bf3e62a6209cb64c85e"
+    },
+    "official_commit": "7c446df5b9f45747937fb0d72314eb9f7b66930a"
+  },
+  "method": "MULTI_LANE",
+  "_new": {
+    "protocol": "ordinary4",
+    "seed": 2028,
+    "counts": [
+      6,
+      10,
+      14,
+      18
+    ],
+    "stage_updates": [
+      9050,
+      6040,
+      6040,
+      6040
+    ],
+    "encoder_dependency": "ordinary4_s2028_preadapt",
+    "wave": "B",
+    "status": "PENDING_ACCEPTANCE",
+    "t0_fork": null
+  }
+}

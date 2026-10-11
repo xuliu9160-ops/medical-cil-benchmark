@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "method": "rldam",
+  "method_hyperparameters": {
+    "capacity": 500,
+    "margin_power": 0.25,
+    "margin_strength": 1.0,
+    "replay_batch_size": 4,
+    "seed": 2028,
+    "wru_candidates": 200
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "anchor": "original CT-anchor update counts; changed source sample counts",
+  "batch_size": {
+    "native_2d": 32,
+    "native_3d": 8
+  },
+  "seed": 2027,
+  "stages": [
+    {
+      "actual_cxr_fraction": 0.5000138125362579,
+      "epochs": 10,
+      "exposures_per_epoch": {
+        "native_2d": 18100,
+        "native_3d": 18099
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 0.5985449735449735,
+        "native_3d": 2.500207210940738
+      },
+      "optimizer_steps": 9050,
+      "patients": {
+        "native_2d": 9755,
+        "native_3d": 5957
+      },
+      "samples": {
+        "native_2d": 30240,
+        "native_3d": 7239
+      },
+      "stage": "T0",
+      "steps_per_epoch": 905,
+      "total_exposures": {
+        "native_2d": 181000,
+        "native_3d": 180990
+      }
+    },
+    {
+      "actual_cxr_fraction": 0.2499896390235816,
+      "epochs": 10,
+      "exposures_per_epoch": {
+        "native_2d": 6032,
+        "native_3d": 18097
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 0.6135693215339233,
+        "native_3d": 3.7498963945296313
+      },
+      "optimizer_steps": 6040,
+      "patients": {
+        "native_2d": 3836,
+        "native_3d": 4010
+      },
+      "samples": {
+        "native_2d": 9831,
+        "native_3d": 4826
+      },
+      "stage": "T1",
+      "steps_per_epoch": 604,
+      "total_exposures": {
+        "native_2d": 60320,
+        "native_3d": 180970
+      }
+    },
+    {
+      "actual_cxr_fraction": 0.75,
+      "epochs": 10,
+      "exposures_per_epoch": {
+        "native_2d": 18093,
+        "native_3d": 6031
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 1.0913861744480637,
+        "native_3d": 1.2496891835888935
+      },
+      "optimizer_steps": 6040,
+      "patients": {
+        "native_2d": 5204,
+        "native_3d": 3994
+      },
+      "samples": {
+        "native_2d": 16578,
+        "native_3d": 4826
+      },
+      "stage": "T2",
+      "steps_per_epoch": 604,
+      "total_exposures": {
+        "native_2d": 180930,
+        "native_3d": 60310
+      }
+    },
+    {
+      "actual_cxr_fraction": 0.5000208012647169,
+      "epochs": 10,
+      "exposures_per_epoch": {
+        "native_2d": 12019,
+        "native_3d": 12018
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 3.101677419354839,
+        "native_3d": 2.4907772020725387
+      },
+      "optimizer_steps": 6040,
+      "patients": {
+        "native_2d": 2412,
+        "native_3d": 4023
+      },
+      "samples": {
+        "native_2d": 3875,
+        "native_3d": 4825
+      },
+      "stage": "T3",
+      "steps_per_epoch": 604,
+      "total_exposures": {
+        "native_2d": 120190,
+        "native_3d": 120180
+      }
+    }
+  ],
+  "total_optimizer_steps": 27170
+}

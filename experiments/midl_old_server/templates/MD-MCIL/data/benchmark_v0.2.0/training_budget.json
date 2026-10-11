@@ -1,0 +1,99 @@
+{
+  "seed": 2027,
+  "batch_size": {
+    "native_2d": 32,
+    "native_3d": 8
+  },
+  "anchor": "native_3d",
+  "stages": [
+    {
+      "stage": "T0",
+      "samples": {
+        "native_2d": 30240,
+        "native_3d": 7239
+      },
+      "epochs": 10,
+      "steps_per_epoch": 905,
+      "optimizer_steps": 9050,
+      "exposures_per_epoch": {
+        "native_2d": 28960,
+        "native_3d": 7239
+      },
+      "total_exposures": {
+        "native_2d": 289600,
+        "native_3d": 72390
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 0.9576719576719577,
+        "native_3d": 1.0
+      }
+    },
+    {
+      "stage": "T1",
+      "samples": {
+        "native_2d": 9831,
+        "native_3d": 4826
+      },
+      "epochs": 10,
+      "steps_per_epoch": 604,
+      "optimizer_steps": 6040,
+      "exposures_per_epoch": {
+        "native_2d": 19303,
+        "native_3d": 4826
+      },
+      "total_exposures": {
+        "native_2d": 193030,
+        "native_3d": 48260
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 1.9634828603397416,
+        "native_3d": 1.0
+      }
+    },
+    {
+      "stage": "T2",
+      "samples": {
+        "native_2d": 16578,
+        "native_3d": 4826
+      },
+      "epochs": 10,
+      "steps_per_epoch": 604,
+      "optimizer_steps": 6040,
+      "exposures_per_epoch": {
+        "native_2d": 19298,
+        "native_3d": 4826
+      },
+      "total_exposures": {
+        "native_2d": 192980,
+        "native_3d": 48260
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 1.1640728676559295,
+        "native_3d": 1.0
+      }
+    },
+    {
+      "stage": "T3",
+      "samples": {
+        "native_2d": 3875,
+        "native_3d": 4825
+      },
+      "epochs": 10,
+      "steps_per_epoch": 604,
+      "optimizer_steps": 6040,
+      "exposures_per_epoch": {
+        "native_2d": 19212,
+        "native_3d": 4825
+      },
+      "total_exposures": {
+        "native_2d": 192120,
+        "native_3d": 48250
+      },
+      "exposures_per_sample_per_epoch": {
+        "native_2d": 4.957935483870968,
+        "native_3d": 1.0
+      }
+    }
+  ],
+  "total_optimizer_steps": 27170
+}

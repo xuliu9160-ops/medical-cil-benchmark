@@ -1,0 +1,15 @@
+# Portable core dependencies; historical exact environment is in templates/MD-MCIL/environment/.
+# Install a torch wheel appropriate for the target CPU/CUDA platform.
+torch>=2.2
+numpy
+pandas<3
+pyarrow>=15
+PyYAML>=6
+Pillow>=10
+scipy>=1.11
+nibabel>=5
+scikit-learn>=1.4
+matplotlib
+pydicom
+requests
+huggingface-hub

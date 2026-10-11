@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "method": "ewc",
+  "method_hyperparameters": {
+    "lambda_ewc": 1.0
+  }
+}

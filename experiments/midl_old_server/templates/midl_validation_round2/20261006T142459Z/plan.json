@@ -1,0 +1,383 @@
+{
+  "utc": "2026-10-06T14:27:51.085675+00:00",
+  "target": "MIDL2027 Special Track",
+  "status": "FROZEN_BEFORE_NEW_TRAINING_OR_SELECTION",
+  "jobs": [
+    {
+      "name": "ewc_low_s2028",
+      "method": "ewc",
+      "seed": 2028,
+      "physical_gpu": 0,
+      "gpu_uuid": "@GPU0_UUID@",
+      "strength": 3000.0,
+      "point": "low",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/ewc_low_s2028_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "ewc_high_s2028",
+      "method": "ewc",
+      "seed": 2028,
+      "physical_gpu": 0,
+      "gpu_uuid": "@GPU0_UUID@",
+      "strength": 30000.0,
+      "point": "high",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/ewc_high_s2028_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2028",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "si_low_s2028",
+      "method": "si",
+      "seed": 2028,
+      "physical_gpu": 0,
+      "gpu_uuid": "@GPU0_UUID@",
+      "strength": 300.0,
+      "point": "low",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/si_low_s2028_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "si_high_s2028",
+      "method": "si",
+      "seed": 2028,
+      "physical_gpu": 0,
+      "gpu_uuid": "@GPU0_UUID@",
+      "strength": 3000.0,
+      "point": "high",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/si_high_s2028_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2028",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "lwf_low_s2028",
+      "method": "lwf",
+      "seed": 2028,
+      "physical_gpu": 0,
+      "gpu_uuid": "@GPU0_UUID@",
+      "strength": 0.5,
+      "point": "low",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/lwf_low_s2028_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "lwf_high_s2028",
+      "method": "lwf",
+      "seed": 2028,
+      "physical_gpu": 0,
+      "gpu_uuid": "@GPU0_UUID@",
+      "strength": 3.0,
+      "point": "high",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/lwf_high_s2028_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2028",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "ewc_low_s2029",
+      "method": "ewc",
+      "seed": 2029,
+      "physical_gpu": 1,
+      "gpu_uuid": "@GPU1_UUID@",
+      "strength": 3000.0,
+      "point": "low",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/ewc_low_s2029_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "ewc_high_s2029",
+      "method": "ewc",
+      "seed": 2029,
+      "physical_gpu": 1,
+      "gpu_uuid": "@GPU1_UUID@",
+      "strength": 30000.0,
+      "point": "high",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/ewc_high_s2029_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_ewc_all_s2029",
+      "damping": null,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "si_low_s2029",
+      "method": "si",
+      "seed": 2029,
+      "physical_gpu": 1,
+      "gpu_uuid": "@GPU1_UUID@",
+      "strength": 300.0,
+      "point": "low",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/si_low_s2029_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "si_high_s2029",
+      "method": "si",
+      "seed": 2029,
+      "physical_gpu": 1,
+      "gpu_uuid": "@GPU1_UUID@",
+      "strength": 3000.0,
+      "point": "high",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/si_high_s2029_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_si_all_s2029",
+      "damping": 0.1,
+      "temperature": null,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "lwf_low_s2029",
+      "method": "lwf",
+      "seed": 2029,
+      "physical_gpu": 1,
+      "gpu_uuid": "@GPU1_UUID@",
+      "strength": 0.5,
+      "point": "low",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/lwf_low_s2029_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false
+    },
+    {
+      "name": "lwf_high_s2029",
+      "method": "lwf",
+      "seed": 2029,
+      "physical_gpu": 1,
+      "gpu_uuid": "@GPU1_UUID@",
+      "strength": 3.0,
+      "point": "high",
+      "plan": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/configs/lwf_high_s2029_plan.json",
+      "t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029/checkpoints/complete_T0.pt",
+      "canonical_t0": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029/checkpoints/canonical_T0.pt",
+      "reference": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/runs/isbi_four_U_lwf_all_s2029",
+      "damping": null,
+      "temperature": 2,
+      "new_updates": 18120,
+      "test_enabled": false
+    }
+  ],
+  "formal_new_updates": 217440,
+  "new_T0_updates": 0,
+  "stages": {
+    "T1": 6040,
+    "T2": 6040,
+    "T3": 6040
+  },
+  "seeds": [
+    2027,
+    2028,
+    2029
+  ],
+  "base_pool": [
+    "agem",
+    "derpp",
+    "er",
+    "ewc",
+    "lwf",
+    "mas",
+    "mas_lambda_0p25",
+    "mas_lambda_0p5",
+    "mir",
+    "rclp",
+    "rebll",
+    "rldam",
+    "si",
+    "vanilla"
+  ],
+  "extended_pool_additions": [
+    "ewc_low",
+    "ewc_high",
+    "si_low",
+    "si_high",
+    "lwf_low",
+    "lwf_high"
+  ],
+  "Joint": "offline retraining reference excluded from selection",
+  "point_unit": "image/volume; never patient means",
+  "retention": {
+    "cells": [
+      [
+        "Cardiomegaly",
+        "native_2d",
+        "T0"
+      ],
+      [
+        "Cardiomegaly",
+        "native_3d",
+        "T0"
+      ],
+      [
+        "Pleural Effusion",
+        "native_2d",
+        "T2"
+      ],
+      [
+        "Pleural Effusion",
+        "native_3d",
+        "T2"
+      ]
+    ],
+    "loss": "AUROC_tau - AUROC_T3 signed",
+    "Fws": "max all four required cells",
+    "Fmean": "mean same four",
+    "AP_F": "original 14 old classes, max historical AP minus final AP"
+  },
+  "selection": {
+    "primary": [
+      "max_dev_mAP",
+      "Fws<=epsilon_then_max_dev_mAP"
+    ],
+    "epsilon_primary": 0.02,
+    "epsilon_sensitivity": [
+      0.01,
+      0.03,
+      0.05
+    ],
+    "auxiliary": [
+      "max_macro_AUROC",
+      "max_source_balanced_AUROC",
+      "min_AP_F",
+      "min_Fmean"
+    ],
+    "ties": [
+      "primary objective at full precision",
+      "min Fws",
+      "stable config ID"
+    ],
+    "tolerance": 1e-12,
+    "missing": "INDETERMINATE",
+    "no_feasible": "NO_FEASIBLE",
+    "test_Fws_audit_threshold": 0.05,
+    "seed_summary": "mean/sample SD ddof=1; counts denominator3"
+  },
+  "family_gate": {
+    "threshold": 0.03,
+    "criterion": "Fws(dev-max-mAP)-Fws(dev-min-Fws)>=.03",
+    "tie_order": [
+      "reference",
+      "low",
+      "high"
+    ],
+    "separate_by_seed": true,
+    "test_entry": "seal all 9 dev points per family before new test for that family; PASS/FAIL both evaluated",
+    "2027_gate": "retain V immutable; historical tests already visible; no preregistration claim"
+  },
+  "bootstrap": {
+    "repeats": 10000,
+    "seed": 271828,
+    "unit": "paired patient clusters; source-independent draws; fixed thresholds; Fws recomputed",
+    "CI": "percentile .025/.975, require >=90% valid",
+    "scope": [
+      "six MAS CM CXR retention difference pairs",
+      "deduplicated primary epsilon2 winner pairs for 14/20 pools",
+      "per seed family gate winner pairs"
+    ],
+    "conditional_on": "dev-selected fixed models; excludes selection uncertainty"
+  },
+  "thresholds": {
+    "first_legal_stage": true,
+    "sensitivity90": "largest empirical threshold satisfying sensitivity>=0.9",
+    "youden": "max sensitivity+specificity-1; ties specificity then threshold",
+    "tie_tolerance": 1e-12,
+    "positive_rule": "p>=threshold",
+    "endpoints": "0 and nextafter(max_score,+inf)",
+    "both_classes_required": true
+  },
+  "negative_flips": {
+    "configs": "primary 14/20 winners plus MAS three and SI reference, deduplicated",
+    "cells": "four retention cells only; two inherited thresholds",
+    "unit": "positive image/volume 2x2; patient clusters only",
+    "identity": "sensitivity change = new detections/all positives - lost detections/all positives"
+  },
+  "Joint_update": {
+    "old": "adopted vanilla FT common T0 and its dev thresholds each seed",
+    "classes": "six T0 classes and legal sources; shared Lung Opacity/Cardiomegaly; never PE"
+  },
+  "S": {
+    "fractions": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "repeats": 500,
+    "full_sample_repeats": 1,
+    "seed": 161803,
+    "sampling": "patients without replacement by source, shared across all models/stages",
+    "scope": [
+      "test MAS.25-MAS1 CM CXR retention variation each seed",
+      "dev14 reselection then fixed full test lookup"
+    ],
+    "no_nested_bootstrap": true,
+    "no_power_claim": true,
+    "G1": "only known D G1 content group dev records; no bootstrap/inference/threshold refit/cleaning/retraining"
+  },
+  "B2": {
+    "validation": "reuse existing 111 slots, 200 studies/patients, 202 frontal images",
+    "test": "111 original10 slots only if directed asset check succeeds; else WAITING_ASSET",
+    "MAS_pairs": "six paired10000 CM retention differences; no double-source Fws",
+    "labels": "observed0/1 only; unknown never negative",
+    "RAD": "not authorized"
+  },
+  "resource": {
+    "one_sequence_per_card": true,
+    "cpu_threads": 1,
+    "no_old_queue_mutation": true,
+    "no_lock_inode_replacement": true
+  },
+  "delivery": "anonymous aggregate light package; private IDs/predictions/weights stay server",
+  "cost": "separate reused/new training/consolidation/inference/statistics; GPU wallclock not pure algorithm speed"
+}

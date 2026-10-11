@@ -1,0 +1,61 @@
+{
+  "kind": "t0",
+  "run_id": "isbi_T0_four_s2029",
+  "code": "@WORKSPACE@/MD-MCIL/code/new-baselines-snapshot-20260919-r1",
+  "plan": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_T0_four_s2029_plan.json",
+  "reference_run_id": "formal_v020_4stage_s2027_20260912_r1_vanilla",
+  "reference_path": "@WORKSPACE@/MD-MCIL/experiments/formal/formal_v020_4stage_s2027_20260912_r1_vanilla",
+  "gpu": 1,
+  "gpu_uuid": "@GPU1_UUID@",
+  "seed": 2029,
+  "priority": 1,
+  "family": "four",
+  "capture_methods": {
+    "er": {
+      "schema_version": 1,
+      "method": "er",
+      "method_hyperparameters": {
+        "capacity": 500,
+        "replay_batch_size": 4,
+        "replay_sample_seed": 20290002,
+        "replay_weight": 1.0,
+        "reservoir_seed": 20290001
+      }
+    },
+    "derpp": {
+      "schema_version": 1,
+      "method": "derpp",
+      "method_hyperparameters": {
+        "alpha": 0.5,
+        "beta": 0.5,
+        "capacity": 500,
+        "dark_sample_seed": 20290003,
+        "label_sample_seed": 20290002,
+        "replay_batch_size": 4,
+        "reservoir_seed": 20290001
+      }
+    },
+    "si": {
+      "schema_version": 1,
+      "method": "si",
+      "method_hyperparameters": {
+        "strength": 1000.0,
+        "damping": 0.1
+      }
+    },
+    "mir": {
+      "schema_version": 1,
+      "method": "mir",
+      "method_hyperparameters": {
+        "candidates": 50,
+        "capacity": 500,
+        "replay_batch_size": 4,
+        "seed": 2029
+      }
+    }
+  },
+  "expected_updates": [
+    9050
+  ],
+  "dependencies": []
+}

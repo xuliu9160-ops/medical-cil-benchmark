@@ -1,0 +1,28 @@
+{
+  "common_config_sha256": "30b779675b5cdc5e77d745aeafca809e30eaca63496efbe19ffea002e6870ec3",
+  "data_config": {
+    "eval_batch_size": 8,
+    "image_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1",
+    "manifest_dir": "@WORKSPACE@/MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/data/manifests",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "provider": "manifest",
+    "roots": {
+      "native_2d": "@MIMIC_ROOT@",
+      "native_3d": "@CT_ROOT@"
+    },
+    "volume_cache_dir": "@CACHE_ROOT@/releases/benchmark_v0.1.1"
+  },
+  "git": {
+    "branch": "master",
+    "commit": "8c36710e67dfbd1ac4bd5b3618138a6fca5e04c8",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/shared5_three_stage_s2027_20260919_r1",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "identity_sha256": "e62e202168e7aacc23ab0eeaa46362db802f0c01ad5f94df796e05368606eb6c",
+  "method": "vanilla",
+  "method_hyperparameters": {},
+  "protocol_sha256": "717cfa642befd7cc34de85b5fa02570c47f0209a854e79dae4c4f130e663868b",
+  "run_id": "shared5_vanilla_s2027_r1",
+  "run_tier": "formal"
+}

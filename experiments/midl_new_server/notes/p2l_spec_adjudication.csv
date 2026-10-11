@@ -1,0 +1,20 @@
+item,previous,decision,evidence_category,source,project,note
+CA输入/残差,原型 a+MLP(LN2(a))+CA(LN2(a)); 论文III-D正文 MLP(a) 略去LN细节，Fig3图示共用LN输出,a=x+Attention(LN1(x)); y=a+(MLP(LN2(a))+CA(a)); CA内部不再加residual,作者代码,author/models/ca_model/vit_adapter_21k.py:163-186; author/models/ca_p2l/clip/model_adapter.py:224-241,code/new_methods.py:p2l_block,DINO backbone dropout/drop_path均0；沿原MHA/MLP，无CLIP QuickGELU
+CA分支缩放,1.0,0.1,作者代码,author/models/ca_model/ca_model.py:24-31,code/new_methods.py:AuthorAlignedCA,核实际配置而非Adapter默认值
+CA分支dropout,0,ReLU后dropout=0.1，上投影前,作者代码,"author/models/ca_model/vit_adapter_21k.py:151-157,77-89",code/new_methods.py:AuthorAlignedCA,
+CA额外LayerNorm,未显式区分,none,作者代码,author/models/ca_model/ca_model.py:26,code/new_methods.py:AuthorAlignedCA,
+CA down初始化,Kaiming Normal/ReLU,Kaiming Uniform(a=sqrt(5)),作者代码,author/models/ca_model/vit_adapter_21k.py:61-67,code/new_methods.py:AuthorAlignedCA,
+CA up及bias,up/两bias为0,up weight=0；down/up bias=0,作者代码,author/models/ca_model/vit_adapter_21k.py:61-67,code/new_methods.py:AuthorAlignedCA,
+CA范围/宽度,后9层，64,一基4–12，零基3–11，9×64瓶颈,论文定义＋作者调用,sources/p2l.html III-D/IV-A; author/README.md num_adapter_layers=9; author/models/ca_model/vit_adapter_21k.py:151,code/new_methods.py:PreparedMethod.__init__,
+视觉prompt,每类一个d维向量,每个已学类一个768维视觉prompt；绝非4个/类,论文定义,sources/p2l.html III-C,code/new_methods.py:PreparedMethod.start_stage/forward,
+插入层与次序,block6之前（零基）,"第6个block执行完后，进入零基6之前 [all_seen_prompts,CLS,patches]",论文定义,sources/p2l.html III-C equation,code/new_methods.py:PreparedMethod.forward,论文公式prompt在前；作者语言路径放在CLS后，未引入语言路径；无新位置编码/类间mask
+独立疾病head,"独立Linear(d,1)","每类prompt输出接相应独立w_i,b_i；无跨类head混合",论文定义,sources/p2l.html III-C FFN classifiers,code/new_methods.py:ClassHeads.forward,
+随机视觉prompt初始化,"Normal(0,.02)","保持Normal(0,.02)，方法独立CPU RNG；作者无语言可运行配置未给细节",文献缺省/披露惯例,R/W原型已披露；不冒认作者确认,code/new_methods.py:PreparedMethod.start_stage,
+head初始化,torch Linear默认,"保持torch Linear(d,1)默认初始化、按类隔离RNG",文献缺省/披露惯例,R/W原型已披露；不冒认作者确认,code/new_methods.py:ClassHeads.expand,
+旧参数冻结,requires_grad白名单/独立head,T0 CA/current prompts/heads；T1+仅新prompt/head，旧参数不进AdamW,论文定义＋公共benchmark覆盖,sources/p2l.html III-C/D; author/engine.py later-stage WD=0仅作来源,code/new_methods.py:PreparedMethod.start_stage/parameter_groups,固定参数仍允许联合attention使旧logit变化；冻结CA的dropout仍按训练模式
+ASL,"gamma+=0,gamma-=4,clip=.05,focal detach",保持原冻结ASL，合法元素mean、非法target先sanitize,论文定义＋原冻结公开适配,sources/p2l.html III-E; mainline_snapshot/public_recipe.json,code/new_methods.py:asl_elements/source_loss,无蒸馏/额外辅助目标
+无语言作者配置,此前未定位作者实现,固定commit缺README引用配置；use_text_feature=False分支没有随机视觉prompt基线,作者代码,author/README.md; sources/tree.json; author/models/ca_model/ca_model.py:104-127,code/new_methods.py:PreparedMethod,不执行作者main/train、不跑CLIP/P2L-CA+；不声称缺失配置端到端逐位一致
+README prompt_length=4,可能误认视觉prompt数,文本context token数，非每类视觉prompt数,作者代码,author/models/ca_model/clip/prompt_learner.py:76-120,code/new_methods.py:PreparedMethod,现有yaml使用16且use_text_feature=True，不是本次基础P2L规格
+公共训练配方,W已冻结10epoch AdamW FP32,"保持lr1e-4, betas(.9,.999),eps1e-8,WD .05/head0；WarmupCosine；第10epoch末",公共benchmark覆盖,mainline_snapshot/public_recipe.json; configs/*.json,scripts/runtime.py:optimizer/train_step,不用作者20epoch/Adam/原ImageNet或CLIP底座
+来源与监督,原四协议/合法mask,普通/Shared5 .5/.5；exposure原ExposureLoader+实际当步样本比例；eval每来源8,公共benchmark覆盖,mainline_snapshot/protocol_qualification.json; mainline_snapshot/analysis_plan.json,scripts/runtime.py:loader/train_step/eval_stage,CT保持3D原尺寸；不读dev/test做实现取舍
+共同encoder,同协议/seed医学DINO,只复用合格共同encoder，丢旧head及方法状态；P2L真实自身T0,公共benchmark覆盖,evidence/encoder_qualification.json,scripts/runtime.py:create_model/enc_asset,本次不引入P2L自身T0跨协议复用

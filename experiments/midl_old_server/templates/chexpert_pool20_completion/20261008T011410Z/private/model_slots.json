@@ -1,0 +1,602 @@
+[
+  {
+    "slot_id": "si_low:2027:T0",
+    "key": "si_low",
+    "seed": 2027,
+    "stage": "T0",
+    "run_id": "si_low_s2027",
+    "checkpoint": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/checkpoints/canonical_T0.pt",
+    "checkpoint_stat": {
+      "bytes": 355335559,
+      "mtime_ns": 1791186259613402023,
+      "ctime_ns": 1791186262079392876,
+      "inode": 219087721,
+      "device": 66
+    },
+    "model_tensor_sha256": "8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43c47c59",
+    "architecture_sha256": "c5e3d9642d376ccdd73a7e13314c388f8867e77fdae4b9f8d124a025a3adf894",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "head": 6,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2027)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:18.446137+00:00",
+    "E_alias": "si:2027:T0",
+    "E_prediction": {
+      "path": "@WORKSPACE@/chexpert_test_evaluation/20261008T000517Z/private/predictions/G000.npy",
+      "sha256": "70ca5515d043310f9e49a12261ae07fe45704463d6c0409d915ff92cb62fcef1",
+      "record_sha256": "09c7936c808537d0556cc631b825d3d220462b864f51c5bf6db097ea098146d7",
+      "cache_identity": "f1b0eeba5a2201a53bfff97f4a147aedf98f91326de5575c6d92101e72f62282"
+    }
+  },
+  {
+    "slot_id": "si_low:2027:T1",
+    "key": "si_low",
+    "seed": 2027,
+    "stage": "T1",
+    "run_id": "si_low_s2027",
+    "checkpoint": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/checkpoints/canonical_T1.pt",
+    "checkpoint_stat": {
+      "bytes": 355347847,
+      "mtime_ns": 1791190158751502647,
+      "ctime_ns": 1791190161074504133,
+      "inode": 219087731,
+      "device": 66
+    },
+    "model_tensor_sha256": "131f70ac4180e9a92e19a6d75d0f2768c17a8e54f32b7b29274192d1d3968d06",
+    "architecture_sha256": "c5e3d9642d376ccdd73a7e13314c388f8867e77fdae4b9f8d124a025a3adf894",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "head": 10,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2027)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:24.012408+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "si_low:2027:T2",
+    "key": "si_low",
+    "seed": 2027,
+    "stage": "T2",
+    "run_id": "si_low_s2027",
+    "checkpoint": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/checkpoints/canonical_T2.pt",
+    "checkpoint_stat": {
+      "bytes": 355360135,
+      "mtime_ns": 1791194087447758356,
+      "ctime_ns": 1791194089413755706,
+      "inode": 219087741,
+      "device": 66
+    },
+    "model_tensor_sha256": "06814ecce17845aa33cfdceaaa59690a9fef57ea94e5b2fe18d17e388872133e",
+    "architecture_sha256": "c5e3d9642d376ccdd73a7e13314c388f8867e77fdae4b9f8d124a025a3adf894",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "head": 14,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2027)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:30.371966+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "si_low:2027:T3",
+    "key": "si_low",
+    "seed": 2027,
+    "stage": "T3",
+    "run_id": "si_low_s2027",
+    "checkpoint": "@WORKSPACE@/midl_validation/20261005T012001Z/runs/si_low_s2027/checkpoints/canonical_T3.pt",
+    "checkpoint_stat": {
+      "bytes": 355372487,
+      "mtime_ns": 1791198041891480290,
+      "ctime_ns": 1791198043683475041,
+      "inode": 219087740,
+      "device": 66
+    },
+    "model_tensor_sha256": "26a5e3b02b11394d5701098ef9565c5afc53c00ef79de1375efc8992dbb84c50",
+    "architecture_sha256": "c5e3d9642d376ccdd73a7e13314c388f8867e77fdae4b9f8d124a025a3adf894",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "head": 18,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2027)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion",
+      "Consolidation"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "12909ca8200438a97187548b6c07c5050615d43cd92e1e974532dd62e7cdc6ba",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:35.129747+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "si_low:2029:T0",
+    "key": "si_low",
+    "seed": 2029,
+    "stage": "T0",
+    "run_id": "si_low_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/checkpoints/canonical_T0.pt",
+    "checkpoint_stat": {
+      "bytes": 355335559,
+      "mtime_ns": 1791318896258287137,
+      "ctime_ns": 1791318898595280758,
+      "inode": 220825369,
+      "device": 66
+    },
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "head": 6,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:40.166987+00:00",
+    "E_alias": "si:2029:T0",
+    "E_prediction": {
+      "path": "@WORKSPACE@/chexpert_test_evaluation/20261008T000517Z/private/predictions/G008.npy",
+      "sha256": "3ce84b0a36aa611dca3bf7b3be86f7e9be919eeba60e7e65e48288b409e91bdf",
+      "record_sha256": "93b550effc698a259276c90b679f0ae063075f2e7ac29443acd942655c8951ab",
+      "cache_identity": "340a38d8473d6520100f91808cc93439ce22d51a0f59472210ae082ee961f55a"
+    }
+  },
+  {
+    "slot_id": "si_low:2029:T1",
+    "key": "si_low",
+    "seed": 2029,
+    "stage": "T1",
+    "run_id": "si_low_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/checkpoints/canonical_T1.pt",
+    "checkpoint_stat": {
+      "bytes": 355347847,
+      "mtime_ns": 1791322867981828367,
+      "ctime_ns": 1791322869832822881,
+      "inode": 220825391,
+      "device": 66
+    },
+    "model_tensor_sha256": "9be6f10345293601cd0c6a3a92fa89a78f65b4f9825b738027012328137f6fd2",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "head": 10,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:45.437976+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "si_low:2029:T2",
+    "key": "si_low",
+    "seed": 2029,
+    "stage": "T2",
+    "run_id": "si_low_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/checkpoints/canonical_T2.pt",
+    "checkpoint_stat": {
+      "bytes": 355360135,
+      "mtime_ns": 1791326860742689737,
+      "ctime_ns": 1791326862829702992,
+      "inode": 220842307,
+      "device": 66
+    },
+    "model_tensor_sha256": "770f3faadb5ee376e5ec615fea4acb71831e2c7a42dfd74488a39e5f50a18344",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "head": 14,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:51.125944+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "si_low:2029:T3",
+    "key": "si_low",
+    "seed": 2029,
+    "stage": "T3",
+    "run_id": "si_low_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/si_low_s2029/checkpoints/canonical_T3.pt",
+    "checkpoint_stat": {
+      "bytes": 355372487,
+      "mtime_ns": 1791330809666382610,
+      "ctime_ns": 1791330813698309832,
+      "inode": 220842319,
+      "device": 66
+    },
+    "model_tensor_sha256": "76166a9fd821c945c059d0e5a04be4295ac87e9f0a7b0ee83482bf7c20ea65e8",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "head": 18,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion",
+      "Consolidation"
+    ],
+    "method_parameters": {
+      "method": "si",
+      "strength": 300.0,
+      "damping": 0.1
+    },
+    "completion_source_sha256": "7c28a4c8dc4f5273f56d99a62aa11582d7e099ad6eaa5652c788b02857bc84ea",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:16:55.913866+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "ewc_high:2029:T0",
+    "key": "ewc_high",
+    "seed": 2029,
+    "stage": "T0",
+    "run_id": "ewc_high_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/checkpoints/canonical_T0.pt",
+    "checkpoint_stat": {
+      "bytes": 355335559,
+      "mtime_ns": 1791308017430157692,
+      "ctime_ns": 1791308019664151796,
+      "inode": 220825268,
+      "device": 66
+    },
+    "model_tensor_sha256": "6346f2563960a8216863c262cc22dfa95144f45a28839cdfd72c2facbc6dbb00",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "head": 6,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly"
+    ],
+    "method_parameters": {
+      "method": "ewc",
+      "strength": 30000.0,
+      "damping": null
+    },
+    "completion_source_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:17:00.909340+00:00",
+    "E_alias": "ewc:2029:T0",
+    "E_prediction": {
+      "path": "@WORKSPACE@/chexpert_test_evaluation/20261008T000517Z/private/predictions/G008.npy",
+      "sha256": "3ce84b0a36aa611dca3bf7b3be86f7e9be919eeba60e7e65e48288b409e91bdf",
+      "record_sha256": "93b550effc698a259276c90b679f0ae063075f2e7ac29443acd942655c8951ab",
+      "cache_identity": "340a38d8473d6520100f91808cc93439ce22d51a0f59472210ae082ee961f55a"
+    }
+  },
+  {
+    "slot_id": "ewc_high:2029:T1",
+    "key": "ewc_high",
+    "seed": 2029,
+    "stage": "T1",
+    "run_id": "ewc_high_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/checkpoints/canonical_T1.pt",
+    "checkpoint_stat": {
+      "bytes": 355347847,
+      "mtime_ns": 1791311344426356537,
+      "ctime_ns": 1791311346617334332,
+      "inode": 220825236,
+      "device": 66
+    },
+    "model_tensor_sha256": "5597cf3473dbc12044553bdff03b0cbe8d0a9eada98e0a7389c8f399af4019bc",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "head": 10,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis"
+    ],
+    "method_parameters": {
+      "method": "ewc",
+      "strength": 30000.0,
+      "damping": null
+    },
+    "completion_source_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:17:06.793294+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "ewc_high:2029:T2",
+    "key": "ewc_high",
+    "seed": 2029,
+    "stage": "T2",
+    "run_id": "ewc_high_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/checkpoints/canonical_T2.pt",
+    "checkpoint_stat": {
+      "bytes": 355360135,
+      "mtime_ns": 1791315188923437435,
+      "ctime_ns": 1791315191074431719,
+      "inode": 220825284,
+      "device": 66
+    },
+    "model_tensor_sha256": "5c81a8597c922ca3cd3d0496b244b4da8707d009ebc41928c82bc09b87656362",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "head": 14,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion"
+    ],
+    "method_parameters": {
+      "method": "ewc",
+      "strength": 30000.0,
+      "damping": null
+    },
+    "completion_source_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:17:11.730274+00:00",
+    "E_alias": null
+  },
+  {
+    "slot_id": "ewc_high:2029:T3",
+    "key": "ewc_high",
+    "seed": 2029,
+    "stage": "T3",
+    "run_id": "ewc_high_s2029",
+    "checkpoint": "@WORKSPACE@/midl_validation_round2/20261006T142459Z/runs/ewc_high_s2029/checkpoints/canonical_T3.pt",
+    "checkpoint_stat": {
+      "bytes": 355372487,
+      "mtime_ns": 1791318607896081111,
+      "ctime_ns": 1791318609845075689,
+      "inode": 220825342,
+      "device": 66
+    },
+    "model_tensor_sha256": "f6e81a0ce2990b01c7251d96c9dbe92b031bc5e88ca701ab15209e1bb6530dec",
+    "architecture_sha256": "09117409a76946cbda2e0ed6452dd1843ab0cb23b9fc32509080a51bd2982147",
+    "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+    "seen_class_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "head": 18,
+    "model_config": "ModelConfig(encoder=EncoderConfig(embed_dim=768, depth=12, num_heads=12, mlp_ratio=4.0, dropout=0.0, attention_dropout=0.0), tokenizer_2d=Tokenizer2DConfig(image_size=(224, 224), patch_size=(16, 16), in_channels=1, embed_dim=768), tokenizer_3d=Tokenizer3DConfig(volume_size=(112, 112, 112), patch_size=(16, 16, 16), in_channels=1, embed_dim=768), head_init_seed=2029)",
+    "learned_classes": [
+      "Lung Opacity",
+      "Cardiomegaly",
+      "Atelectasis",
+      "Pleural Effusion",
+      "Consolidation"
+    ],
+    "method_parameters": {
+      "method": "ewc",
+      "strength": 30000.0,
+      "damping": null
+    },
+    "completion_source_sha256": "c92488f57b379c3587fbb36b83c8df74e4e0cee52578cf75c2308489ebf09e00",
+    "strict_structure_tensor_protocol_verified": true,
+    "model_stat_verified_utc": "2026-10-08T01:17:17.089579+00:00",
+    "E_alias": null
+  }
+]

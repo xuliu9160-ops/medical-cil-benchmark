@@ -1,0 +1,21 @@
+{
+  "config_sha256": "5209f035abb009ef0b461e945f1cfb767212eed159351a5ed25ec4f81c8d2b4a",
+  "freeze_sha256": "e2cff04a4e8c27bac88f925e513ac9a68b628eace846963d3ce6661f4a5dc12b",
+  "git": {
+    "branch": "codex/joint-references-20260913",
+    "commit": "65f74bae484412db0b5b886353181e8d826b2b02",
+    "dirty": false,
+    "repository": "@WORKSPACE@/MD-MCIL/code/joint-references",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "initialization": "scratch",
+  "original_cil_plan": "@WORKSPACE@/MD-MCIL/experiments/formal/release_v0.2.0_4stage_seed2027_r1/plan.json",
+  "pretrained_weights": null,
+  "protocol_sha256": "be93f2e212b3e0c185da95262b09d7e7a5755ba17ddb700b594c649ca9ad804c",
+  "reference_type": "joint_original_supervision",
+  "run_id": "formal_joint_four_stage_s2027_20260913_r1",
+  "union_manifest_sha256": {
+    "native_2d": "8e6f3fdda52ea8c7f220b0d13befdf9e24879a503377803bf41f7d246dc172d2",
+    "native_3d": "93f570baa2454996f633bbb80b18008729f3f974922942d2827ac15653d60aa9"
+  }
+}
