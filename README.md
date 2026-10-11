@@ -109,7 +109,7 @@ python tools/configure.py \
 
 Both commands prepare a **new** runtime directory; they do not train models. Continue with the corresponding README for split reconstruction, preprocessing, initialization, training, dev selection, test evaluation and statistics. Keep runtime directories and local data outside this repository.
 
-The [weights page](docs/weights.md) provides the official DINO download and describes the three project-specific seed2027 initializations planned for a separate weight bundle. The baseline README explains how to generate method-specific T0 states, and the adaptation README provides shared-encoder generation/binding steps. Project weights are not yet published. Historical auxiliary D-B/D-BS scripts are included as reference code and require additional private historical assets, as documented in that package.
+The [weights page](docs/weights.md) provides the official DINO download and the [three project-specific seed2027 initializations with their binding tool](https://github.com/xuliu9160-ops/medical-cil-benchmark/releases/tag/init-seed2027-v1). These Release assets follow the repository's access permissions and cover shared initialization, not final models or all seeds. The baseline README explains how to generate method-specific T0 states, and the adaptation README provides shared-encoder generation/binding steps. Historical auxiliary D-B/D-BS scripts are included as reference code and require additional private historical assets, as documented in that package.
 
 ## Release checks and scope
 
