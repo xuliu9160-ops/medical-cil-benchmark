@@ -1,0 +1,12 @@
+{
+  "logical_updates_per_run": 63390,
+  "logical_total": 380340,
+  "shared_T0_updates": 9050,
+  "SI_T0_updates": 9050,
+  "T1_T8_per_run": 54340,
+  "planned_new_updates": 344140,
+  "max_updates_without_sharing": 380340,
+  "CT_exposures_per_trajectory": 506710,
+  "technical_updates_separate": true,
+  "omega_and_eval_separate": true
+}

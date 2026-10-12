@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "protocol": "${WORK}/protocol.json",
+  "run": {
+    "run_id": "N9_MAS025_s2027",
+    "output_dir": "${WORK}/outputs",
+    "model_config": {
+      "encoder": {
+        "attention_dropout": 0.0,
+        "depth": 12,
+        "dropout": 0.0,
+        "embed_dim": 768,
+        "mlp_ratio": 4.0,
+        "num_heads": 12
+      },
+      "head_init_seed": 2027,
+      "tokenizer_2d": {
+        "embed_dim": 768,
+        "image_size": [
+          224,
+          224
+        ],
+        "in_channels": 1,
+        "patch_size": [
+          16,
+          16
+        ]
+      },
+      "tokenizer_3d": {
+        "embed_dim": 768,
+        "in_channels": 1,
+        "patch_size": [
+          16,
+          16,
+          16
+        ],
+        "volume_size": [
+          112,
+          112,
+          112
+        ]
+      }
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08
+    },
+    "epochs_per_stage": 10,
+    "batch_size": {
+      "native_2d": 32,
+      "native_3d": 8
+    },
+    "base_data_order_seed": 2027,
+    "model_init_seed": 2027,
+    "head_init_seed": 2027,
+    "warmup_ratio": 0.1,
+    "min_lr_ratio": 0.1,
+    "drop_last": false,
+    "device": "cuda:0",
+    "save_resume_every_epoch": true,
+    "run_tier": "qualification",
+    "release_freeze": null
+  },
+  "data": {
+    "provider": "manifest",
+    "manifest_dir": "${WORK}/protocols/manifests",
+    "roots": {
+      "native_2d": "${MIMIC}",
+      "native_3d": "${CTRATE}"
+    },
+    "image_cache_dir": "${CACHE}/releases/benchmark_v0.1.1",
+    "volume_cache_dir": "${CACHE}/releases/benchmark_v0.1.1",
+    "preprocessing_id": "md_mcil_bound_pixels_v0.1.1",
+    "eval_batch_size": 8,
+    "runtime_paths": {
+      "prefix_map": {
+        "/home/liujiax/md-mcil-cache": "${CACHE}",
+        "/data/liujiax/md-mcil-cache": "${CACHE}",
+        "/mnt/cv_data/users/liujiax/MD-MCIL/source_data/mimic_cxr_jpg_2.1.0": "${MIMIC}",
+        "/mnt/cv_data/users/liujiax/MD-MCIL/source_data/ctrate_media": "${CTRATE}"
+      },
+      "allowed_cache_root": "${CACHE}",
+      "overlay": null
+    }
+  },
+  "method": {
+    "name": "mas",
+    "lambda_mas": 0.25
+  },
+  "_n9": {
+    "initialization": "scratch",
+    "seed": 2027,
+    "test_requires_all_six_dev": true,
+    "t0_owner": "N9_shared_T0_s2027",
+    "qualification_tier_reason": "N9 portable rerun; local immutable freeze binds the nine-stage protocol and full training budget."
+  }
+}

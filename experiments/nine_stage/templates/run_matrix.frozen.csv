@@ -1,0 +1,7 @@
+run_id,method,seed,hyperparameters,stages,epochs_per_stage,logical_updates,new_updates,t0_owner
+N9_FT_s2027,vanilla,2027,{},"T0,T1,T2,T3,T4,T5,T6,T7,T8",10,63390,54340,N9_shared_T0_s2027
+N9_MAS025_s2027,mas,2027,"{""lambda_mas"": 0.25}","T0,T1,T2,T3,T4,T5,T6,T7,T8",10,63390,54340,N9_shared_T0_s2027
+N9_MAS1_s2027,mas,2027,"{""lambda_mas"": 1.0}","T0,T1,T2,T3,T4,T5,T6,T7,T8",10,63390,54340,N9_shared_T0_s2027
+N9_MAS4_s2027,mas,2027,"{""lambda_mas"": 4.0}","T0,T1,T2,T3,T4,T5,T6,T7,T8",10,63390,54340,N9_shared_T0_s2027
+N9_SI1000_s2027,si,2027,"{""strength"": 1000.0, ""damping"": 0.1}","T0,T1,T2,T3,T4,T5,T6,T7,T8",10,63390,63390,N9_SI1000_s2027
+N9_LwF1_s2027,lwf,2027,"{""lambda_old"": 1.0, ""temperature"": 2.0}","T0,T1,T2,T3,T4,T5,T6,T7,T8",10,63390,54340,N9_shared_T0_s2027

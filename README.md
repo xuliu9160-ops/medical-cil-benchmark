@@ -2,7 +2,7 @@
 
 Code, experimental configurations, protocol definitions, and split-reconstruction tools for our MIDL study of continual multi-label learning across chest X-ray and chest CT data. The experiments examine overall predictive performance and retention for individual disease–source combinations.
 
-Experiments are organized by purpose: baseline training and evaluation, and adaptation methods with robustness experiments. Each group provides its own configurations, runtime implementations and usage instructions.
+Experiments are organized by purpose: baseline training and evaluation, adaptation methods with robustness experiments, and the nine-stage extension. Each group provides its own configurations, runtime implementations and usage instructions.
 
 ## Where to start
 
@@ -15,9 +15,10 @@ Experiments are organized by purpose: baseline training and evaluation, and adap
 | Internal model selection, retention metrics, CheXpert and RAD-ChestCT external evaluation | [Original benchmark README](experiments/baselines/README.md) |
 | AdaptFormer, L2P, MULTI_LANE and final author-aligned P2L, with matched FT/MAS references | [Additional methods README](experiments/adaptation_and_robustness/README.md) · [Configuration index](experiments/adaptation_and_robustness/config_index.json) |
 | Class-order and DINO initialization experiments | [Additional methods README](experiments/adaptation_and_robustness/README.md) |
+| Nine-stage extension: six configurations, original class order, two findings per stage | [Nine-stage code, protocol and instructions](experiments/nine_stage/README.md) |
 | Paired retention and operating-point statistics, expert-label sensitivity, and joint CXR/CT analysis of frozen model choices | [CPU analysis tools](experiments/retention_analysis/README.md) |
 
-The detailed training-package READMEs are currently in Chinese and include shell commands, configuration names and input layouts.
+The baseline and adaptation-package READMEs are currently in Chinese and include shell commands, configuration names and input layouts.
 
 ```text
 docs/
@@ -40,6 +41,11 @@ experiments/
     splits/                   # Frozen transformations and required-input checksums
     third_party/              # Method sources and existing license notices
     tools/                    # Configuration, reconstruction and initialization tools
+  nine_stage/
+    README.md                 # Nine-stage protocol, inputs and explicit run commands
+    templates/                # Actual runtime, six-method configs and split transformation
+    tools/configure.py        # Portable local workspace creation
+    results/                  # Aggregate six-configuration results and paired intervals
   retention_analysis/
     README.md                 # Inputs and commands for analysis of saved predictions
     analyze.py                # Paired patient bootstrap and disease/source comparisons
@@ -60,7 +66,7 @@ Use the packaged protocol files for the exact class order, source-specific super
 
 The original benchmark uses scratch initialization. The four additional methods and their matched FT/MAS references use DINO followed by protocol-appropriate shared-encoder adaptation and method-specific T0 training. These are different comparison groups: use the matched references when comparing the additional methods. The additional-method configuration uses 10 epochs per stage and seeds 2027, 2028 and 2029; the individual configuration files remain the authority for each run.
 
-The P2L implementation to use is `adaptation_and_robustness/templates/p2l/`. Its README identifies the author-aligned version and distinguishes it from the earlier unused implementation. Nine-stage exploration is outside this release.
+The P2L implementation to use is `adaptation_and_robustness/templates/p2l/`. Its README identifies the author-aligned version and distinguishes it from the earlier unused implementation. The [nine-stage extension](experiments/nine_stage/README.md) uses scratch initialization and seed2027, with two findings introduced at each of nine stages. It is a separate appendix experiment; its reused parent pools and training budget differ from the four-stage setting.
 
 ## Data and split preparation
 
@@ -78,8 +84,9 @@ Download data from the providers; the repository does not redistribute datasets.
 This repository contains code and split recipes. It does not contain medical images, identifiable patient manifests, per-patient predictions, pixel caches or model checkpoints.
 
 - The original package reconstructs the frozen split membership and order from authorized candidate metadata/manifests using hashed member keys. See its README for the required fields, original exclusions and preprocessing inputs.
+- The nine-stage package requires the **19 original frozen v0.2.0 manifests**, identified in its source protocol, and reconstructs the longer sequence from their fixed parent pools.
 - The additional-method package requires **34 original frozen input manifests** from benchmark v0.1.1/v0.2.0, listed in [input_requirements.json](experiments/adaptation_and_robustness/splits/input_requirements.json). Its recipes then reconstruct the derived protocol manifests.
-- Rewriting a Parquet file can change its byte checksum even when its table content is unchanged. Do not assume an baseline split reconstruction will pass the adaptation package's original-input checksum check. Keep the authorized original manifests when available; do not disable the check or substitute a new random split to claim an exact reconstruction.
+- Rewriting a Parquet file can change its byte checksum even when its table content is unchanged. Do not assume a baseline split reconstruction will pass the adaptation package's original-input checksum check. Keep the authorized original manifests when available; do not disable the check or substitute a new random split to claim an exact reconstruction.
 
 Keep the original missing-image handling and documented CT data exceptions. Both package READMEs describe these limitations. Raw image downloads alone do not satisfy every historical input requirement.
 
@@ -117,7 +124,7 @@ The [weights page](docs/weights.md) provides the official DINO download and the 
 
 ## Release checks and scope
 
-Basic checks cover Python syntax, JSON parsing, relative paths and both workspace-creation tools with placeholder paths. No training, GPU evaluation or full clean-environment reproduction was performed for this code release.
+Basic checks cover Python syntax, JSON parsing, relative paths and workspace-creation tools with placeholder paths. No training, GPU evaluation or full clean-environment reproduction was performed for this code release.
 
 Configuration files for multiple seeds do not by themselves establish that all corresponding experiments have finished. Use the final scientific result delivery for completion status and reported values.
 

@@ -1,0 +1,47 @@
+{
+  "seed": 2027,
+  "bootstrap_seed": 2026100901,
+  "bootstrap_replicates": 10000,
+  "comparisons": [
+    "MAS025-MAS1",
+    "MAS4-MAS1",
+    "SI1000-MAS1"
+  ],
+  "fixed_cells": [
+    {
+      "class_id": 1,
+      "source": "native_2d",
+      "tau": "T0"
+    },
+    {
+      "class_id": 1,
+      "source": "native_3d",
+      "tau": "T0"
+    },
+    {
+      "class_id": 10,
+      "source": "native_2d",
+      "tau": "T5"
+    },
+    {
+      "class_id": 10,
+      "source": "native_3d",
+      "tau": "T5"
+    }
+  ],
+  "worst_metric": "Fws_CM_PE_T8",
+  "signed": true,
+  "test_gate": "all six nine-stage dev trajectories + local preparation + comparison plan sealed and hashed",
+  "dev_selection": {
+    "best_ability": "max final disease-balanced mAP, tie by run_id",
+    "best_retention": "min signed Fws_CM_PE_T8, tie by run_id"
+  },
+  "no_performance_pass": true,
+  "history": "descriptive, not matched budget; evaluation population agreement must be audited",
+  "evaluation_cohorts": [
+    "original union dev",
+    "original mimic_silver_test",
+    "original ctrate_test"
+  ],
+  "expert_test": "not part of original primary aggregation; copied immutable manifest, not evaluated"
+}

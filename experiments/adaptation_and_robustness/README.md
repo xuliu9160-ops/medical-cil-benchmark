@@ -198,4 +198,4 @@ CUDA_VISIBLE_DEVICES='' python tools/check.py --work "$RUN"
 
 `history/` 保留辅助 D-B/D-BS 的生成/拟合代码（`readout/scripts/extract.py`、`heads.py`；`source_bce/scripts/fit.py`）、原配置/冻结参数以及 `validation/scripts/readout_eval.py`。它们仍有历史私有inventory、feature-equivalence和冻结hash检查，属于**归档参考入口**，本次未将它们改造成全新环境一键重建，也不要直接运行恢复脚本 `t0_train_recovery.py`。若要重算这两个辅助结果，需先按其 `prepare.py`/freeze 输入说明补齐私有特征、标签索引、历史T0/head资产及对应校验记录。主33个顺序/D结果与四种新增方法不依赖这些辅助资产。基础 `data_preparation` 也供保留处理规则与合并使用；不要用其中划分生成器替代本包固定重建脚本。
 
-不含九阶段实验、队列/控制器、训练日志、凭据、原始医疗数据、大权重或缓存。第三方来源与现有许可证保存在 `third_party/`；未为没有许可声明的本项目源码擅自添加新许可证。
+九阶段实验另见 [nine_stage](../nine_stage/README.md)。本目录不含队列/控制器、训练日志、凭据、原始医疗数据、大权重或缓存。第三方来源与现有许可证保存在 `third_party/`；未为没有许可声明的本项目源码擅自添加新许可证。
