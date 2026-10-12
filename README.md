@@ -15,8 +15,9 @@ Experiments are organized by purpose: baseline training and evaluation, and adap
 | Internal model selection, retention metrics, CheXpert and RAD-ChestCT external evaluation | [Original benchmark README](experiments/baselines/README.md) |
 | AdaptFormer, L2P, MULTI_LANE and final author-aligned P2L, with matched FT/MAS references | [Additional methods README](experiments/adaptation_and_robustness/README.md) · [Configuration index](experiments/adaptation_and_robustness/config_index.json) |
 | Class-order and DINO initialization experiments | [Additional methods README](experiments/adaptation_and_robustness/README.md) |
+| Paired retention and operating-point statistics, expert-label sensitivity, and joint CXR/CT analysis of frozen model choices | [CPU analysis tools](experiments/retention_analysis/README.md) |
 
-The detailed package READMEs are currently in Chinese and include shell commands, configuration names and input layouts.
+The detailed training-package READMEs are currently in Chinese and include shell commands, configuration names and input layouts.
 
 ```text
 docs/
@@ -39,6 +40,9 @@ experiments/
     splits/                   # Frozen transformations and required-input checksums
     third_party/              # Method sources and existing license notices
     tools/                    # Configuration, reconstruction and initialization tools
+  retention_analysis/
+    README.md                 # Inputs and commands for analysis of saved predictions
+    analyze.py                # Paired patient bootstrap and disease/source comparisons
 ```
 
 ## Protocols and comparison groups

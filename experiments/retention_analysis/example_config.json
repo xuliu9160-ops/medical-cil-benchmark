@@ -1,0 +1,48 @@
+{
+  "sources": {
+    "CXR": {
+      "npz": "cxr_predictions.npz",
+      "classes": ["Lung Opacity", "Cardiomegaly", "Atelectasis", "Pleural Effusion", "Consolidation"],
+      "monitored": ["Cardiomegaly", "Pleural Effusion"],
+      "label_views": {
+        "silver": {"targets": "silver_targets", "valid_mask": "silver_valid"},
+        "expert": {"targets": "expert_targets", "valid_mask": "expert_valid"}
+      },
+      "common_views": ["silver", "expert"],
+      "bootstrap": {"seed": 271828, "mode": "multinomial"},
+      "runs": {
+        "average_s2027": {
+          "seed": 2027, "first": "average_first", "final": "average_final",
+          "anchors": {"Cardiomegaly": "T0", "Pleural Effusion": "T2"},
+          "thresholds": {"Cardiomegaly": 0.4, "Pleural Effusion": 0.5}
+        },
+        "constrained_s2027": {
+          "seed": 2027, "first": "constrained_first", "final": "constrained_final",
+          "anchors": {"Cardiomegaly": "T0", "Pleural Effusion": "T2"},
+          "thresholds": {"Cardiomegaly": 0.4, "Pleural Effusion": 0.45}
+        }
+      }
+    },
+    "CT": {
+      "npz": "ct_predictions.npz",
+      "classes": ["Lung Opacity", "Cardiomegaly", "Atelectasis", "Pleural Effusion", "Consolidation"],
+      "monitored": ["Cardiomegaly", "Pleural Effusion"],
+      "label_views": {"main": {"targets": "targets", "valid_mask": "valid_mask"}},
+      "bootstrap": {"seed": 6406114, "mode": "integers"},
+      "runs": {
+        "average_s2027": {
+          "seed": 2027, "first": "average_first", "final": "average_final",
+          "anchors": {"Cardiomegaly": "T0", "Pleural Effusion": "T2"},
+          "thresholds": {"Cardiomegaly": 0.2, "Pleural Effusion": 0.3}
+        },
+        "constrained_s2027": {
+          "seed": 2027, "first": "constrained_first", "final": "constrained_final",
+          "anchors": {"Cardiomegaly": "T0", "Pleural Effusion": "T2"},
+          "thresholds": {"Cardiomegaly": 0.2, "Pleural Effusion": 0.35}
+        }
+      }
+    }
+  },
+  "pairs": [{"pool": "illustrative_frozen_pool", "seed": 2027, "A": "average_s2027", "C": "constrained_s2027"}],
+  "combined_views": {"primary": {"CXR": "silver", "CT": "main"}}
+}
