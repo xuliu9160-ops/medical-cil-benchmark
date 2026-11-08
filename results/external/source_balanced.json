@@ -1,0 +1,104 @@
+[
+  {
+    "pool": 14,
+    "rule": "A",
+    "complete_four_cell_seeds": 3,
+    "ext_Fws_pp": {
+      "mean": 5.056389431804537,
+      "sample_SD": 2.752437281321508
+    },
+    "CheXpert_CXR_AP_pct": {
+      "mean": 46.72987757845455,
+      "sample_SD": 4.138127406581651
+    },
+    "RAD_CT_AP_pct": {
+      "mean": 37.6295384964977,
+      "sample_SD": 0.8102234335568258
+    }
+  },
+  {
+    "pool": 14,
+    "rule": "B",
+    "complete_four_cell_seeds": 3,
+    "ext_Fws_pp": {
+      "mean": 3.714175474550449,
+      "sample_SD": 2.822338286210523
+    },
+    "CheXpert_CXR_AP_pct": {
+      "mean": 46.95295428098533,
+      "sample_SD": 4.110940008449213
+    },
+    "RAD_CT_AP_pct": {
+      "mean": 37.22282627500276,
+      "sample_SD": 0.4886092682773411
+    }
+  },
+  {
+    "pool": 14,
+    "rule": "C",
+    "complete_four_cell_seeds": 3,
+    "ext_Fws_pp": {
+      "mean": 0.07258586743271185,
+      "sample_SD": 0.20612421596588448
+    },
+    "CheXpert_CXR_AP_pct": {
+      "mean": 46.720551880857414,
+      "sample_SD": 1.7140549456319019
+    },
+    "RAD_CT_AP_pct": {
+      "mean": 37.04104664551156,
+      "sample_SD": 0.5586543194927113
+    }
+  },
+  {
+    "pool": 20,
+    "rule": "A",
+    "complete_four_cell_seeds": 3,
+    "ext_Fws_pp": {
+      "mean": 4.465612883229919,
+      "sample_SD": 1.9618648044656766
+    },
+    "CheXpert_CXR_AP_pct": {
+      "mean": 47.279814908494224,
+      "sample_SD": 1.2742335747935896
+    },
+    "RAD_CT_AP_pct": {
+      "mean": 37.79736880059053,
+      "sample_SD": 0.5695833368977232
+    }
+  },
+  {
+    "pool": 20,
+    "rule": "B",
+    "complete_four_cell_seeds": 3,
+    "ext_Fws_pp": {
+      "mean": 3.1233989259758297,
+      "sample_SD": 1.3637266360442664
+    },
+    "CheXpert_CXR_AP_pct": {
+      "mean": 47.50289161102501,
+      "sample_SD": 1.015561866429605
+    },
+    "RAD_CT_AP_pct": {
+      "mean": 37.3906565790956,
+      "sample_SD": 0.3338833476960982
+    }
+  },
+  {
+    "pool": 20,
+    "rule": "C",
+    "complete_four_cell_seeds": 3,
+    "ext_Fws_pp": {
+      "mean": 0.8214057219040853,
+      "sample_SD": 1.2185592007788064
+    },
+    "CheXpert_CXR_AP_pct": {
+      "mean": 46.23821908265992,
+      "sample_SD": 1.3723413450357893
+    },
+    "RAD_CT_AP_pct": {
+      "mean": 36.892612253527155,
+      "sample_SD": 0.8139514608233104
+    }
+  }
+]

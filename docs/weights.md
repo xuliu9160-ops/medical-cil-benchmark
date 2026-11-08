@@ -17,7 +17,7 @@ Set its location through the `--weights` argument to the adaptation workspace co
 
 ## Project-specific shared initialization
 
-The [seed2027 initialization release](https://github.com/xuliu9160-ops/medical-cil-benchmark/releases/tag/init-seed2027-v1) provides three completed encoders that avoid repeating the shared medical adaptation step. Release assets follow the repository's access permissions; the repository is currently private.
+The [seed2027 initialization release](https://github.com/xuliu9160-ops/medical-cil-benchmark/releases/tag/init-seed2027-v1) provides three completed encoders that avoid repeating the shared medical adaptation step. Release assets follow the repository's access permissions; access is controlled by the repository visibility.
 
 | Asset | Coverage | Download |
 | --- | --- | --- |
@@ -60,4 +60,4 @@ Without these assets, follow the existing README to generate the corresponding i
 
 The original baseline comparisons start from scratch and do not need external pretrained weights. Final trained checkpoints would make evaluation more convenient but are not currently part of this release. Some methods require more than a model tensor dictionary to resume continual training, so an inference-only checkpoint must not be advertised as a complete training-resume state.
 
-Project checkpoints are distributed as Release assets, separately from the Git source tree. They do not replace the data and split preparation described in [datasets.md](datasets.md), including the adaptation package's 34 original frozen input manifests.
+Project checkpoints are distributed as Release assets, separately from the Git source tree. They do not replace the data and split preparation described in [data preparation](data.md), including verified reconstruction of the frozen input manifests.

@@ -5,7 +5,19 @@ FIXED={('four',2027):'8067619e2e864c71b36765a72cdbf861c452d4a1741fd151dad718ea43
 def check_t0(job,actual,root):
  if job.get('method') in ['joint','rebll','rldam']:return
  family=job['family'];family='four' if family=='three' else family
- expected=job.get('expected_t0_hash') or FIXED.get((family,job['seed']))
+ if job.get('reproduction_mode')=='local':
+  expected=job.get('expected_t0_hash')
+  local=Path(root)/'local_T0_identity.json'
+  if job.get('kind')=='t0':
+   if local.exists():expected=read(local)['model_tensor_sha256']
+   else:
+    if expected:raise RuntimeError('New collection must not reuse a historical expected hash')
+    write(local,{'model_tensor_sha256':actual,'seed':job['seed'],'family':family,'identity':'new local fixed-budget T0; not historical result identity'})
+    expected=actual
+  elif not expected:
+   raise RuntimeError('Bind a verified local T0 identity before preparing continuation')
+ else:
+  expected=job.get('expected_t0_hash') or FIXED.get((family,job['seed']))
  if not expected and (job.get('t0_source') or job.get('t0_model_reference')):
   expected=read(Path(job.get('t0_source') or job['t0_model_reference']).parent.parent/'reports/stage_T0.json')['canonical_model_state_sha256']
  if expected:

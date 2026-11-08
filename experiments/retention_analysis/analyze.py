@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import average_precision_score, roc_auc_score
 
 
 def require(condition, message):
@@ -16,12 +15,8 @@ def require(condition, message):
 
 
 def rank(y, p):
-    positive = int(y.sum())
-    negative = len(y) - positive
-    return np.array([
-        average_precision_score(y, p) if positive else np.nan,
-        roc_auc_score(y, p) if positive and negative else np.nan,
-    ])
+    # Unit weights give the same tie-aware AP/AUROC as the bootstrap routine.
+    return weighted_rank(y, p, np.ones((1, len(y)), dtype=float))[0]
 
 
 def weighted_rank(y, p, weights):
@@ -120,12 +115,22 @@ def load_source(spec, config_dir):
         require(np.isfinite(final).all() and ((final >= 0) & (final <= 1)).all(), f"{run}: invalid final probabilities")
         f = first[:, indices]
         require(np.isfinite(f).all() and ((f >= 0) & (f <= 1)).all(), f"{run}: invalid anchor probabilities")
-        thresholds = keys["thresholds"]
-        require(set(thresholds) == set(monitored), f"{run}: frozen threshold required for each monitored class")
-        require(all(isinstance(v, (int, float)) and np.isfinite(v) for v in thresholds.values()), f"{run}: invalid threshold")
+        # Legacy `thresholds` is the original fixed policy. Updated policies must
+        # retain the first-stage decision boundary and change only the final one.
+        require(not ("thresholds" in keys and ("first_thresholds" in keys or "final_thresholds" in keys)),
+                f"{run}: use either thresholds or explicit first/final thresholds")
+        if "thresholds" in keys:
+            first_thresholds = final_thresholds = keys["thresholds"]
+        else:
+            require("first_thresholds" in keys and "final_thresholds" in keys,
+                    f"{run}: both first_thresholds and final_thresholds are required")
+            first_thresholds, final_thresholds = keys["first_thresholds"], keys["final_thresholds"]
+        for thresholds in (first_thresholds, final_thresholds):
+            require(set(thresholds) == set(monitored), f"{run}: frozen threshold required for each monitored class")
+            require(all(isinstance(v, (int, float)) and np.isfinite(v) for v in thresholds.values()), f"{run}: invalid threshold")
         require(isinstance(keys["seed"], int), f"{run}: integer training seed required")
         require(set(keys["anchors"]) == set(monitored) and all(isinstance(v, str) and v for v in keys["anchors"].values()), f"{run}: declare disease-specific anchor stages")
-        runs[run] = dict(first=first, final=final, thresholds=thresholds, seed=keys["seed"], anchors=keys["anchors"])
+        runs[run] = dict(first=first, final=final, first_thresholds=first_thresholds, final_thresholds=final_thresholds, seed=keys["seed"], anchors=keys["anchors"])
     require(runs, "empty run mapping")
     bootstrap = spec["bootstrap"]
     require(bootstrap["mode"] in ("multinomial", "integers") and isinstance(bootstrap["seed"], int), "invalid bootstrap configuration")
@@ -134,6 +139,7 @@ def load_source(spec, config_dir):
 
 def analyze(config, config_dir, output, repetitions):
     arm_rows, pair_rows, support_rows, units, source_losses, identities = [], [], [], {}, {}, {}
+    policy_rows, policy_arm_rows, pair_units = [], [], {}
 
     def record(rows, context, metric, point, draws=None):
         row = dict(context, metric=metric, estimate=float(point))
@@ -141,14 +147,24 @@ def analyze(config, config_dir, output, repetitions):
             row.update(interval(draws, repetitions))
         rows.append(row)
 
-    pairs = config["pairs"]
+    pairs = [dict(pair, policy=pair.get("policy", "F")) for pair in config["pairs"]]
     require(pairs, "empty pairs")
     seen = set()
     for pair in pairs:
-        require(set(pair) == {"pool", "seed", "A", "C"}, "each pair requires pool, seed, A, C")
-        key = (pair["pool"], pair["seed"])
-        require(key not in seen, "duplicate pool/seed comparison")
+        require(set(pair) == {"pool", "seed", "A", "C", "policy"}, "each pair requires pool, seed, A, C and optional policy")
+        require(isinstance(pair["policy"], str) and pair["policy"], "policy must be a nonempty name")
+        key = (pair["pool"], pair["seed"], pair["policy"])
+        require(key not in seen, "duplicate pool/seed/policy comparison")
         seen.add(key)
+    comparisons = config.get("policy_comparisons", [])
+    comparison_keys = set()
+    for comparison in comparisons:
+        require(set(comparison) == {"pool", "seed", "fixed", "updated"}, "policy comparison requires pool, seed, fixed, updated")
+        key = tuple(comparison[k] for k in ("pool", "seed", "fixed", "updated"))
+        require(key not in comparison_keys and comparison["fixed"] != comparison["updated"], "duplicate/identical policy comparison")
+        comparison_keys.add(key)
+        require(all((comparison["pool"], comparison["seed"], comparison[k]) in seen for k in ("fixed", "updated")),
+                "policy comparison refers to a missing pair")
     loaded = {name: load_source(spec, config_dir) for name, spec in config["sources"].items()}
     require(loaded, "empty sources")
     random_specs = [tuple(sorted(spec["bootstrap"].items())) for spec in config["sources"].values()]
@@ -157,6 +173,16 @@ def analyze(config, config_dir, output, repetitions):
         for pair in pairs:
             require(pair["A"] in runs and pair["C"] in runs, f"{source}: pair refers to missing run")
             require(runs[pair["A"]]["seed"] == runs[pair["C"]]["seed"] == pair["seed"], "paired training seeds differ")
+        for comparison in comparisons:
+            matched = {name: next(p for p in pairs if p["pool"] == comparison["pool"] and p["seed"] == comparison["seed"] and p["policy"] == comparison[name])
+                       for name in ("fixed", "updated")}
+            for rule in ("A", "C"):
+                fixed, updated = [runs[matched[name][rule]] for name in ("fixed", "updated")]
+                require(fixed["anchors"] == updated["anchors"] and fixed["first_thresholds"] == updated["first_thresholds"],
+                        "policy comparison must preserve first-stage anchors and thresholds")
+                require(fixed["first_thresholds"] == fixed["final_thresholds"], "fixed policy must retain original thresholds")
+                require(all(np.array_equal(fixed[stage], updated[stage], equal_nan=True) for stage in ("first", "final")),
+                        "policy comparison requires identical first/final predictions; only final thresholds may change")
         spec = config["sources"][source]
         w, population = cluster_weights(arrays["patient_ids"], repetitions=repetitions, **spec["bootstrap"])
         identities[source] = dict(npz_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), records=len(arrays["sample_ids"]), patients=len(population), bootstrap=spec["bootstrap"], weights_sha256=hashlib.sha256(w.tobytes()).hexdigest())
@@ -181,7 +207,8 @@ def analyze(config, config_dir, output, repetitions):
                             metrics["loss_" + met] = (f[k] - z[k], fb[:, k] - zb[:, k])
                         losses.append(metrics["loss_AUROC"])
                         positive, negative = y == 1, y == 0
-                        a, b = p0 >= data["thresholds"][disease], p >= data["thresholds"][disease]
+                        a = p0 >= data["first_thresholds"][disease]
+                        b = p >= data["final_thresholds"][disease]
                         for stage, predictions in [("first", a), ("final", b)]:
                             for met, numerator, denominator in [("sensitivity", positive & predictions, positive), ("specificity", negative & ~predictions, negative), ("flag_rate", predictions, np.ones(len(y), bool))]:
                                 metrics[stage + "_" + met] = (divide(numerator.sum(), denominator.sum()), divide(counts(ww, numerator), counts(ww, denominator)))
@@ -214,6 +241,29 @@ def analyze(config, config_dir, output, repetitions):
                         else:
                             point, draws = [sign * (cv - av) for av, cv in zip(a[field], c[field])]
                         record(pair_rows, dict(context, disease=disease), metric, point, draws)
+                        pair_units[source, view, pair["pool"], pair["seed"], pair["policy"], disease, metric] = (point, draws)
+            for comparison in comparisons:
+                for disease in classes + ["macro_all_classes"]:
+                    prefix = (source, view, comparison["pool"], comparison["seed"])
+                    fixed_metrics = {key[-1]: value for key, value in pair_units.items()
+                                     if key[:4] == prefix and key[4] == comparison["fixed"] and key[5] == disease}
+                    for metric, fixed in fixed_metrics.items():
+                        updated = pair_units[prefix + (comparison["updated"], disease, metric)]
+                        # Both operands use the same source bootstrap weights.
+                        point, draws = updated[0] - fixed[0], updated[1] - fixed[1]
+                        record(policy_rows, dict(source=source, view=view, **comparison, disease=disease), metric, point, draws)
+                    matching = {name: next(p for p in pairs if p["pool"] == comparison["pool"] and p["seed"] == comparison["seed"] and p["policy"] == comparison[name])
+                                for name in ("fixed", "updated")}
+                    for rule in ("A", "C"):
+                        fixed_run, updated_run = [matching[name][rule] for name in ("fixed", "updated")]
+                        fixed = units[source, view, fixed_run, disease]
+                        updated = units[source, view, updated_run, disease]
+                        for metric in fixed:
+                            if not (metric.endswith(("_count", "_proportion", "_change")) or metric in ("final_sensitivity", "final_specificity", "final_flag_rate")):
+                                continue
+                            point = updated[metric][0] - fixed[metric][0]
+                            draws = None if fixed[metric][1] is None else updated[metric][1] - fixed[metric][1]
+                            record(policy_arm_rows, dict(source=source, view=view, **comparison, rule=rule, fixed_run=fixed_run, updated_run=updated_run, disease=disease), metric, point, draws)
     # Independently drawn source arrays are aligned by replicate index; recompute max each draw.
     for view, mapping in config.get("combined_views", {}).items():
         require(len(mapping) == 2 and set(mapping) == set(loaded), "four-cell combination requires both sources")
@@ -240,13 +290,13 @@ def analyze(config, config_dir, output, repetitions):
     summaries = []
     groups = {}
     for row in pair_rows:
-        key = tuple(row[name] for name in ["source", "view", "pool", "disease", "metric"])
+        key = tuple(row[name] for name in ["source", "view", "pool", "policy", "disease", "metric"])
         groups.setdefault(key, []).append(row)
     for key, rows in groups.items():
         values = np.array([row["estimate"] for row in rows])
-        summaries.append(dict(zip(["source", "view", "pool", "disease", "metric"], key), n_seed=len(rows), finite_seeds=int(np.isfinite(values).sum()), mean=np.mean(values), sample_SD=np.std(values, ddof=1) if len(values) > 1 else np.nan))
+        summaries.append(dict(zip(["source", "view", "pool", "policy", "disease", "metric"], key), n_seed=len(rows), finite_seeds=int(np.isfinite(values).sum()), mean=np.mean(values), sample_SD=np.std(values, ddof=1) if len(values) > 1 else np.nan))
     output.mkdir(parents=True, exist_ok=False)
-    for name, rows in [("arm_metrics", arm_rows), ("paired_metrics", pair_rows), ("paired_seed_summary", summaries), ("label_support", support_rows)]:
+    for name, rows in [("arm_metrics", arm_rows), ("paired_metrics", pair_rows), ("policy_metrics", policy_rows), ("policy_arm_metrics", policy_arm_rows), ("paired_seed_summary", summaries), ("label_support", support_rows)]:
         fields = list(dict.fromkeys(key for row in rows for key in row))
         with (output / (name + ".csv")).open("w", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)

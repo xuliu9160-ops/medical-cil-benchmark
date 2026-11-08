@@ -30,10 +30,13 @@ def gpu_lease():
  if os.environ.get('ROUND2_GPU_LOCK_FD'):
   f=os.fdopen(os.dup(int(os.environ['ROUND2_GPU_LOCK_FD'])),'r+')
  else:
-  f=open(P/f'independent_runs/coordination_20260919/gpu{GPU_INDEX}.lock','r+')
+  lock=P/f'independent_runs/coordination_20260919/gpu{GPU_INDEX}.lock'
+  lock.parent.mkdir(parents=True,exist_ok=True)
+  # O_CREAT without O_TRUNC preserves an existing shared lock inode.
+  f=os.fdopen(os.open(lock,os.O_RDWR|os.O_CREAT,0o600),'r+')
  fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
  row=subprocess.check_output(['nvidia-smi','-i',UUID,'--query-gpu=index,uuid,name,memory.free','--format=csv,noheader,nounits'],text=True).strip()
  assert row.startswith(str(GPU_INDEX)+', '+UUID)
  assert float(row.rsplit(',',1)[1])>=13000, row
- write(R/'evidence'/f'device_lease_gpu{GPU_INDEX}.json',{'utc':utc(),'pid':os.getpid(),'physical_index':GPU_INDEX,'uuid':UUID,'logical_device':'cuda:0','inventory':row,'original_lock_open_mode':'r+; existing inode; no truncate/write','minimum_free_MiB':13000})
+ write(R/'evidence'/f'device_lease_gpu{GPU_INDEX}.json',{'utc':utc(),'pid':os.getpid(),'physical_index':GPU_INDEX,'uuid':UUID,'logical_device':'cuda:0','inventory':row,'original_lock_open_mode':'O_RDWR|O_CREAT; existing inode preserved; no truncate/write','minimum_free_MiB':13000})
  return f

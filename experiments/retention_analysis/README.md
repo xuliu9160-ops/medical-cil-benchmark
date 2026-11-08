@@ -1,54 +1,126 @@
-# Paired retention and operating-point analysis
+# Selection and paired retention analysis
 
-This CPU entry point analyzes **already generated, aligned predictions and frozen model choices**. It covers paired lost-positive/net-sensitivity differences, fixed-winner silver/expert reference-label comparisons, and two-source four-cell retention statistics. It reuses the tie-aware weighted AP/AUROC and patient-cluster bootstrap calculations used in the follow-up analyses, with explicit inputs instead of server-specific paths and queue files.
+CPU tools for development-only selection and analysis of aligned, frozen model
+predictions. Start with the [released numerical replay](../../results/README.md)
+if you only want to check the paper's choices and aggregate results.
 
-The upstream model, preprocessing, protocol, split and inference code remains in [baselines](../baselines/README.md) and [adaptation_and_robustness](../adaptation_and_robustness/README.md). This tool does not train, run inference, choose models, tune thresholds or recover private historical inputs. Private predictions, patient IDs and reference labels are not distributed in this repository. Supply authorized inputs generated upstream; aggregate tables alone are insufficient to reconstruct paired intervals.
+## Development selection
 
-## Run
-
-Requires Python >=3.10, NumPy >=1.22 and scikit-learn (already used by the benchmark). Work in a private directory outside the repository:
+`selection.py` implements the original objective ties (1e-12), then lower worst
+cell loss, then lexical configuration key. The constrained rule maximizes mAP
+subject to development worst-cell loss ≤ 0.02. It reports `NO_FEASIBLE` without
+substituting another model; undefined candidate metrics yield `INDETERMINATE`.
+Joint references are excluded. Test outcomes never enter selection.
 
 ```bash
-python /path/to/medical-cil-benchmark/experiments/retention_analysis/analyze.py \
-  --config /private/analysis/config.json \
-  --output /private/analysis/new_results
+python experiments/retention_analysis/selection.py \
+  --input results/selection/candidates.csv --condition 'Pool 14' --seed 2028 \
+  --criterion max_source_balanced_AP
 ```
 
-Output must be a **new directory outside the repository**. The default is 10,000 bootstrap draws. `--repetitions 100` is useful for synthetic smoke checks; it is not the published analysis. No input file is changed.
+All score inputs are fractions. Equal-source AP is the mean of the CXR class
+mean and CT class mean (5 and 18 final cells in the four-stage protocol), not a
+flat average over 23 cells. The module exposes `source_balanced_average` for
+aggregating newly computed class/source metrics. `scripts/reproduce.py` shows
+how to link a development choice to its test consequences without selecting on
+test performance.
 
-Start from [example_config.json](example_config.json). NPZ paths are relative to the configuration file or absolute. The example has one seed for brevity; supply all three frozen training seeds for the paper comparison. Pool/seed pairs must be unique. The same pair may appear in different pools, but these comparisons are not independent replications.
+## Fit internal thresholds, then apply externally
 
-## Input contract
+Prediction analysis requires Python ≥3.10 and NumPy ≥1.22. Keep private inputs
+and generated outputs outside the repository. None of these commands trains a
+model or runs image inference.
 
-Each source NPZ must contain:
+1. Export aligned internal development predictions after preprocessing and
+   model choices are frozen. Use [example_fit_config.json](example_fit_config.json).
+2. Fit thresholds before reading external labels:
 
-| Array | Meaning |
+   ```bash
+   python experiments/retention_analysis/fit_thresholds.py \
+     --config /private/run/internal_dev.json --output /private/run/thresholds.json
+   ```
+
+   The new JSON records input hashes, support, anchors, training seed and both
+   stage thresholds. `sensitivity90` is the largest empirical threshold with
+   sensitivity ≥90%; `youden` maximizes sensitivity + specificity − 1, then
+   specificity and the threshold. Unsupported classes remain undefined.
+   This implements the original `p >= threshold` convention, including ties.
+3. Copy the appropriate frozen values into the external analysis configuration.
+   Use [example_config.json](example_config.json) for fixed thresholds or
+   [example_policy_config.json](example_policy_config.json) for the F/U comparison.
+   **Example thresholds are placeholders, not the paper's fitted values.**
+4. Analyze the saved external predictions:
+
+   ```bash
+   python experiments/retention_analysis/analyze.py \
+     --config /private/run/external.json --output /private/run/new_results
+   ```
+
+The output directory must be new and outside this repository. Default bootstrap
+repetitions are 10,000; `--repetitions 100` is only for synthetic checks. Internal
+CXR fitting and CheXpert evaluation use frontal-image maxima per Study. Preserve
+the original masks, cohorts and documented CT exclusions before export. A
+partition declaration records the supplied provenance; it cannot establish that
+an incorrectly exported dataset really is internal development data.
+
+## Prediction input contract
+
+NPZ files are read with `allow_pickle=False`. Paths are relative to the config or
+absolute. Every source uses one aligned row population for every model and view.
+
+| Array | Required content |
 | --- | --- |
-| `sample_ids` | Unique one-dimensional string/integer IDs, one per evaluation record. |
-| `patient_ids` | One-dimensional cluster IDs in exactly the same row order; several records may share a patient. |
-| Target/mask matrices named in `label_views` | Shape `[N,K]`; the common `classes` list fixes column order. Each mask is boolean/0–1. Observed targets must be 0 or 1; unknown, missing or uncertain labels are masked. |
-| `first` matrix for each run | Shape `[N,K]`; **each monitored disease column is its own first-legal-stage prediction**, e.g. Cardiomegaly at T0 and Pleural Effusion at T2. It is not a single shared-stage matrix. Unmonitored columns may be NaN. |
-| `final` matrix for each run | Finite probabilities in `[0,1]`, shape `[N,K]`, for the final canonical stage; all class columns required. |
+| `sample_ids` | Unique one-dimensional string/integer identifiers; one row per Study for CXR, one per scan for CT. |
+| `patient_ids` | Cluster identifiers in the same order. Multiple records can share a patient. |
+| Targets and masks named in `label_views` | `[N,K]` matrices, with the common `classes` order. Observed targets are 0/1; mask uncertain/missing labels. |
+| `first` for each run | `[N,K]`; each monitored column is that disease's first-legal-stage prediction (e.g. CM at T0, PE at T2). Unmonitored columns may be NaN. |
+| `final` for each run | Finite `[N,K]` probabilities in [0,1] for every declared class at the final stage. |
 
-Create NPZs with non-object arrays (e.g. `np.savez_compressed`); loading disables pickle. All runs and label views within a source use the identical row order. Do not drop patients with all labels masked: they remain in the bootstrap population. Upstream export must check sample IDs, class IDs and model identities before combining predictions into these matrices; a bare numeric matrix cannot prove those identities.
+Each run declares `seed`, disease-specific `anchors` and either:
 
-For CheXpert, aggregate frontal-image probabilities to Study by the original per-disease maximum **before** export, so one row is one Study. For RAD one row is one scan. Retain the original masks and cohorts. Use probabilities consistently across arms, rather than mixing logits with probabilities or applying thresholds in another scale.
+- `thresholds`: the original fixed boundary used at both stages; or
+- `first_thresholds` and `final_thresholds`: distinct, frozen internal boundaries.
 
-Each run declares its training `seed`, disease-specific `anchors`, and **frozen internal-development thresholds** for every monitored disease. Comparisons require equal training seeds; they may have different anchors' predictions or thresholds where the original design did. The tool calculates net sensitivity and final sensitivity separately, without presuming a common T0. There is no external threshold fitting.
+For updated policy U, **retain first-stage thresholds and predictions exactly**;
+only the final threshold changes. F and U run aliases point to the same prediction
+arrays. A `policy_comparisons` entry verifies this invariant and compares the two
+policies using the same patient draws. Changing first-stage decisions is rejected.
+`pairs` declares frozen A/C choices; optional `policy` defaults to `F`. Pool, seed
+and policy triples must be unique. The same choice reused in two pools is not an
+independent replication.
 
-`common_views: ["silver", "expert"]` adds `common_silver` and `common_expert` using the intersection of the two valid-label masks, separately per disease. It retains label disagreements and uses the same records, original predictions and bootstrap weights for both labels. `silver` and `expert` still report each original mask. For the original expert-subset analysis, export the entire fixed expert cohort, including all-masked patients; the larger silver test cohort is a separate input analysis, not silently compared with this subset.
+Keep all source patients, including those with all labels masked. The upstream
+export must verify sample/class order and model identities: an array alone cannot
+prove those identities. `common_views` compares label references on their mask
+intersection without changing predictions. `combined_views` joins two sources
+with two monitored diseases each for the four-cell retention calculation.
 
-The configuration `pairs` supplies the original frozen average-choice (`A`) and constrained-choice (`C`) run IDs. The tool does not infer or modify those choices. `combined_views` explicitly joins one label view from each of exactly two sources, each monitoring two diseases. Leave it out for single-source analysis. The example joins silver CXR with CT. To combine expert CXR with unchanged CT, explicitly select the `expert` CXR view; the original expert-label follow-up reported four-cell point estimates only, so newly computed combined intervals are additional analyses.
+## Statistics and outputs
 
-## Statistics and output
+One source's patient-cluster draws are shared by all stages, models, policies,
+findings and label views; sources use independent streams. The original defaults
+are CXR PCG64 multinomial seed 271828 and CT PCG64 integer draws seed 6406114.
+Signed AUROC loss is first minus final. Four-cell maxima are recomputed inside
+each draw. AP and AUROC include tied-score weighting. Invalid draws are not
+replaced; at least 90% must be finite for a percentile 95% interval.
 
-- Point estimates use records/Studies; uncertainty resamples patient clusters. All diseases, label views, models and stages share the source's draws. Sampling includes the full source cohort before masking. Sources have distinct streams: the original CXR settings are PCG64 multinomial seed `271828`, CT PCG64 integer draws seed `6406114`.
-- AP and AUROC use tie-aware weighted ranks, with first-minus-final signed retention losses. Four-cell mean and maximum are recomputed **inside every bootstrap draw**, with independently drawn sources joined by replicate index. Negative losses are not clipped. Invalid replicates are not redrawn; a CI is emitted only when at least 90% are finite.
-- `arm_metrics.csv` includes first/final AP and AUROC, monitored retention losses, lost/gained counts and proportions, sensitivity, specificity and flag rate; final macro-AP averages all declared class columns equally. Thus five external classes yield the fixed-five-class macro-AP. If a class has no positive observations its AP is undefined; it is not silently omitted from the macro average.
-- `paired_metrics.csv` contains C−A final capability/workpoint differences, A−C retention benefits, A−C lost-positive proportions and A−C macro-AP cost, with paired percentile 95% CIs. Lost/gained proportions use **all observed positive records** as denominator. Net sensitivity is `(gained−lost)/all positives`. All supplied outcomes, including negative effects, are written. Identical A/C run IDs give exactly zero differences wherever the underlying metric is defined; undefined points/draws remain NaN and are not counted as valid zeros.
-- `paired_seed_summary.csv` gives means and **sample SD (`ddof=1`) across the supplied training seeds**, separately from patient CIs. A one-seed SD is blank/NaN. Undefined seed values propagate to mean/SD rather than being dropped.
-- `label_support.csv` gives class/view support. `config.json` records the input mapping; `input_identity.json` records input hashes and bootstrap populations. Probability metrics and differences use fractions, so multiply by 100 for percentages or percentage-point differences; lost/gained counts remain record counts.
+| Output | Meaning |
+| --- | --- |
+| `arm_metrics.csv` | First/final ranks, lost/gained positives, operating points and net changes. |
+| `paired_metrics.csv` | A−C retention/lost-positive benefits and macro-AP cost; C−A final capability and operating points, separately by policy. |
+| `policy_metrics.csv` | Updated-minus-fixed change in each paired A/C contrast, with shared-draw intervals. |
+| `policy_arm_metrics.csv` | Updated-minus-fixed changes for each selected model, preserving its initial decisions. |
+| `paired_seed_summary.csv` | Means and sample SD (`ddof=1`) across training seeds, separately by policy. |
+| `label_support.csv`, `input_identity.json` | Cohort/mask support, input hashes and bootstrap identity. |
 
-The thresholds in the example are illustrative placeholders, not the paper's frozen values. Replace them with your actual frozen internal-development thresholds.
+Lost/gained proportions use all observed positives as denominator; net
+sensitivity is `(gained − lost) / positives`. It differs from the lost-positive
+proportion. Undefined class metrics propagate into macro means and seed
+summaries. Identical choices give zero paired differences only where defined.
+Metrics and differences use fractions; multiply by 100 for percent/pp. Counts
+remain counts. Policy intervals condition on the fitted models and internal
+thresholds; no threshold is refitted during external bootstrapping.
 
-Checks cover synthetic aligned predictions, ties, masked labels, shared patients, identical winners and independent scikit-learn comparisons. The interval calculation also reproduces the saved DINO four-cell bootstrap intervals. These checks do not rerun private historical inference or recreate patient predictions from summary tables.
+Synthetic tests cover independent tied-rank calculations, selection ties and
+infeasibility, empirical threshold ties, preserved initial decisions and the
+shared-draw U−F contrast. They do not replay private historical inference.

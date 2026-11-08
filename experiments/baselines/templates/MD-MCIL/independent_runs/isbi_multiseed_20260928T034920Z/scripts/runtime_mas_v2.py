@@ -45,6 +45,11 @@ def merged_state(d,path):
  return st
 
 def launch(job,prepare=False):
+ if job.get('reproduction_mode')=='local' and job.get('local_t0_identity'):
+  assert sha(job['local_t0_identity'])==job['local_t0_identity_sha256'], 'T0 binding changed'
+  binding=read(job['local_t0_identity']);assert binding['status']=='VERIFIED_LOCAL_T0'
+  assert binding['model_sha256']==job['expected_t0_hash']
+  for asset,digest in binding['files'].items():assert sha(asset)==digest, 'Bound T0 asset changed: '+asset
  import torch
  from remcil.training.runner import RunPlan,ContinualRunner,StageContext
  from remcil.training.method import MethodAdapter
@@ -111,9 +116,14 @@ def launch(job,prepare=False):
 
  if prepare:
   identity=run_identity(p.spec,p.config,m,p.data)
-  assert not identity['git']['dirty']
-  write(p.config.release_freeze,{'git_commit':identity['git']['commit'],'protocol_sha256':identity['protocol_sha256'],'common_config_sha256':identity['common_config_sha256'],'method_hyperparameters':{m.name:identity['method_hyperparameters']},'data_config':p.data,'readiness':'GO','budget_approval':'explicit user ISBI multiseed fixed matrix','execution':{'cuda_visible_devices':str(job['gpu'])},'reference_run_id':job.get('reference_run_id'),'adapter_sha256':sha(__file__)})
+  assert not identity['git']['dirty'] and identity['git']['commit'], 'Commit the materialized code snapshot before freezing'
+  if job.get('reproduction_mode')=='local' and Path(p.config.release_freeze).exists():raise FileExistsError('Local release freeze already exists; refusing overwrite')
+  p.build_provider().assert_formal_ready()
+  write(p.config.release_freeze,{'git_commit':identity['git']['commit'],'protocol_sha256':identity['protocol_sha256'],'common_config_sha256':identity['common_config_sha256'],'method_hyperparameters':{m.name:identity['method_hyperparameters']},'data_config':p.data,'readiness':'GO','budget_approval':('user-invoked local replay of the frozen budget' if job.get('reproduction_mode')=='local' else 'explicit user ISBI multiseed fixed matrix'),'execution':{'cuda_visible_devices':str(job['gpu'])},'reference_run_id':job.get('reference_run_id'),'adapter_sha256':sha(__file__),'local_job_sha256':hashlib.sha256(json.dumps(job,sort_keys=True,separators=(',',':')).encode()).hexdigest() if job.get('reproduction_mode')=='local' else None})
   return
+ if job.get('reproduction_mode')=='local':
+  frozen=read(p.config.release_freeze);assert frozen['adapter_sha256']==sha(__file__), 'Orchestration code changed after freezing'
+  assert frozen['local_job_sha256']==hashlib.sha256(json.dumps(job,sort_keys=True,separators=(',',':')).encode()).hexdigest(), 'Job changed after freezing'
  physical=gpu_check(job)
  class Runner(ContinualRunner):
   def run_stage(self,stage,*,allow_resume=True):
@@ -159,7 +169,10 @@ def launch(job,prepare=False):
      before_state=state_sha256(merged_state(sd,state_source))
      after_state=state_sha256(self.method.state_dict())
      assert before_state==after_state
-     accepted=next(x for x in read(B/'revisions/isbi_v2_20261003/MAS_T0_AUDIT.json')['checks'] if x['seed']==job['seed'])
+     if job.get('reproduction_mode')=='local':
+      accepted={'method_state_sha256':job['expected_local_method_state_hash'],'files':{source:{'sha256':job['expected_local_checkpoint_hash']}}}
+     else:
+      accepted=next(x for x in read(B/'revisions/isbi_v2_20261003/MAS_T0_AUDIT.json')['checks'] if x['seed']==job['seed'])
      assert after_state==accepted['method_state_sha256']
      restored_model_hash=model_state_sha256(model.state_dict())
      assert restored_model_hash==d['model_state_sha256']==job['expected_t0_hash']

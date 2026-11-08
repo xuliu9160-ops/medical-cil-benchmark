@@ -1,0 +1,230 @@
+{
+  "paper_version": "3.4",
+  "data_level": "aggregate metrics, counts and model-selection identities; no patient records",
+  "files": [
+    {
+      "path": "selection/candidates.csv",
+      "sha256": "96408159013714af522d28f5fafdf2fb6e3c6b27e05289f05082726809fe2aa9",
+      "bytes": 25459,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/all_candidate_dev_scores.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/decisions.csv",
+      "sha256": "451797e864d2bd23c59300bf27820fa788bac7cc84a1d7d0f64d55c6fd77e072",
+      "bytes": 6427,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/selection_ledger.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/problems.csv",
+      "sha256": "e15186e83fa7f15d478ad744e03c79cdaa11ce29048f6aa70b468913e0e5551d",
+      "bytes": 5277,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/selection_problems.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/source_balanced_choices.csv",
+      "sha256": "f4a688a732f0ae2949f388c5b4e0e548a219c1d26ba2cbc110efe8d3a40d59eb",
+      "bytes": 4721,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/source_balanced_choices.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/source_balanced_finding_differences.csv",
+      "sha256": "1040d5312ef819fe935dc55de39875070ec913cf912083e2e0101724431c9241",
+      "bytes": 16630,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/source_balanced_finding_differences.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/internal_cell_differences.csv",
+      "sha256": "f74fbc5654e8e7b6a1a73f0289e315fd3fad0558600b69e49707c4aa7157abdf",
+      "bytes": 14621,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/selected_final_cell_differences.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/development_subsampling.csv",
+      "sha256": "6bb190404fd95af79dcece5693b3de75cff68ef5f843fcc356641cefb6d5d240",
+      "bytes": 912,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/decision_statuses.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/expected_summary.json",
+      "sha256": "a00210486a84baf43931b26f2d7b1b08b40056f643296e6639d814faa2caa55c",
+      "bytes": 340,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/selection_problems_summary.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/expected_criteria.json",
+      "sha256": "cf23b7fe5ed919dc0d8dea09874d7df248c2a78821c206d471df6d75f40e5a47",
+      "bytes": 2968,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/table3.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/pool_stage_metrics.csv",
+      "sha256": "d134064ff5b55d770b6185c74ae096b660840da06444a6454c663b610bb37d70",
+      "bytes": 781789,
+      "source": "research/2026-10-07/received/midl_round2_oldserver_20261007T224156Z/extracted/outputs/pool20_class_stage_metrics.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "selection/order_initialization_endpoints.csv",
+      "sha256": "6de019143a101ae97931c7895873cad5f562cde278e9648414d1d599f059ef9a",
+      "bytes": 12725,
+      "source": "research/2026-10-10/claude_writing_handoff_v1/evidence/B06_order_and_dino/outputs/summary/endpoints.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "benchmarks/main.json",
+      "sha256": "e218f474a9d4f8f5a91acdfe2876c09a59e4e0296a1b10e1b6ddd8f92da325e2",
+      "bytes": 5284,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/table2.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "benchmarks/pretrained_cells.csv",
+      "sha256": "946dca876b72a33e17a0ceae5e8be8114d84c9db1003f587a64d166859013fb2",
+      "bytes": 59154,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/pretrained_absolute.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "benchmarks/pretrained.json",
+      "sha256": "d2c7421fba4bdbcfd2302fe185cf3f0d1051d1ab72a9a94ea8e51207385044fb",
+      "bytes": 18090,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/table4.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "benchmarks/nine_stage.json",
+      "sha256": "91bb7edfd98199199255127c61a00b8f9d442b03e44dbf90501f13a197ed8100",
+      "bytes": 3686,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/ninestage.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "benchmarks/data.json",
+      "sha256": "45b871b9a8fa4a15ab815108b1a2ddb59650f2a2053071a6e05affbd30bf9340",
+      "bytes": 400,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/table1.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "benchmarks/protocols.json",
+      "sha256": "c3b2a34b03c1326ecb80372240fd3127d9e0e137bf33b974086dd17e4ac015ee",
+      "bytes": 2155,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/table_protocols.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "external/retention.json",
+      "sha256": "ea1ce2ed40f64051ab86673605211a44e2902e61e231ba07f918c29403ea5cd7",
+      "bytes": 32032,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/tables_external_full.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "external/paired_intervals.json",
+      "sha256": "d10b160ea6784dfb3a0538748f32ba298b75c29b39d61a869736be01cf4df51b",
+      "bytes": 28183,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/round4.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "external/five_finding_pairs.csv",
+      "sha256": "27b5f3f836a692507f9cfd682e0143a975241533ebb2a5132120ece866ba5f97",
+      "bytes": 10395,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/external_T3_five_finding_pairs.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "external/source_balanced.json",
+      "sha256": "3b7a395f2321ced3f99abf7fc2d0f3e88eb3fc0708d5d8e494806758c074c4ed",
+      "bytes": 2296,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/source_balanced_external.json",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "external/figure4_points.csv",
+      "sha256": "7f4d6da4f4ad379784c2e20947b16683ab2dc739a5021d5d083350f6f5857a42",
+      "bytes": 3195,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/figure4_points.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CT_workpoints.csv",
+      "sha256": "a5cecbc360fe7b6fc5777d742af7d4b30828ae28df85af6a77951ddb3342e3a9",
+      "bytes": 40519,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/B_workpoints.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CT_policy_differences.csv",
+      "sha256": "66c0708cecdeba4473778282b52da7a9c259c84d885b562509cac4712092d5ac",
+      "bytes": 12080,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/B_policy_differences.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CT_paired_intervals.csv",
+      "sha256": "73664fd60d7e03dca5232a1ce482226b237d6f35b30608a10d0d0a7cf84d1499",
+      "bytes": 4032,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/B_primary_paired_CI.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CT_thresholds.csv",
+      "sha256": "c0d3cd5cebc88cdff28785d5a7eb9ee8a52302b1d7efc5e65ffde78e4a026118",
+      "bytes": 19049,
+      "source": "midl2027_rewrite_v3_4/paper/scripts/numbers/revision2/B_thresholds.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CT_operating_points.csv",
+      "sha256": "61386d340dae9c1d59480ee9b8e852bd9a99e3b22df992d4d52b627af3b5b582",
+      "bytes": 9129,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/existing_CT_thresholds_and_operating_points.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CXR_arms.csv",
+      "sha256": "4c50482b17dfe902daae5e7403cc76bb958ae2de825aa2ab4e970554f75d6aaa",
+      "bytes": 7368,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/chexpert_CM_arms.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CXR_contrasts.csv",
+      "sha256": "2775855ec8ce625b0649e24d56983953c11178b48f6f7e157f33069733db6c19",
+      "bytes": 2326,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/chexpert_CM_contrasts.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CXR_internal_thresholds.csv",
+      "sha256": "711641f68859b3b4ced8604fca4ce4c4edc90a571816f7088b92aac42257f74a",
+      "bytes": 2087,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/chexpert_CM_internal_thresholds.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CXR_paired_intervals.csv",
+      "sha256": "a690f4823622d41a28c985d53e6d273772f777b4256a5329bf784182cbdb46cb",
+      "bytes": 10133,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/chexpert_CM_paired_intervals.csv",
+      "copy": "byte-identical"
+    },
+    {
+      "path": "thresholds/CXR_seed_summary.csv",
+      "sha256": "14e9c2aeeeefdf08239e437c89110b51858e339a8bdd4f54849cff1717436eed",
+      "bytes": 2348,
+      "source": "midl2027_rewrite_v3_4/paper/aggregate_data/chexpert_CM_seed_summary.csv",
+      "copy": "byte-identical"
+    }
+  ]
+}

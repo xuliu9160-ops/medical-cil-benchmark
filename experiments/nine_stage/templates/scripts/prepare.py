@@ -1,6 +1,6 @@
 from common import *
 os.environ['CUDA_VISIBLE_DEVICES']=''
-import copy,shutil,math
+import copy,shutil,math,argparse,importlib.util
 import pandas as pd,numpy as np,torch
 from remcil.protocol import ProtocolSpec,ProtocolSpecError
 from remcil.data.labels import encode_sample_labels
@@ -10,6 +10,15 @@ from remcil.training.checkpoint import model_state_sha256,state_sha256
 from remcil.training.rng import capture_rng_state
 
 def main():
+ parser=argparse.ArgumentParser(description='Prepare the frozen nine-stage protocol')
+ parser.add_argument('--input-mode',choices=['original','reconstructed'],default='original')
+ parser.add_argument('--baseline-recipes',type=Path,help='Repository experiments/baselines/splits directory; required for reconstructed inputs')
+ args=parser.parse_args()
+ verifier=None
+ if args.input_mode=='reconstructed':
+  if args.baseline_recipes is None:parser.error('--baseline-recipes is required in reconstructed mode')
+  module=importlib.util.spec_from_file_location('frozen_split_verifier',args.baseline_recipes.parent/'tools/rebuild_split.py')
+  verifier=importlib.util.module_from_spec(module);module.loader.exec_module(verifier)
  assert not (N/'freeze.json').exists()
  op=N/'source_protocol.json'; inputs=Path(read(N/'paths.json')['INPUTS']);assert sha(op)=='874c69b337211cdd54fc3b64dc587b6d0a6f0339a416d1e682b8541225a8776a'
  orig=read(op);assert orig['global_classes']==NAMES
@@ -23,9 +32,14 @@ def main():
  csvwrite(N/'protocols/mapping.csv',maps)
  frames={};inventory=[];audits=[];support=[];pools=[]
  for name,h in orig['data_binding']['manifest_sha256'].items():
-  src=inputs/'benchmark_v0.2.0/manifests'/f'{name}.parquet';assert sha(src)==h
+  relative=Path('benchmark_v0.2.0/manifests')/f'{name}.parquet';src=inputs/relative
+  if verifier:
+   checked=verifier.verify_manifest(src,verifier.recipe_for_manifest(args.baseline_recipes,relative),expected_original_sha=h)
+  else:
+   assert sha(src)==h
+   checked={'mode':'original','sha256':h}
   frames[name]=pd.read_parquet(src)
-  inventory.append(dict(path=str(src),sha256=h,bytes=src.stat().st_size))
+  inventory.append(dict(path=str(src),sha256=sha(src),original_sha256=h,bytes=src.stat().st_size,verification=checked))
  for prefix in ['mimic','ctrate']:
   source=SOURCES[0 if prefix=='mimic' else 1]
   # Evaluation is the union of included original dev cases, deduplicated by native image identity.

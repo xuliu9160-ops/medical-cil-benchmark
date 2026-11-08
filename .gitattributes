@@ -1,0 +1,4 @@
+# Preserve source and released-data fingerprints across checkout platforms.
+/experiments/runtime/** -text
+/results/** -text
+/results/**/*.csv whitespace=cr-at-eol

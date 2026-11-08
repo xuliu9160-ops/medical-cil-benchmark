@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 
@@ -17,6 +18,9 @@ def main():
     values = {key.upper(): str(value.resolve()) for key, value in vars(args).items()}
     package = Path(__file__).resolve().parents[1]
     shutil.copytree(package / 'templates', work)
+    sys.path.insert(0, str(package.parent / 'runtime'))
+    from materialize import expand_runtime
+    expand_runtime('nine_stage', work)
     # Replace JSON string values structurally, so spaces and quotes in paths are safe.
     def bind(value):
         if isinstance(value, dict):

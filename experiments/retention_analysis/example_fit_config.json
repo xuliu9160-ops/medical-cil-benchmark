@@ -1,0 +1,16 @@
+{
+  "partition": "internal_development",
+  "sources": {
+    "CXR": {
+      "npz": "internal_dev_predictions.npz",
+      "classes": ["Cardiomegaly"],
+      "monitored": ["Cardiomegaly"],
+      "label_views": {"silver": {"targets": "targets", "valid_mask": "valid_mask"}},
+      "fit_view": "silver",
+      "runs": {
+        "A": {"seed": 2027, "first": "A_first", "final": "A_final", "anchors": {"Cardiomegaly": "T0"}},
+        "C": {"seed": 2027, "first": "C_first", "final": "C_final", "anchors": {"Cardiomegaly": "T0"}}
+      }
+    }
+  }
+}

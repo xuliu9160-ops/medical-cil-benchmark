@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "CXR": {
+      "npz": "external_predictions.npz",
+      "classes": ["Cardiomegaly"],
+      "monitored": ["Cardiomegaly"],
+      "label_views": {"main": {"targets": "targets", "valid_mask": "valid_mask"}},
+      "bootstrap": {"seed": 271828, "mode": "multinomial"},
+      "runs": {
+        "A_F": {
+          "seed": 2027, "first": "A_first", "final": "A_final",
+          "anchors": {"Cardiomegaly": "T0"},
+          "first_thresholds": {"Cardiomegaly": 0.5},
+          "final_thresholds": {"Cardiomegaly": 0.5}
+        },
+        "A_U": {
+          "seed": 2027, "first": "A_first", "final": "A_final",
+          "anchors": {"Cardiomegaly": "T0"},
+          "first_thresholds": {"Cardiomegaly": 0.5},
+          "final_thresholds": {"Cardiomegaly": 0.3}
+        },
+        "C_F": {
+          "seed": 2027, "first": "C_first", "final": "C_final",
+          "anchors": {"Cardiomegaly": "T0"},
+          "first_thresholds": {"Cardiomegaly": 0.5},
+          "final_thresholds": {"Cardiomegaly": 0.5}
+        },
+        "C_U": {
+          "seed": 2027, "first": "C_first", "final": "C_final",
+          "anchors": {"Cardiomegaly": "T0"},
+          "first_thresholds": {"Cardiomegaly": 0.5},
+          "final_thresholds": {"Cardiomegaly": 0.4}
+        }
+      }
+    }
+  },
+  "pairs": [
+    {"pool": "14", "seed": 2027, "policy": "F", "A": "A_F", "C": "C_F"},
+    {"pool": "14", "seed": 2027, "policy": "U", "A": "A_U", "C": "C_U"}
+  ],
+  "policy_comparisons": [{"pool": "14", "seed": 2027, "fixed": "F", "updated": "U"}]
+}

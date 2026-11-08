@@ -10,6 +10,9 @@ def main():
  values={k.upper():str(v.resolve()) for k,v in vars(a).items()};values.update(PACKAGE=str(package),PYTHON=sys.executable)
  if any("'" in x or '"' in x or '\n' in x or '\\' in x for x in values.values()):raise SystemExit('Use paths without quotes, newlines or backslashes.')
  shutil.copytree(package/'templates',work)
+ sys.path.insert(0,str(package.parent/'runtime'))
+ from materialize import expand_runtime
+ expand_runtime('adaptation_and_robustness',work)
  for f in work.rglob('*'):
   if not f.is_file():continue
   s=f.read_text()

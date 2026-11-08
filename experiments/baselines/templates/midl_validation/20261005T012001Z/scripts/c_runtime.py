@@ -37,9 +37,10 @@ class Runner(ContinualRunner):
  def run_stage(self,stage,*,allow_resume=True):
   if stage=='T0' and not self.layout.complete(stage).exists():
    self._admit();self.layout.prepare();src=load_checkpoint(self.job['t0'],self.spec,expected_kind='resume',expected_stage='T0')
-   actual=model_state_sha256(src.model.state_dict());assert actual==EXPECTED_MODEL
+   actual=model_state_sha256(src.model.state_dict());assert actual==(self.job['expected_model_hash'] if self.job.get('reproduction_mode')=='local' else EXPECTED_MODEL)
    assert src.consolidation_complete and src.method_name==self.method.name and src.global_step==9050
-   raw=torch.load(self.job['t0'],map_location='cpu',weights_only=False,mmap=True);assert raw['method_state_sha256']==EXPECTED_STATE[self.method.name];del raw
+   raw=torch.load(self.job['t0'],map_location='cpu',weights_only=False,mmap=True);assert raw['method_state_sha256']==(self.job['expected_static_state_hash'] if self.job.get('reproduction_mode')=='local' else EXPECTED_STATE[self.method.name]);del raw
+   if self.job.get('reproduction_mode')=='local':assert state_sha256(src.method_state)==self.job['expected_merged_state_hash']
    self.method.load_state_dict(src.method_state);assert effective(self.method)==self.job['strength']
    model=src.model.to(self.device);opt=build_optimizer(model,self.config.optimizer);sched=build_scheduler(opt,self._scheduler_config(905));src.restore_runtime(opt,sched)
    ctx=StageContext(self.spec,stage,0,model,opt,sched,905,10,None,None,self.layout.root,self.device,lambda:self._estimation_loaders(stage))
@@ -50,7 +51,7 @@ class Runner(ContinualRunner):
 
 def prepare(j):
  r=Runner(j);identity=run_identity(r.spec,r.config,r.method,r._data_config)
- write(r.config.release_freeze,{'git_commit':identity['git']['commit'],'protocol_sha256':identity['protocol_sha256'],'common_config_sha256':identity['common_config_sha256'],'method_hyperparameters':{r.method.name:identity['method_hyperparameters']},'data_config':r._data_config,'readiness':'GO','budget_approval':'user fixed six strength scan, 18120 updates each, no T0 training','execution':{'cuda_visible_devices':UUID},'test_enabled':False,'adapter_sha256':sha(__file__)})
+ write(r.config.release_freeze,{'git_commit':identity['git']['commit'],'protocol_sha256':identity['protocol_sha256'],'common_config_sha256':identity['common_config_sha256'],'method_hyperparameters':{r.method.name:identity['method_hyperparameters']},'data_config':r._data_config,'readiness':'GO','budget_approval':('user-invoked local fixed-strength continuation, 18120 updates, no T0 training' if j.get('reproduction_mode')=='local' else 'user fixed six strength scan, 18120 updates each, no T0 training'),'execution':{'cuda_visible_devices':UUID},'test_enabled':False,'adapter_sha256':sha(__file__)})
  return r
 if __name__=='__main__':
  logging.basicConfig(level=logging.INFO);torch.set_num_threads(1);j=next(x for x in read(R/'configs/c_matrix.json') if x['name']==sys.argv[1]);lease=gpu_lease();guard_writes();assert read(R/'evidence'/f"{j['method']}_acceptance.json")['status']=='PASS';assert (R/'training_freeze.json').exists();r=Runner(j);result=r.run();assert [x.optimizer_steps for x in result.stages]==[9050,6040,6040,6040];assert result.stages[0].optimizer_steps_this_process==0;write(r.layout.root/'verification.json',{'status':'COMPLETED','new_formal_updates':18120,'inherited_T0_updates':9050,'test_evaluated':False,'gpu_uuid':UUID,'completed_utc':utc()})

@@ -1,6 +1,6 @@
 import os,sys,json,hashlib,datetime,fcntl,subprocess
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];P=Path('@WORKSPACE@/MD-MCIL');UUID='@GPU1_UUID@'
+R=Path(__file__).resolve().parents[1];P=Path('@WORKSPACE@/MD-MCIL');UUID='@GPU1_UUID@';GPU_INDEX=1
 sys.path.insert(0,str(R/'code/formal/src'))
 def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def read(p):return json.loads(Path(p).read_text())
@@ -26,9 +26,10 @@ def guard_writes():
    if not path.is_relative_to(R) and str(path)!='/dev/null':raise PermissionError('write outside R denied: '+str(path))
  sys.addaudithook(hook)
 def gpu_lease():
- f=open(P/'independent_runs/coordination_20260919/gpu1.lock','r+');fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
- row=subprocess.check_output(['nvidia-smi','-i',UUID,'--query-gpu=index,uuid,name','--format=csv,noheader'],text=True).strip();assert row.startswith('1, '+UUID)
+ lock=P/f'independent_runs/coordination_20260919/gpu{GPU_INDEX}.lock';lock.parent.mkdir(parents=True,exist_ok=True)
+ f=os.fdopen(os.open(lock,os.O_RDWR|os.O_CREAT,0o600),'r+');fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ row=subprocess.check_output(['nvidia-smi','-i',UUID,'--query-gpu=index,uuid,name','--format=csv,noheader'],text=True).strip();assert row.startswith(str(GPU_INDEX)+', '+UUID)
  apps=subprocess.check_output(['nvidia-smi','-i',UUID,'--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True).strip();assert not apps,apps
  assert os.environ.get('CUDA_VISIBLE_DEVICES')==UUID
- write(R/'evidence/device_lease.json',{'utc':utc(),'pid':os.getpid(),'physical_index':1,'uuid':UUID,'logical_device':'cuda:0','inventory':row,'original_lock_open_mode':'r+ required by NFS exclusive flock; no write/truncate; contents unchanged'})
+ write(R/'evidence/device_lease.json',{'utc':utc(),'pid':os.getpid(),'physical_index':GPU_INDEX,'uuid':UUID,'logical_device':'cuda:0','inventory':row,'original_lock_open_mode':'O_RDWR|O_CREAT; existing inode preserved; no write/truncate'})
  return f
