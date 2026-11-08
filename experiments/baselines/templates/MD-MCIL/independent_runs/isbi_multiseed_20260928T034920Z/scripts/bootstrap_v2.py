@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from runtime import B,R,read,write,sha
 V=B/'revisions/isbi_v2_20261003';OUT=B/'derived/bootstrap_v2';OUT.mkdir(parents=True,exist_ok=True)
-HIST=R/'code/mas-round3-snapshot-20260923/scripts/mas_round2/evaluate.py'
+HIST=Path(__file__).with_name('weighted_metrics.py')
 spec=importlib.util.spec_from_file_location('historical_weighted_metrics',HIST);old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
 COLS=['method','reference','protocol','seed','source','disease','baseline_stage','metric','contrast','estimate','CI95_low','CI95_high','resamples','undefined_resamples','units','resampling']
 def definitions():

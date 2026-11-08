@@ -15,8 +15,10 @@ supervised-loss weight remains 0.5.
 
 FT, MAS and LwF share a trained two-class T0. SI trains its own T0 to retain the
 actual path state. Each trajectory has 63,390 logical updates; sharing gives
-344,140 actual updates across the six configurations. Full class order, masks,
-losses and budgets are in `templates/protocols/` and `templates/configs/`.
+344,140 actual updates across the six configurations. After the configuration
+step below, full class order, masks, losses and budgets are in
+`$RUN/protocols/protocol.json` and `$RUN/configs/`. Configuration restores these
+files from the package templates and [shared sources](../runtime/README.md).
 
 These six trajectories and exploratory dev choices are separate from the main
 paper's 30 constrained-selection problems. The three specified paired comparisons
