@@ -2,6 +2,20 @@
 
 Use Linux, a CUDA GPU and the [baseline dependencies](../experiments/baselines/requirements.txt). Materialize the runtime first, complete [data preparation](data.md), then generate the matrix below. Training requires the data's `PREPARED` receipt, pixel caches and locally rebound protocol. Keep data and runtime outputs outside this repository.
 
+From the repository root, create an environment and install CUDA PyTorch before
+the remaining dependencies. The command below selects a CUDA 12.8
+build from [PyTorch's official index](https://pytorch.org/get-started/previous-versions/#v2110):
+
+```bash
+python3.11 -m venv "$HOME/.venvs/medical-cil-baseline"
+source "$HOME/.venvs/medical-cil-baseline/bin/activate"
+python -m pip install 'torch==2.11.0+cu128' --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r experiments/baselines/requirements.txt
+```
+
+Keep the separately pinned [adaptation environment](../experiments/adaptation_and_robustness/README.md#prepare)
+for order/DINO and pretrained comparisons.
+
 ## Main three-seed matrix
 
 Fill every placeholder in a private copy of [paths.example.json](../experiments/baselines/paths.example.json), then prepare the workspace and task graph:
@@ -78,12 +92,12 @@ Prepare the corresponding S-full FT with `--method vanilla --t0-identity <that i
 
 ## Selection and evaluation
 
-After the matrix finishes, [development selection](external.md#1-freeze-choices-and-thresholds) consumes `runs.json`, recomputes candidate statistics from saved stage predictions, and freezes choices and internal thresholds. [External evaluation](external.md) prepares cohorts and runs the frozen models. [Paired analysis](../experiments/retention_analysis/README.md) then compares aligned predictions and fixed/updated threshold policies.
+After the matrix finishes, [internal selection and held-out evaluation](internal.md) consumes `runs.json`, freezes development choices and thresholds, evaluates the selected checkpoints on internal test cohorts, and reports the consequences for all declared problems. [External evaluation](external.md) then prepares cohorts and runs the frozen models. [Paired analysis](../experiments/retention_analysis/README.md) compares aligned predictions and fixed/updated threshold policies.
 
 For explicit internal readout, the selected runtime provides:
 
 ```bash
-PYTHONPATH=/private/baseline-work/MD-MCIL/code/four-stage/src \
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=/private/baseline-work/MD-MCIL/code/four-stage/src \
   python -m remcil.cli.evaluate --plan /private/main-matrix/jobs/mas_s2028/plan.json \
   --run-directory /private/main-matrix/jobs/mas_s2028/runs/mas_s2028 \
   --output-directory /private/results/mas-dev --split dev

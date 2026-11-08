@@ -6,7 +6,33 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 from local_run import read, verified_identity, digest, write_new
+
+
+def configure_runtime_paths(output):
+    """Keep library scratch/cache writes inside the guarded job directory."""
+    output = Path(output).resolve()
+    runtime = output / '.runtime'
+    paths = {
+        'TMPDIR': runtime / 'tmp',
+        'TMP': runtime / 'tmp',
+        'TEMP': runtime / 'tmp',
+        'XDG_CACHE_HOME': runtime / 'cache',
+        'TORCH_HOME': runtime / 'cache/torch',
+        'TORCHINDUCTOR_CACHE_DIR': runtime / 'cache/torchinductor',
+        'TRITON_CACHE_DIR': runtime / 'cache/triton',
+        'CUDA_CACHE_PATH': runtime / 'cache/cuda',
+        'PYTORCH_KERNEL_CACHE_PATH': runtime / 'cache/torch-kernels',
+        'TORCH_COMPILE_DEBUG_DIR': runtime / 'torch-compile-debug',
+    }
+    for path in set(paths.values()):
+        if not path.resolve().is_relative_to(output):
+            raise ValueError('Runtime scratch/cache path escapes the job directory')
+        path.mkdir(parents=True, exist_ok=True)
+    os.environ.update({name: str(path) for name, path in paths.items()})
+    # tempfile may have cached the system directory before this entry point ran.
+    tempfile.tempdir = str(paths['TMPDIR'])
 
 
 def main():
@@ -22,6 +48,9 @@ def main():
     out = args.job.resolve().parent
     if os.environ.get('CUDA_VISIBLE_DEVICES') != job['gpu_uuid']:
         raise ValueError('Set CUDA_VISIBLE_DEVICES to the recorded GPU UUID')
+    # Configure before importing the engine/PyTorch, in both fresh-process phases.
+    # The training write guard remains unchanged and covers these directories.
+    configure_runtime_paths(out)
     sys.path.insert(0, str(Path(job['code']) / 'src'))
     sys.path.insert(0, str(Path(job['engine']).parent))
     import common

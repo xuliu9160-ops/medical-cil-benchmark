@@ -69,12 +69,15 @@ def stage_definition(protocol):
     return classes, stages, anchors
 
 
-def load_stage(path, protocol, stage, manifests):
+def load_stage(path, protocol, stage, manifests, *, split='dev', test_cohort='silver'):
     """Check every evaluation row against its source manifest before aggregation."""
+    require(split in ('dev', 'test'), 'Only development or held-out test predictions are accepted')
+    require(test_cohort in ('silver', 'expert'), 'Unknown internal CXR test cohort')
+    label = 'development' if split == 'dev' else 'test'
     records = pq.read_table(path).to_pylist()
-    require(records and all(row['split'] == 'dev' and row['stage'] == stage and
+    require(records and all(row['split'] == split and row['stage'] == stage and
                             row.get('checkpoint_stage', stage) == stage for row in records),
-            'Only development predictions for the declared stage are accepted')
+            f'Only {label} predictions for the declared stage are accepted')
     classes, stages, _ = stage_definition(protocol)
     previous = protocol['stages'][:stages.index(stage) + 1]
     width = sum(len(row['introduced_classes']) for row in previous)
@@ -84,22 +87,27 @@ def load_stage(path, protocol, stage, manifests):
     require({row['source'] for row in records} == set(SOURCES), 'Both source populations are required')
     output, inputs = {}, {}
     for source, (short, prefix) in SOURCES.items():
-        name = f'{prefix}_{stage.lower()}_dev'
+        name = (f'{prefix}_{stage.lower()}_dev' if split == 'dev' else
+                f'mimic_{test_cohort}_test' if source == 'native_2d' else 'ctrate_test')
         manifest = manifests / (name + '.parquet')
         digest = sha(manifest)
-        require(digest == protocol['data_binding']['manifest_sha256'][name], 'Development manifest changed: ' + name)
+        require(digest == protocol['data_binding']['manifest_sha256'][name], label.capitalize() + ' manifest changed: ' + name)
         rows = pq.read_table(manifest).to_pylist()
         mapping = {}
         for row in rows:
             if row['exclusion_reason']:
                 continue
-            require(row['stage_id'] == stage and row['benchmark_split'] == 'dev', 'Development manifest stage/split mismatch')
+            # The fixed test manifests carry the final-stage encoding and are
+            # evaluated with each cumulative head; they are not stage-specific.
+            expected_stage = stage if split == 'dev' else stages[-1]
+            require(row['stage_id'] == expected_stage and row['benchmark_split'] == split,
+                    label.capitalize() + ' manifest stage/split mismatch')
             key = anonymize(source, row['scan_id'] or row['study_id'])
-            require(key not in mapping, 'Duplicate native study/scan identity in development manifest')
+            require(key not in mapping, 'Duplicate native study/scan identity in ' + label + ' manifest')
             mapping[key] = row
         group = sorted((r for r in records if r['source'] == source), key=lambda r: r['sample_id'])
         ids = [r['sample_id'] for r in group]
-        require(len(ids) == len(set(ids)) and set(ids) == set(mapping), 'Prediction cohort differs from included development cohort')
+        require(len(ids) == len(set(ids)) and set(ids) == set(mapping), 'Prediction cohort differs from included ' + label + ' cohort')
         patients, y, mask, logits, probabilities, frontal = [], [], [], [], [], []
         for row in group:
             native = mapping[row['sample_id']]
@@ -123,7 +131,8 @@ def load_stage(path, protocol, stage, manifests):
     return output, inputs
 
 
-def metrics(protocol, stage_data):
+def metrics(protocol, stage_data, *, split='dev'):
+    require(split in ('dev', 'test'), 'Unknown metric partition')
     classes, stages, anchors = stage_definition(protocol)
     cells = {}
     for stage, sources in stage_data.items():
@@ -171,7 +180,7 @@ def metrics(protocol, stage_data):
         require(history[-1] is not None and any(v is not None for v in history[:-1]), 'Old-class AP history is incomplete')
         forgetting.append(max(v for v in history[:-1] if v is not None) - history[-1])
     result['dev_AP_forgetting'] = float(np.mean(forgetting))
-    return result
+    return result if split == 'dev' else {key.replace('dev_', 'test_', 1): value for key, value in result.items()}
 
 
 def tensor_hash(run_directory, evaluation, stage):
@@ -219,14 +228,16 @@ def verify_run_identity(row, plan, protocol, run_directory, evaluation, stages):
     return {str(path): sha(path)}
 
 
-def verify_stage_report(data, protocol, stage, run_directory, evaluation):
-    path = evaluation / f'dev_{stage}_summary.json'
+def verify_stage_report(data, protocol, stage, run_directory, evaluation, *, split='dev'):
+    require(split in ('dev', 'test'), 'Unknown stage-report partition')
+    label = 'Development' if split == 'dev' else 'Test'
+    path = evaluation / f'{split}_{stage}_summary.json'
     if path.is_file():
         report = read(path)
     else:
         path = run_directory / 'reports' / f'stage_{stage}.json'
-        report = read(path)['dev_evaluation']
-    require(report and report['stage'] == stage, 'Missing development stage report')
+        report = read(path)['dev_evaluation' if split == 'dev' else 'evaluation']
+    require(report and report['stage'] == stage, 'Missing ' + label.lower() + ' stage report')
     values = {(r['class_index'], source): value for r in report['per_class']
               for source, value in r['per_source'].items()}
     legal = {source: {c for st in protocol['stages'] for c in st['supervised_classes_by_source'][source]}
@@ -243,8 +254,8 @@ def verify_stage_report(data, protocol, stage, run_directory, evaluation):
             value = values.get(key)
             require(key in values and ((not math.isfinite(ap) and (value is None or not math.isfinite(value)))
                     or (value is not None and math.isclose(ap, value, rel_tol=1e-8, abs_tol=1e-10))),
-                    'Development predictions disagree with their original stage report')
-    require(set(values) == expected, 'Development stage report has a different legal source/class set')
+                    label + ' predictions disagree with their original stage report')
+    require(set(values) == expected, label + ' stage report has a different legal source/class set')
     return {str(path): sha(path)}
 
 
@@ -277,6 +288,10 @@ def load_run(row, base, *, keep_data=False, hash_checkpoints=False):
     if keep_data:
         row['_data'] = data
     row['_asset'] = {'run_id': row['run_id'], 'seed': row['seed'], 'loader': 'remcil_canonical',
+                     'plan': {'path': str(plan_path), 'sha256': sha(plan_path)},
+                     'run_directory': str(run_directory),
+                     'data_config_sha256': hashlib.sha256(json.dumps(plan['data'], sort_keys=True,
+                         separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(),
                      'protocol': {'path': str(protocol_path), 'sha256': sha(protocol_path)},
                      'runtime': {'code_path': str(resolve(base, row['code_path']))},
                      'stages': stage_assets, 'anchors': anchors}
@@ -352,7 +367,7 @@ def prepare(manifest_path, output, validation=None, external_conditions=None, av
     require(external_conditions and external_conditions <= condition_names, 'External conditions must name existing selection problems')
     runs = [load_run(row, manifest_path.parent) for row in manifest['runs']]
     require(len({r['run_id'] for r in runs}) == len(runs), 'Run identities must be unique')
-    decisions, pairs, selected = [], [], set()
+    decisions, pairs, selected, internal_selected = [], [], set(), set()
     for condition in manifest['conditions']:
         require(condition['config_keys'] and len(set(condition['config_keys'])) == len(condition['config_keys']), 'Empty or duplicate condition member')
         require(condition['seeds'] and len(set(condition['seeds'])) == len(condition['seeds'])
@@ -364,23 +379,41 @@ def prepare(manifest_path, output, validation=None, external_conditions=None, av
             chosen = {}
             for rule, criterion in [('A', averaged_criterion), ('C', 'constrained')]:
                 choice = select(members, criterion, condition.get('epsilon', .02))
-                decisions.append({'condition': condition['name'], 'seed': seed, 'rule': rule, **choice})
+                decision = {'condition': condition['name'], 'seed': seed, 'rule': rule, **choice, 'run_id': None}
                 if choice['status'] == 'SELECTED':
                     chosen[rule] = next(r['run_id'] for r in members if r['config_key'] == choice['config_key'])
+                    decision['run_id'] = chosen[rule]
+                    internal_selected.add(chosen[rule])
                     if condition['name'] in external_conditions:
                         selected.add(chosen[rule])
+                decisions.append(decision)
             if set(chosen) == {'A', 'C'} and condition['name'] in external_conditions:
                 pairs.append({'pool': condition['name'], 'seed': seed, **chosen})
     selected_runs = [r for r in runs if r['run_id'] in selected]
     # The inference module supplies the same version fingerprint it enforces at load time.
     sys.path.insert(0, str(ROOT / 'experiments/external_evaluation'))
     from inference import runtime_fingerprint
+    code_hashes = {}
+    candidates, internal_assets = [], []
+    for row in runs:
+        asset = row['_asset']
+        code = asset['runtime']['code_path']
+        if code not in code_hashes:
+            code_hashes[code] = runtime_fingerprint(Path(code))
+        asset['runtime']['code_sha256'] = code_hashes[code]
+        candidates.append({key: row[key] for key in ('run_id', 'config_key', 'seed', 'candidate_sets')} |
+                          {key: asset[key] for key in ('plan', 'run_directory', 'protocol', 'runtime', 'data_config_sha256')})
+        if row['run_id'] in internal_selected:
+            for stage in asset['stages']:
+                stage['checkpoint_sha256'] = sha(stage['checkpoint'])
+            internal_assets.append(asset)
+    # External and internal catalogs share the same selected asset objects and
+    # file digests; a checkpoint shared by conditions is hashed only once here.
     assets = [r['_asset'] for r in selected_runs]
-    for asset in assets:
-        asset['runtime']['code_sha256'] = runtime_fingerprint(Path(asset['runtime']['code_path']))
-        for stage in asset['stages']:
-            stage['checkpoint_sha256'] = sha(stage['checkpoint'])
     output.mkdir(parents=True)
+    write(output / 'input_identity.json', {r['run_id']: r['_identity'] for r in runs})
+    write(output / 'internal_test_catalog.json', {'schema_version': 1, 'partition': 'internal_development',
+          'candidates': candidates, 'runs': internal_assets})
     catalog = {'schema_version': 1, 'runs': assets}
     write(output / 'catalog.json', catalog)
     thresholds = {'partition': 'internal_development', 'sources': {s: {} for s in ('cxr', 'ct')},
@@ -401,6 +434,8 @@ def prepare(manifest_path, output, validation=None, external_conditions=None, av
     write(output / 'thresholds.json', thresholds)
     write(output / 'selection.json', {'schema_version': 1, 'partition': 'internal_development',
           'catalog_sha256': sha(output / 'catalog.json'), 'pairs': pairs, 'decisions': decisions,
+          'internal_test_catalog_sha256': sha(output / 'internal_test_catalog.json'),
+          'input_identity_sha256': sha(output / 'input_identity.json'),
           'input_manifest_sha256': sha(manifest_path), 'conditions': manifest['conditions'],
           'external_conditions': sorted(external_conditions), 'averaged_criterion': averaged_criterion})
     flat = [{k: v for k, v in r.items() if k.startswith('dev_') or k in ('run_id', 'seed', 'config_key')} for r in runs]
@@ -408,7 +443,6 @@ def prepare(manifest_path, output, validation=None, external_conditions=None, av
         row['candidate_sets'] = ' | '.join(original['candidate_sets'])
     with (output / 'candidate_scores.csv').open('x', newline='') as handle:
         writer = csv.DictWriter(handle, fieldnames=list(flat[0])); writer.writeheader(); writer.writerows(flat)
-    write(output / 'input_identity.json', {r['run_id']: r['_identity'] for r in runs})
     return {'candidate_runs': len(runs), 'decisions': len(decisions), 'paired_comparisons': len(pairs),
             'selected_models': len(assets), 'test_predictions_read': False}
 

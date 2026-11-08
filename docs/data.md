@@ -101,6 +101,7 @@ strict versus reconstructed input modes, and rejection of changed members,
 labels, masks, exclusions and missing cache bindings. The complete licensed image
 corpora have not been rebuilt in a clean environment for this repository release.
 Continue with the [training matrix](training.md), then
-[internal selection and external evaluation](external.md). The external guide
+[internal selection and test evaluation](internal.md) and
+[external evaluation](external.md). The external guide
 uses official CheXpert/RAD files directly and generates its own local cohort
 and cache records.

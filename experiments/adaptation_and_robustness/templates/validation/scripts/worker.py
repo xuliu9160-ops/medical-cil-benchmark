@@ -12,6 +12,7 @@ from remcil.regularization import estimate
 from remcil.evaluation.predictions import collect_stage_predictions
 from remcil.evaluation.artifacts import save_predictions
 from dino_init import initialize
+from run_artifacts import inherit_t0_report,publish_manifest
 
 def emit(root,**kw):
  old=read(root/'status.json') if (root/'status.json').exists() else {};old.update(utc=utc(),**kw);write(root/'status.json',old)
@@ -124,7 +125,8 @@ class Runner(ContinualRunner):
 def import_t0(r,source):
  r._admit();r.layout.prepare()
  if r.layout.complete('T0').exists():
-  q=load_checkpoint(r.layout.complete('T0'),r.spec);r._check_checkpoint_identity(q);assert q.consolidation_complete;return
+  q=load_checkpoint(r.layout.complete('T0'),r.spec);r._check_checkpoint_identity(q);assert q.consolidation_complete
+  inherit_t0_report(r,source);return
  path=source/'checkpoints/complete_T0.pt'
  if source==M/'outputs/D-MAS':assert sha(path)==read(N/'asset_catalog.json')['assets'][str(path)]['sha256']
  else:
@@ -141,12 +143,14 @@ def import_t0(r,source):
   (r.layout.root/folder).mkdir(exist_ok=True)
   for p in (source/folder).glob(pattern):shutil.copyfile(p,r.layout.root/folder/p.name)
  write(r.layout.root/'evidence/fork.json',dict(source=str(source),source_complete_sha256=sha(source/'checkpoints/complete_T0.pt'),model_hash=q.model_state_sha256,method_state_hash=state_sha256(q.method_state),rng_hash=rng_hash,new_T0_updates=0,new_T0_omega=0,lambda_actual=r.method.config.lambda_mas))
+ inherit_t0_report(r,source)
  del q,m,opt,sched,ctx;gc.collect();torch.cuda.empty_cache()
 
 def train(run):
  r=Runner(run);runtime(plan(run));root=r.layout.root;root.mkdir(parents=True,exist_ok=True)
  lock=(root/'worker.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
- if (root/'dev_complete.json').exists():return
+ if (root/'dev_complete.json').exists():
+  verify_freeze();publish_manifest(r);return
  assert torch.cuda.is_available() and torch.cuda.device_count()==1
  verify_freeze();torch.cuda.reset_peak_memory_stats();r._admit()
  meta=r.raw['_midl'];start=time.monotonic()
@@ -157,6 +161,7 @@ def train(run):
  for st in stages:
   if (root/f'evidence/{st}_complete.json').exists() and r.layout.complete(st).exists() and (root/f'metrics/dev_{st}_per_class.json').exists():continue
   r.run_stage(st)
+ publish_manifest(r)
  write(root/'dev_complete.json',dict(status='DEV_COMPLETE',utc=utc(),run_id=run,stages=stages,freeze_sha256=sha(N/'freeze.json'),updates=9050 if meta['t0_only'] else 18120,seconds_this_process=time.monotonic()-start,gpu_uuid=os.environ['CUDA_VISIBLE_DEVICES']))
  emit(root,status='DEV_COMPLETE');print('DEV_COMPLETE',run,flush=True)
 

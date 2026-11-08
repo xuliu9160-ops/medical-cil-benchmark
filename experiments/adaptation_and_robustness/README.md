@@ -16,8 +16,17 @@ historical feature/head assets and are not part of the new-run path below.
 
 ## Prepare
 
-Use Python 3.11 with `requirements.txt`; install the matching PyTorch CUDA build
-for the target machine. `requirements-preprocess.txt` adds raw CT preprocessing
+Use Python 3.11 on Linux with a CUDA-capable device. From this package directory:
+
+```bash
+python3.11 -m venv "$HOME/.venvs/medical-cil-adaptation"
+source "$HOME/.venvs/medical-cil-adaptation/bin/activate"
+python -m pip install -r requirements.txt
+```
+
+The requirements include the [official PyTorch CUDA 12.8 wheel index](https://pytorch.org/get-started/previous-versions/#v2110)
+for the recorded `torch==2.11.0+cu128` build; default PyPI alone cannot resolve
+that CUDA suffix. `requirements-preprocess.txt` adds raw CT preprocessing
 and `requirements-plot.txt` adds plotting. Keep this environment separate from
 other runtime versions. See [data preparation](../../docs/data.md) and
 [initialization weights](../../docs/weights.md).
@@ -121,6 +130,14 @@ done
 The portable D_s2027_L1p0 job trains locally instead of reusing the historical
 D-MAS trajectory. The [reuse record](notes/validation_historical_reuse.json)
 documents this distinction. Development sealing precedes test access.
+
+Each completed validation worker writes `run_manifest.json` and the development
+stage reports consumed by `scripts/prepare_selection.py`. Incremental runs retain
+their T0 source identity, checkpoint digests and original development report;
+inherited T0 updates are recorded separately from newly executed updates. Calling
+the same `train` command for an already completed run verifies these records and
+fills a missing manifest or inherited T0 report without training or inference.
+It requires the original source T0 artifacts and the run's valid freeze.
 
 Configuration/import checks in the training environment:
 

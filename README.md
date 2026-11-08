@@ -21,16 +21,19 @@ from the included aggregate data. It needs no images, checkpoints or GPU.
 
 Follow these guides in order:
 
+Paths under `/private/` in the examples are placeholders. Replace them with
+writable locations outside the clone for your data, workspaces and outputs.
+
 1. [Create a runtime](docs/training.md) and [prepare the authorized data](docs/data.md).
 2. [Generate and execute the training matrix](docs/training.md), then the
    [order/DINO runs](experiments/adaptation_and_robustness/README.md#class-order-and-dino-experiments).
    Shared T0 and method states come from the new runs; MAS, LwF and the other
    comparison methods remain in the candidate sets.
-3. [Freeze internal-development choices and run external evaluation](docs/external.md).
-   The tools generate the model catalog and thresholds, prepare CheXpert/RAD
-   cohorts, run inference, and export the paired analysis inputs.
-4. Compute fixed/updated-threshold results and patient-cluster intervals with the
-   final command in that guide. [Metric definitions](experiments/retention_analysis/README.md)
+3. [Freeze development choices and evaluate internal test consequences](docs/internal.md).
+   This produces the new run's per-problem outcomes and summary counts.
+4. [Evaluate the frozen models externally](docs/external.md). Prepare CheXpert/RAD
+   cohorts, run inference, and compute fixed/updated-threshold results and
+   patient-cluster intervals. [Metric definitions](experiments/retention_analysis/README.md)
    explain the output columns.
 
 [Pretrained methods, class orders and DINO](experiments/adaptation_and_robustness/README.md)

@@ -2,11 +2,16 @@
 
 Start after the [training matrix](training.md) and the
 [order/DINO runs](../experiments/adaptation_and_robustness/README.md#class-order-and-dino-experiments)
-have produced their development predictions and canonical checkpoints. Run
-commands from the repository root in the configured training environment. Every
+have produced their development predictions and canonical checkpoints. The
+[internal evaluation guide](internal.md) first reports the held-out consequences
+of these choices. Run
+commands from the repository root in the baseline environment used by that guide. Every
 output directory below must be new and outside the repository.
 
 ## 1. Freeze choices and thresholds
+
+If the internal guide already produced `/private/internal`, reuse that directory
+and continue to step 2. Do not run preparation again into an existing directory.
 
 ```bash
 python scripts/prepare_selection.py \
