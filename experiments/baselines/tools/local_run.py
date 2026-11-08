@@ -13,6 +13,7 @@ import shlex
 import sys
 import subprocess
 from pathlib import Path
+from local_recipes import job_recipe, native_recipe, plan_for, method_for, BASE_METHODS
 
 REPO = Path(__file__).resolve().parents[3]
 REL = Path('MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z')
@@ -107,10 +108,17 @@ def emit(job, plan, args, out, runtime='runtime.py'):
         raise ValueError('Output must be a new directory: ' + str(out))
     out.mkdir(parents=True)
     write_new(out / 'plan.json', plan)
-    if 'method_config' in job:
-        method = read(job['method_config'])
+    if job.get('_semantic_source_plan'):
+        from t0_semantics import compare
+        receipt = compare(job.pop('_semantic_source_plan'), out / 'plan.json')
+        write_new(out / 't0_semantics.json', receipt)
+        job['t0_semantics'] = str(out / 't0_semantics.json')
+        job['t0_semantics_sha256'] = digest(out / 't0_semantics.json')
+    if 'method_config' in job or '_inline_method' in job:
+        method = method_for(job)
         write_new(out / 'method.json', method)
         job['method_config'] = str(out / 'method.json')
+    job.pop('_inline_plan', None); job.pop('_inline_method', None)
     write_new(out / 'job.json', job)
     engine = args.workspace / REL / 'scripts' / runtime
     command = [sys.executable, str(engine), str(out / 'job.json')]
@@ -153,6 +161,28 @@ def capture(args):
     emit(job, plan, args, out)
 
 
+def native(args):
+    original = native_recipe(args.workspace, args.method, args.seed, args.family)
+    out = args.output.resolve()
+    plan = configure_plan(plan_for(original), args, out)
+    job = stamp_job(original, plan, args, out)
+    job['kind'] = 'native_t0'
+    job['expected_updates'] = [original['expected_updates'][0]]
+    for key in ('state_mode', 'prior_state_mode', 't0_acquisition'):
+        job.pop(key, None)
+    if args.t0_identity:
+        identity = verified_identity(args.t0_identity)
+        if identity['seed'] != args.seed:
+            raise ValueError('Native reference and shared T0 seeds differ')
+        job.update(expected_t0_hash=identity['model_sha256'],
+                   local_t0_identity=str(args.t0_identity.resolve()),
+                   local_t0_identity_sha256=digest(args.t0_identity))
+        job['_semantic_source_plan'] = identity['plan']
+    else:
+        job['local_reference_producer'] = True
+    emit(job, plan, args, out)
+
+
 def verified_identity(path):
     identity = read(path)
     if identity.get('status') != 'VERIFIED_LOCAL_T0':
@@ -166,13 +196,19 @@ def verified_identity(path):
 def method(args):
     out = args.output.resolve()
     template = args.workspace / REL / 'configs' / (args.template + '_job.json')
-    original = read(template)
+    original = job_recipe(args.workspace, args.template)
     if original.get('kind') != 'cil' or original.get('source') != 'all':
         raise ValueError('This entry supports unified CIL jobs; Joint/S-full use their dedicated runtimes')
-    identity = verified_identity(args.t0_identity)
-    if identity['seed'] != original['seed']:
+    identity = verified_identity(args.t0_identity) if args.t0_identity else None
+    if identity is None and original['method'] not in ('rebll', 'rldam'):
+        raise ValueError('This method requires a verified local shared T0')
+    if identity is not None and identity['seed'] != original['seed']:
         raise ValueError('T0 and method training seeds differ')
-    plan = configure_plan(read(original['plan']), args, out)
+    plan = configure_plan(plan_for(original), args, out)
+    if identity is None:
+        job = stamp_job(original, plan, args, out)
+        emit(job, plan, args, out)
+        return
     source_plan = read(identity['plan'])
     for key in ('model_config', 'optimizer', 'epochs_per_stage', 'batch_size',
                 'base_data_order_seed', 'model_init_seed', 'head_init_seed',
@@ -182,20 +218,21 @@ def method(args):
     source_protocol, target_protocol = read(source_plan['protocol']), read(plan['protocol'])
     if source_protocol['stages'][0] != target_protocol['stages'][0]:
         raise ValueError('T0 stage definition differs')
-    for name, sha in identity['manifest_sha256'].items():
-        if '_t0_' in name and target_protocol['data_binding']['manifest_sha256'].get(name) != sha:
-            raise ValueError('Use the same verified local T0 manifests: ' + name)
+    cross_protocol = any('_t0_' in name and target_protocol['data_binding']['manifest_sha256'].get(name) != sha
+                         for name, sha in identity['manifest_sha256'].items())
     job = stamp_job(original, plan, args, out)
     job['expected_t0_hash'] = identity['model_sha256']
     job['local_t0_identity'] = str(args.t0_identity.resolve())
     job['local_t0_identity_sha256'] = digest(args.t0_identity)
     mode = original.get('state_mode')
     if mode == 'collected':
-        if original['method'] not in identity['collected_methods']:
-            raise ValueError('Checkpoint lacks the real collected method state: ' + original['method'])
+        adapter = method_for(original)['method']
+        if adapter not in identity['collected_methods']:
+            raise ValueError('Checkpoint lacks the real collected method state: ' + adapter)
     elif mode in ('same_method_complete', 'historical_online'):
-        if identity['method'] != original['method']:
-            raise ValueError('This job needs the full completed T0 of method ' + original['method'])
+        adapter = method_for(original)['method']
+        if identity['method'] != adapter:
+            raise ValueError('This job needs the full completed T0 of method ' + adapter)
     if original.get('t0_source'):
         job.update(t0_source=identity['checkpoint'], t0_source_plan=identity['plan'])
         if original.get('t0_state_source'):
@@ -206,6 +243,8 @@ def method(args):
         # Preserve native T0 training where the paper used it. The resulting
         # model must still match the independently collected shared T0.
         job.update(t0_model_reference=identity['checkpoint'], t0_reference_plan=identity['plan'])
+    if cross_protocol:
+        job['_semantic_source_plan'] = identity['plan']
     if original.get('lambda_mas') is not None:
         job['expected_local_method_state_hash'] = identity['merged_state_sha256']
         job['expected_local_checkpoint_hash'] = identity['files'][identity['checkpoint']]
@@ -237,7 +276,7 @@ def bind(args):
         raise ValueError('T0 update count or consolidation is incomplete')
     if not raw.get('optimizer_state_dict') or not raw.get('rng_state') or raw.get('scheduler_state') is None:
         raise ValueError('A model-only checkpoint cannot provide the required continuation state')
-    methods = sorted(state.get('collected_states', {}))
+    methods = sorted((state or {}).get('collected_states', {}))
     if raw['method_name'] == 'isbi_t0_capture':
         if not state.get('complete') or state.get('steps') != expected:
             raise ValueError('Online collection did not finish the real T0 trajectory')
@@ -282,6 +321,9 @@ def strength(args):
     if len(choices) != 1:
         raise ValueError('Choose one original strength job: ewc/si/lwf_low/high_s2027/2028/2029')
     folder, original = choices[0]
+    original = copy.deepcopy(original)
+    original.setdefault('seed', read(original['plan'])['run']['model_init_seed'])
+    original.setdefault('point', original['name'].rsplit('_', 2)[1])
     identity = verified_identity(args.t0_identity)
     if identity['seed'] != original['seed'] or identity['method'] != original['method']:
         raise ValueError('Strength continuation needs the complete T0 of the same method and seed')
@@ -368,7 +410,7 @@ def snapshot_code(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest='command', required=True)
-    for name in ('capture', 'method', 'strength'):
+    for name in ('capture', 'method', 'strength', 'native'):
         p = subs.add_parser(name)
         p.add_argument('--workspace', type=Path, required=True)
         p.add_argument('--protocol', type=Path, required=True)
@@ -381,12 +423,41 @@ def main(argv=None):
         if name == 'capture':
             p.add_argument('--family', choices=['four', 'delayed', 'exposure', 'shared5'], default='four')
             p.add_argument('--seed', type=int, choices=[2027, 2028, 2029], required=True)
+        elif name == 'native':
+            p.add_argument('--method', choices=list(BASE_METHODS[:12]), required=True)
+            p.add_argument('--seed', type=int, choices=[2027, 2028, 2029], required=True)
+            p.add_argument('--family', choices=['four'], default='four')
+            p.add_argument('--t0-identity', type=Path)
         elif name == 'method':
             p.add_argument('--template', required=True, help='Original job basename without _job.json')
-            p.add_argument('--t0-identity', type=Path, required=True)
+            p.add_argument('--t0-identity', type=Path)
         else:
             p.add_argument('--name', required=True)
             p.add_argument('--t0-identity', type=Path, required=True)
+    p = subs.add_parser('reference')
+    for key in ('workspace', 'protocol', 'data-receipt', 'manifests', 'cache', 'output'):
+        p.add_argument('--' + key, type=Path, required=True)
+    p.add_argument('--kind', choices=['joint', 'sfull'], required=True)
+    p.add_argument('--method', choices=['vanilla', 'mas', 'joint'], default='mas')
+    p.add_argument('--source', choices=['native_2d', 'native_3d'])
+    p.add_argument('--seed', type=int, choices=[2027, 2028, 2029], required=True)
+    p.add_argument('--gpu', type=int, default=0); p.add_argument('--gpu-uuid', required=True)
+    p.add_argument('--t0-only', action='store_true'); p.add_argument('--t0-identity', type=Path)
+    p = subs.add_parser('bind-reference')
+    p.add_argument('--config', type=Path, required=True)
+    p.add_argument('--checkpoint', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
+    p = subs.add_parser('matrix')
+    for key in ('workspace', 'protocol', 'data-receipt', 'manifests', 'cache', 'output'):
+        p.add_argument('--' + key, type=Path, required=True)
+    p.add_argument('--gpu', type=int, default=0); p.add_argument('--gpu-uuid', required=True)
+    p = subs.add_parser('execute-task')
+    p.add_argument('--matrix', type=Path, required=True); p.add_argument('--task', required=True)
+    p.add_argument('--phase', choices=['prepare', 'freeze', 'train', 'bind', 'all'], default='prepare')
+    p = subs.add_parser('t0-semantics')
+    p.add_argument('--source-plan', type=Path, required=True)
+    p.add_argument('--target-plan', type=Path, required=True)
+    p.add_argument('--output', type=Path, required=True)
     p = subs.add_parser('snapshot-code')
     p.add_argument('--workspace', type=Path, required=True)
     p.add_argument('--code', type=Path, required=True)
@@ -396,7 +467,30 @@ def main(argv=None):
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.command == 'bind-reference':
+        from local_references import bind as bind_reference
+        if args.output.resolve().is_relative_to(REPO):
+            parser.error('Keep private identities outside the repository')
+        bind_reference(args); return
+    if args.command == 'execute-task':
+        from local_matrix import execute
+        execute(args, REPO); return
+    if args.command == 't0-semantics':
+        from t0_semantics import compare
+        if args.output.resolve().is_relative_to(REPO):
+            parser.error('Keep private metadata receipts outside the repository')
+        write_new(args.output, compare(args.source_plan, args.target_plan)); return
     args.workspace = resolve_workspace(args.workspace)
+    if args.command == 'reference':
+        from local_references import prepare as prepare_reference
+        if args.output.resolve().is_relative_to(REPO):
+            parser.error('Keep local runtime outputs outside the repository')
+        prepare_reference(args, REPO); return
+    if args.command == 'matrix':
+        from local_matrix import build
+        if args.output.resolve().is_relative_to(REPO):
+            parser.error('Keep local runtime outputs outside the repository')
+        build(args, REPO); return
     if args.command == 'snapshot-code':
         try:
             snapshot_code(args)
@@ -406,7 +500,7 @@ def main(argv=None):
     if args.output.resolve().is_relative_to(REPO):
         parser.error('Keep private runtime inputs and outputs outside the repository')
     try:
-        {'capture': capture, 'method': method, 'bind': bind, 'strength': strength}[args.command](args)
+        {'capture': capture, 'method': method, 'bind': bind, 'strength': strength, 'native': native}[args.command](args)
     except (ValueError, FileNotFoundError, KeyError) as exc:
         parser.exit(1, str(exc) + '\n')
 

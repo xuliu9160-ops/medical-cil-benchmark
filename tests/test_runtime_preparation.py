@@ -203,6 +203,47 @@ class MaterializedPreparationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'dirty'):
             local_run.snapshot_code(args)
 
+    def test_all_main_candidates_have_preparable_original_recipes(self):
+        from local_recipes import BASE_METHODS, method_for, job_recipe
+        from local_matrix import build
+        matrix_args = self.args('full_matrix')
+        with contextlib.redirect_stdout(io.StringIO()):
+            matrix = build(matrix_args, ROOT)
+        self.assertEqual(len(matrix['runs']), 60)
+        self.assertEqual(len([r for r in matrix['runs'] if 'Pool 14' in r['candidate_sets']]), 42)
+        for seed in (2027, 2028, 2029):
+            capture_args = self.args('full_capture_' + str(seed)); capture_args.seed = seed
+            with contextlib.redirect_stdout(io.StringIO()):local_run.capture(capture_args)
+            checkpoint = self.root / f'full_synthetic_s{seed}.pt'; checkpoint.write_bytes(b'synthetic T0 contract')
+            for key in BASE_METHODS:
+                args = self.args(f'full_{key}_s{seed}')
+                args.template = f'isbi_four_U_{key}_all_s{seed}'
+                recipe = job_recipe(self.workspace, args.template)
+                adapter = method_for(recipe)['method']
+                identity = self.root / f'full_{key}_s{seed}_identity.json'
+                save(identity, {'status':'VERIFIED_LOCAL_T0','seed':seed,'method':adapter,
+                    'plan':str(capture_args.output/'plan.json'),'model_sha256':'a'*64,
+                    'merged_state_sha256':'b'*64,'static_state_sha256':'c'*64,'updates':9050,
+                    'checkpoint':str(checkpoint),'collected_methods':['er','derpp','si','mir'],
+                    'manifest_sha256':local_run.read(self.protocol)['data_binding']['manifest_sha256'],
+                    'files':{str(checkpoint):local_run.digest(checkpoint)}})
+                args.t0_identity = identity
+                with contextlib.redirect_stdout(io.StringIO()):local_run.method(args)
+                output = local_run.read(args.output/'method.json')
+                self.assertEqual(output['method'], adapter)
+                plan = local_run.read(args.output/'plan.json')
+                self.assertEqual(plan['run']['model_init_seed'], seed)
+            for method in ('ewc','si','lwf'):
+                for point in ('low','high'):
+                    args=self.args(f'full_{method}_{point}_s{seed}')
+                    args.name=f'{method}_{point}_s{seed}'
+                    args.t0_identity=self.root/f'full_{method}_s{seed}_identity.json'
+                    with contextlib.redirect_stdout(io.StringIO()):local_run.strength(args)
+                    job=local_run.read(args.output/'job.json')
+                    self.assertFalse(job['test_enabled'])
+                    self.assertEqual(job['seed'],seed)
+
+
 
 if __name__ == '__main__':
     unittest.main()

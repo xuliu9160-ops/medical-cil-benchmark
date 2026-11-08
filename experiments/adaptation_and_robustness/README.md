@@ -96,6 +96,8 @@ Matched FT/MAS fork their shared method T0; MAS estimates its own Omega afterwar
 
 For each seed, train the order-specific T0 before its MAS branches. D uses λ=.25/1;
 the three fixed scratch orders use λ=.25/.5/1. These are frozen orders, not new draws.
+If a `D_s<seed>_T0` job was completed in the encoder-initialization step above,
+skip that same T0 invocation below and use its existing frozen output.
 
 ```bash
 for order in D O_PE_EARLY O_RANDOM1 O_RANDOM2; do

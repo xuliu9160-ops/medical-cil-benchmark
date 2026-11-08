@@ -8,7 +8,7 @@ def check_t0(job,actual,root):
  if job.get('reproduction_mode')=='local':
   expected=job.get('expected_t0_hash')
   local=Path(root)/'local_T0_identity.json'
-  if job.get('kind')=='t0':
+  if job.get('kind')=='t0' or (job.get('kind')=='native_t0' and job.get('local_reference_producer')):
    if local.exists():expected=read(local)['model_tensor_sha256']
    else:
     if expected:raise RuntimeError('New collection must not reuse a historical expected hash')

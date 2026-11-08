@@ -32,9 +32,9 @@ python "$REPO/scripts/prepare_data.py" \
   --mimic /private/datasets/mimic-cxr-jpg-2.1.0 \
   --ctrate-metadata /private/datasets/CT-RATE \
   --ctrate-images /private/datasets/CT-RATE \
-  --runtime /private/baseline/MD-MCIL/code/four-stage \
-  --cache /private/pixel_cache \
-  --output /private/reconstructed_data
+  --runtime /private/baseline-work/MD-MCIL/code/four-stage \
+  --cache /private/data/cache \
+  --output /private/data
 ```
 
 The default builds `benchmark_v0.1.1` and `benchmark_v0.2.0`, which supply the
@@ -69,7 +69,7 @@ For adaptation/order/initialization, after creating its runtime:
 
 ```bash
 python "$REPO/experiments/adaptation_and_robustness/tools/rebuild_splits.py" \
-  --inputs /private/reconstructed_data \
+  --inputs /private/data \
   --work /private/adaptation \
   --input-mode reconstructed
 ```
@@ -100,5 +100,7 @@ Tests exercise official-format synthetic metadata, real Parquet serialization,
 strict versus reconstructed input modes, and rejection of changed members,
 labels, masks, exclusions and missing cache bindings. The complete licensed image
 corpora have not been rebuilt in a clean environment for this repository release.
-External CheXpert/RAD preparation and inference are described in
-[the baseline instructions](../experiments/baselines/README.md).
+Continue with the [training matrix](training.md), then
+[internal selection and external evaluation](external.md). The external guide
+uses official CheXpert/RAD files directly and generates its own local cohort
+and cache records.

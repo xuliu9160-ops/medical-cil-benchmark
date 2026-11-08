@@ -158,6 +158,22 @@ def mas_context(model,plan,source,stage,method,ds,device):
         train_source_loaders=lambda:{source:build_source_loader(ds,batch_size=plan.config.batch_size[source],shuffle=False)})
 
 
+def bind_initialization(cfg, root, actual):
+    """Freeze a new deterministic local initialization once, then require it."""
+    if cfg.get('reproduction_mode') != 'local':
+        if actual != cfg['initial_state_sha256']:
+            raise ValueError('initialization drift')
+        return
+    path = Path(root) / 'initialization.json'
+    expected = {'model_state_sha256': actual, 'seed': cfg['seed'], 'source': cfg['source'],
+                'method': cfg['method'], 'plan_sha256': sha(cfg['plan'])}
+    if path.exists():
+        if json.loads(path.read_text()) != expected:
+            raise ValueError('local initialization drift')
+    else:
+        _write_json(path, expected)
+
+
 def run(config_path,resume=False):
     cfg=json.loads(Path(config_path).read_text());suite=Path(cfg['suite'])
     from runtime import gpu_check, read, sha as file_sha
@@ -176,7 +192,7 @@ def run(config_path,resume=False):
         _write_json(root/'environment.json',{'torch':torch.__version__,'cuda':torch.version.cuda,'gpu':torch.cuda.get_device_name(),
             'CUDA_VISIBLE_DEVICES':os.environ.get('CUDA_VISIBLE_DEVICES'),'precision':'fp32','amp':False,'physical_gpu':physical})
         model=make_model(plan,source,stages[0]);initial_hash=model_state_sha256(model.state_dict())
-        if initial_hash!=cfg['initial_state_sha256']:raise ValueError('initialization drift')
+        bind_initialization(cfg, root, initial_hash)
         method=MAS(MASConfig(lambda_mas=1.0)) if cfg['method']=='mas' else None
         saved=torch.load(root/'resume.pt',map_location='cpu',weights_only=False) if resume and (root/'resume.pt').exists() else None
         if saved is None and cfg.get('T0_import'):

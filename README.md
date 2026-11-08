@@ -1,52 +1,58 @@
 # Medical CIL Benchmark
 
 Code and results for **Selecting Updates for a Unified Radiograph and CT Model**
-(manuscript v3.4). The study evaluates model selection, disease/source retention,
-and operating-point changes in continual chest X-ray and CT learning.
+(manuscript v3.4). The study examines how development-set model selection affects
+disease/source retention and operating points in continual chest X-ray and CT
+learning.
 
-## Reproduce the reported numbers
+## Check the paper's numbers
 
-From the repository root, with Python 3.9 or newer:
+From this directory, with Python 3.9 or newer:
 
 ```bash
 python scripts/reproduce.py --output /tmp/medical-cil-results
 ```
 
-This CPU command uses the included aggregate data to recompute model choices and
-check the core reported results. It needs no images, weights or GPU. See
-[results](results/README.md) for the inputs, units and generated outputs.
+This CPU command recomputes choices and checks the core reported relationships
+from the included aggregate data. It needs no images, checkpoints or GPU.
+[Results and units](results/README.md) describe its inputs and outputs.
 
-## Run a new experiment
+## Train and evaluate new models
 
-1. [Prepare authorized data and frozen splits](docs/data.md).
-2. [Prepare a new runtime and train the baseline methods](docs/training.md).
-3. Use the [adaptation and robustness experiments](experiments/adaptation_and_robustness/README.md)
-   for matched pretrained methods, class orders and DINO initialization.
-4. Analyze aligned predictions with the [retention and threshold tools](experiments/retention_analysis/README.md).
+Follow these guides in order:
 
-[Initialization weights](docs/weights.md) cover the pretrained comparison group.
-The [nine-stage extension](experiments/nine_stage/README.md) is a separate appendix
-experiment. Exact configurations retain MAS, LwF and the other comparison methods.
+1. [Create a runtime](docs/training.md) and [prepare the authorized data](docs/data.md).
+2. [Generate and execute the training matrix](docs/training.md), then the
+   [order/DINO runs](experiments/adaptation_and_robustness/README.md#class-order-and-dino-experiments).
+   Shared T0 and method states come from the new runs; MAS, LwF and the other
+   comparison methods remain in the candidate sets.
+3. [Freeze internal-development choices and run external evaluation](docs/external.md).
+   The tools generate the model catalog and thresholds, prepare CheXpert/RAD
+   cohorts, run inference, and export the paired analysis inputs.
+4. Compute fixed/updated-threshold results and patient-cluster intervals with the
+   final command in that guide. [Metric definitions](experiments/retention_analysis/README.md)
+   explain the output columns.
 
-## Repository layout
+[Pretrained methods, class orders and DINO](experiments/adaptation_and_robustness/README.md)
+and the [nine-stage appendix](experiments/nine_stage/README.md) have their own
+recorded protocols. [Initialization weights](docs/weights.md) belong to the
+pretrained comparison group.
 
-```text
-scripts/       Numerical replay, data preparation and new-run entry points
-results/       Versioned aggregate inputs for the paper
-experiments/   Method configurations, split recipes, runtime sources and analysis
-    runtime/  Shared source files and exact experiment-specific differences
-docs/          Data, training, weights and reproduction scope
-tests/         CPU checks for scientific semantics and preparation
-```
+## Layout
 
-Workspaces, licensed data, caches, predictions and checkpoints belong outside the
-repository. Preparation restores each experiment's own runtime version; avoid
-combining different `remcil` versions in one Python environment.
+| Directory | Contents |
+| --- | --- |
+| `scripts/` | User entry points for reproduction, preparation and evaluation |
+| `results/` | Versioned aggregate inputs for v3.4 |
+| `experiments/` | Methods, frozen split recipes, shared runtime sources and analysis |
+| `docs/` | Data, training and external-evaluation guides |
+| `tests/` | CPU checks of scientific definitions and workflow connections |
 
-The CPU checks and fresh-workspace preparation have been exercised. Full GPU
-retraining and external inference have not been rerun for this cleanup. See
-[reproduction scope and provenance](docs/reproducibility.md) for the distinction
-between numerical replay, prediction analysis and an independent training run.
+Keep licensed data, workspaces, caches, checkpoints and predictions outside the
+repository. Each experiment restores its recorded runtime; keep different
+`remcil` versions in separate processes.
 
-Third-party notices are retained with their sources. Dataset access follows the
-providers' terms; no images or patient-level predictions are distributed here.
+Numerical replay and synthetic CPU workflow tests have been run. A full new
+licensed-data/GPU reproduction has **not** been completed for this release.
+[Reproduction scope](docs/reproducibility.md) records what these checks establish.
+Third-party notices and dataset access terms remain applicable.

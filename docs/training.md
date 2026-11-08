@@ -1,91 +1,94 @@
 # Training and evaluation
 
-Use Linux, Python 3.12, a CUDA GPU and the [baseline dependencies](../experiments/baselines/requirements.txt). The original package lock is retained under `experiments/baselines/templates/MD-MCIL/environment/`. Create the workspace below, then follow [data preparation](data.md) before collecting T0. Training requires its `PREPARED` receipt, verified pixel caches, and locally rebound protocol. A metadata-only reconstruction is insufficient.
+Use Linux, a CUDA GPU and the [baseline dependencies](../experiments/baselines/requirements.txt). Materialize the runtime first, complete [data preparation](data.md), then generate the matrix below. Training requires the data's `PREPARED` receipt, pixel caches and locally rebound protocol. Keep data and runtime outputs outside this repository.
 
-The public aggregate checks in [results](../results/README.md) require no training. Commands below create **new local runs**. They preserve the selected historical implementation and fixed budget; new numerical results need not be bit-identical to the authors' hardware.
+## Main three-seed matrix
 
-## 1. Create a workspace
-
-Run from the repository root. Fill every placeholder in a private copy of [paths.example.json](../experiments/baselines/paths.example.json), then:
+Fill every placeholder in a private copy of [paths.example.json](../experiments/baselines/paths.example.json), then prepare the workspace and task graph:
 
 ```bash
 python experiments/baselines/tools/materialize.py \
   --config /private/paths.json --output /private/baseline-work
-```
 
-The workspace contains the exact version of `remcil` used by each experiment. Do not combine their import paths. Published evaluation plans are retained under `historical_snapshots/`, outside new execution state.
-
-## 2. Collect and bind shared T0
-
-This example uses the four-stage protocol and seed 2028. Replace paths and GPU UUID; use the same verified data for capture and continuation.
-
-```bash
-python scripts/prepare_run.py capture \
-  --workspace /private/baseline-work --seed 2028 --family four \
+python scripts/prepare_run.py matrix \
+  --workspace /private/baseline-work \
   --protocol /private/data/benchmark_v0.2.0/protocol.json \
   --data-receipt /private/data/preparation.json \
   --manifests /private/data/benchmark_v0.2.0/manifests \
   --cache /private/data/cache --gpu 0 --gpu-uuid GPU-YOUR-DEVICE \
-  --output /private/runs/t0-s2028
+  --output /private/main-matrix
+```
 
-python scripts/prepare_run.py snapshot-code \
+This writes `/private/main-matrix/runs.json`: all 60 Pool-20 candidate/seed runs, the Pool-14 subset, the four method-family conditions, and 64 ordered tasks including T0 producers. No training starts during preparation. The same file is the input index for development selection; actual run IDs, plans, code paths and prediction directories are included.
+
+The following explicitly executes the complete GPU training matrix, one task at a time:
+
+```bash
+python - <<'PY'
+import json, subprocess, sys
+matrix = '/private/main-matrix/runs.json'
+for task in json.load(open(matrix))['tasks']:
+    subprocess.run([sys.executable, 'scripts/prepare_run.py', 'execute-task',
+                    '--matrix', matrix, '--task', task['id'], '--phase', 'all'], check=True)
+PY
+```
+
+A task runs preparation, code snapshot, input freeze, training and T0 binding. For a partial run, invoke `execute-task` with a task ID and one of `--phase prepare`, `freeze`, `train`, or `bind`; the default is preparation only. Missing or modified prerequisite identities stop execution. Existing outputs are not overwritten. The underlying runtimes support explicit checkpoint resume; do not restart a completed task under the same identity.
+
+`snapshot-code` commits only catalogued scientific source files inside each materialized code directory. It verifies their version, ignores unrelated private files and rejects changed snapshots. Each experiment imports its own restored `remcil` version.
+
+## Initialization and scientific checks
+
+The matrix preserves original native-T0 and collected-state strategies. Missing seed-2027 job wrappers are reconstructed from that run's original `resolved_config.json`, including method hyperparameters; they are not inferred from a later seed. The separate native EWC T0 producer supplies its genuine completed method state. MAS strength variants inherit complete MAS state, while EWC/SI/LwF low/high candidates inherit their own same-method, same-seed T0. The latter perform 18,120 new updates and keep test readout disabled during development selection.
+
+The Collector records true online SI paths and ER/DER++ memory/logits. `bind` checks the completed update budget, model/state digests, optimizer/scheduler/RNG, protocol identities and SI path steps. A bare model or final-stage buffer cannot replace missing training state. The first local T0 establishes an identity; dependent runs must match it before later stages. A new local identity is not a claim of bit-identical results on different hardware.
+
+For individual runs, `prepare_run.py capture`, `native`, `method`, `strength`, and `bind` expose the same operations used by the matrix. Their `--help` lists the required data and device arguments.
+
+When T0 is shared between protocols, `method` compares the actual ordered T0 metadata and pixel-cache bytes if Parquet hashes differ. It verifies identities, current labels/masks, exclusions, head-class order, source supervision and training configuration. Future class orders may differ; a changed T0 head or supervision may not. The resulting private receipt is checked again by the runtime. `t0-semantics --source-plan ... --target-plan ... --output ...` performs this check independently; it never disables the original byte-identity checks.
+
+## Joint and separate-source references
+
+These references are excluded from the candidate pools. They use the original Joint and source-only training implementations, with new local manifests, deterministic streams and code/input freezes.
+
+```bash
+python scripts/prepare_run.py reference --kind joint --seed 2028 \
   --workspace /private/baseline-work \
-  --code /private/baseline-work/MD-MCIL/code/new-baselines-snapshot-20260919-r1
-```
-
-`capture` only prepares files and prints the freeze/training commands. Run those commands in the configured training environment. The original Collector records real online SI path state and ER/DER++ memory/logits during T0; a bare model checkpoint cannot substitute for these states. The first completed local T0 establishes a new tensor identity, which subsequent runs must match. Seeds 2028/2029 use their original collection recipes; seed 2027 applies the same seed-allocation rule to a new collection, instead of requiring the authors' earlier checkpoint.
-
-`snapshot-code` commits **only the catalogued scientific source files** in the specified materialized code directory. It verifies their source version, excludes all other workspace files and refuses changes to an existing snapshot. It never stages data or commits the whole workspace. Repeat it for a different selected code directory before that implementation's first run.
-
-After T0 has really completed:
-
-```bash
-python scripts/prepare_run.py bind \
-  --workspace /private/baseline-work --job /private/runs/t0-s2028/job.json \
-  --checkpoint /private/runs/t0-s2028/runs/t0-s2028/checkpoints/complete_T0.pt \
-  --output /private/runs/t0-s2028/identity.json
-```
-
-`bind` reads a trusted locally generated PyTorch checkpoint on CPU. It verifies model and method-state digests, complete fixed-budget T0, optimizer/scheduler/RNG, manifest identities and true SI path steps. It does not generate missing training state. Preparation and binding never start training.
-
-## 3. Continue methods and strengths
-
-Choose an original job basename from [METHOD_CONFIG_MAP.json](../experiments/baselines/METHOD_CONFIG_MAP.json). For MAS seed 2028:
-
-```bash
-python scripts/prepare_run.py method \
-  --workspace /private/baseline-work --template isbi_four_U_mas_all_s2028 \
-  --t0-identity /private/runs/t0-s2028/identity.json \
   --protocol /private/data/benchmark_v0.2.0/protocol.json \
   --data-receipt /private/data/preparation.json \
   --manifests /private/data/benchmark_v0.2.0/manifests \
   --cache /private/data/cache --gpu 0 --gpu-uuid GPU-YOUR-DEVICE \
-  --output /private/runs/mas-s2028
-
-python scripts/prepare_run.py snapshot-code \
-  --workspace /private/baseline-work \
-  --code /private/baseline-work/MD-MCIL/code/four-stage
+  --output /private/references/joint-s2028
 ```
 
-Run the printed commands. The job retains its original native-T0 or collected-state strategy and must match the local shared T0 before T1. MAS/LwF remain full comparison methods. Method-specific complete-state jobs require an identity bound from that method's completed T0; the tool rejects a Collector checkpoint for those jobs. Bind a method's `complete_T0.pt` with its own `job.json`, as above.
+Run the printed freeze/training commands. Joint retains the union of original stage-encoded supervision, the full head from initialization and the fixed 27,170-update endpoint; no budget extension is selected.
 
-For the EWC/SI/LwF low/high-strength candidates, use `strength` with the same data/device arguments, `--name ewc_low_s2028` (or another original matrix name), and `--t0-identity` pointing to the completed **same-method, same-seed** T0. Its code snapshot is `midl_validation_round2/20261006T142459Z/code/formal` for seeds 2028/2029, or `midl_validation/20261005T012001Z/code/formal` for 2027. The printed runner inherits 9,050 updates and performs 18,120 new updates. Test evaluation stays disabled during strength selection. Local preparation records input verification; it does not fabricate the historical GPU acceptance logs.
+For S-full, use the same command with `--kind sfull --method mas --source native_2d` (or `native_3d`) and a new output directory. `--t0-only` prepares a 9,050-update MAS T0 producer; without it MAS runs the full sequence. Its original `cil_indices` or `JointStream` constructs each source's deterministic exposure sequence. Preparation reads metadata without constructing a large model; actual initial tensors are frozen at the first run and checked on resume.
 
-The wrapper covers unified CIL jobs and these strength candidates. Joint, separate-source references, [pretrained methods and robustness](../experiments/adaptation_and_robustness/README.md), and the [nine-stage appendix](../experiments/nine_stage/README.md) retain their dedicated runtimes. Earlier run catalogs are provenance, not completion records for a new run.
+Bind the completed source-specific MAS T0:
 
-## 4. Evaluate and analyze
+```bash
+python scripts/prepare_run.py bind-reference \
+  --config /private/references/mas-cxr-s2028/reference.json \
+  --checkpoint /private/references/mas-cxr-s2028/runs/mas-cxr-s2028/checkpoints/complete_T0.pt \
+  --output /private/references/mas-cxr-s2028/identity.json
+```
 
-The selected `remcil` version provides the internal evaluator:
+Prepare the corresponding S-full FT with `--method vanilla --t0-identity <that identity>` and the same source/seed/data arguments. It inherits the completed source-specific T0 and performs 18,120 new updates. S-full Joint uses `--method joint`, initializes independently, and runs the fixed 27,170-update endpoint. Repeat for the required sources and seeds.
+
+## Selection and evaluation
+
+After the matrix finishes, [development selection](external.md#1-freeze-choices-and-thresholds) consumes `runs.json`, recomputes candidate statistics from saved stage predictions, and freezes choices and internal thresholds. [External evaluation](external.md) prepares cohorts and runs the frozen models. [Paired analysis](../experiments/retention_analysis/README.md) then compares aligned predictions and fixed/updated threshold policies.
+
+For explicit internal readout, the selected runtime provides:
 
 ```bash
 PYTHONPATH=/private/baseline-work/MD-MCIL/code/four-stage/src \
-  python -m remcil.cli.evaluate --plan /private/runs/mas-s2028/plan.json \
-  --run-directory /private/runs/mas-s2028/runs/mas-s2028 \
+  python -m remcil.cli.evaluate --plan /private/main-matrix/jobs/mas_s2028/plan.json \
+  --run-directory /private/main-matrix/jobs/mas_s2028/runs/mas_s2028 \
   --output-directory /private/results/mas-dev --split dev
 ```
 
-Freeze development-only choices before test readout. Use the [selection and paired analysis tools](../experiments/retention_analysis/README.md) for saved aligned predictions, including separate first/final thresholds and paired fixed/updated policies.
+[Pretrained methods and robustness](../experiments/adaptation_and_robustness/README.md) and the [nine-stage appendix](../experiments/nine_stage/README.md) retain their own protocol-specific runtimes.
 
-**Remaining adaptation work:** the historical CheXpert/RAD inference scripts still require cohort exports, model slots, preprocessing acceptance and input catalogs in their original contracts. Moving old frozen plans out of a fresh workspace removes a startup conflict; it does not make that full inference chain portable. Shared-T0 reuse across different protocols also requires verified cross-protocol T0 semantics; the new wrapper deliberately rejects differing T0 manifest hashes. Missing seed-2027 historical-native jobs and Joint/separate-source orchestration are not synthesized by this wrapper. These paths are preserved for further adaptation, and are not advertised as a completed clean-environment reproduction.
-
-Checks run for this release cover source restoration, fresh configuration creation, protocol/hash rejection, T0 identity gates and lock creation with synthetic CPU fixtures. No licensed-data preprocessing, binding with trained checkpoints, GPU training or external inference was rerun for this repository revision.
+Validation covers every main candidate's configuration preparation, actual Parquet/cache semantic checks, original reference union/stream generation on synthetic metadata, tiny checkpoint binding, source snapshots and changed-input rejection. Full licensed-data retraining and GPU/external inference were not performed during this repository revision.

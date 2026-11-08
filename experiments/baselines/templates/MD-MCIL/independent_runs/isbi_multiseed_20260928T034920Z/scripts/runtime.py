@@ -50,6 +50,10 @@ def launch(job,prepare=False):
   binding=read(job['local_t0_identity']);assert binding['status']=='VERIFIED_LOCAL_T0'
   assert binding['model_sha256']==job['expected_t0_hash']
   for asset,digest in binding['files'].items():assert sha(asset)==digest, 'Bound T0 asset changed: '+asset
+ if job.get('reproduction_mode')=='local' and job.get('t0_semantics'):
+  assert sha(job['t0_semantics'])==job['t0_semantics_sha256'], 'T0 semantic receipt changed'
+  semantics=read(job['t0_semantics']);assert semantics['status']=='PASS'
+  for asset,digest in {**semantics['files'],**semantics['pixel_files']}.items():assert sha(asset)==digest, 'T0 semantic input changed: '+asset
  import torch
  from remcil.training.runner import RunPlan,ContinualRunner,StageContext
  from remcil.training.method import MethodAdapter
@@ -139,7 +143,7 @@ def launch(job,prepare=False):
    assert d['protocol_snapshot']['stages'][0]==p.spec.to_dict()['stages'][0], 'T0 stage definition mismatch'
    for n,v in d['data_manifest_sha256'].items():
     if '_t0_' in n and p.spec.to_dict()['data_binding']['manifest_sha256'][n]!=v:
-     ev=read(B/'evidence/T0_CROSS_PROTOCOL_SEMANTICS.json');assert ev['status']=='PASS'
+     ev=read(job['t0_semantics'] if job.get('reproduction_mode')=='local' else B/'evidence/T0_CROSS_PROTOCOL_SEMANTICS.json');assert ev['status']=='PASS'
      pair=next(x for x in ev['checks'] if x['cohort']==n)
      assert set([v,p.spec.to_dict()['data_binding']['manifest_sha256'][n]])==set(pair['file_sha256'])
      assert all(sha(path)==h for path,h in zip(pair['paths'],pair['file_sha256']))
@@ -203,7 +207,7 @@ def launch(job,prepare=False):
   if 'si' in m.adapters:assert m.adapters['si'].stats['path_steps']==2
   write(B/'preflight'/job['run_id']/'verification.json',{'status':'COMPLETED','checks':results,'physical_gpu':physical,'assertions':['identical model after two real updates','identical Python/NumPy/torch CPU/CUDA RNG states','true SI path steps when applicable'],'formal_updates':0})
   return
- if job['kind']=='t0':
+ if job['kind'] in ('t0','native_t0'):
   from remcil.training.run_lock import RunDirectoryLock
   r._directory_lock=RunDirectoryLock(r.layout.root)
   with r._directory_lock:
