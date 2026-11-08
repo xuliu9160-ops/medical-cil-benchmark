@@ -1,8 +1,0 @@
-{
-  "schema_version": 1,
-  "method": "lwf",
-  "method_hyperparameters": {
-    "lambda_old": 1.0,
-    "temperature": 2.0
-  }
-}

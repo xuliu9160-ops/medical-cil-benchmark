@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / 'experiments/baselines/tools'
 sys.path.insert(0, str(TOOLS))
 import local_run
+_source_spec = importlib.util.spec_from_file_location('test_template_sources', ROOT / 'experiments/runtime/materialize.py')
+_sources = importlib.util.module_from_spec(_source_spec)
+_source_spec.loader.exec_module(_sources)
 
 
 def save(path, value):
@@ -60,7 +63,7 @@ class LocalRunTests(unittest.TestCase):
             runtime.write = lambda p, value: save(Path(p), value)
             old = sys.modules.get('runtime'); sys.modules['runtime'] = runtime
             try:
-                path = ROOT / 'experiments/baselines/templates' / local_run.REL / 'scripts/revision_guards.py'
+                path = _sources.template_path('baselines', local_run.REL / 'scripts/revision_guards.py')
                 spec = importlib.util.spec_from_file_location('test_revision_guard', path)
                 guard = importlib.util.module_from_spec(spec); spec.loader.exec_module(guard)
                 job = {'kind': 't0', 'family': 'four', 'seed': 2028, 'run_id': 'local', 'reproduction_mode': 'local'}
@@ -81,7 +84,7 @@ class LocalRunTests(unittest.TestCase):
         """Exercise the actual lease function up to a mocked device inventory."""
         with tempfile.TemporaryDirectory() as d:
             root = Path(d).resolve()
-            path = ROOT / 'experiments/baselines/templates/midl_validation_round2/20261006T142459Z/scripts/common.py'
+            path = _sources.template_path('baselines', 'midl_validation_round2/20261006T142459Z/scripts/common.py')
             spec = importlib.util.spec_from_file_location('test_round2_common', path)
             mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
             mod.P = root; mod.R = root; mod.GPU_INDEX = 0; mod.UUID = 'GPU-test'

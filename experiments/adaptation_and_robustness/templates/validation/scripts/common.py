@@ -1,12 +1,6 @@
 """MIDL2027 fixed-scope validation; all mutations confined to N."""
 import os,sys,pathlib,json,hashlib,datetime,time,csv
 N=pathlib.Path(__file__).resolve().parents[1]
-P0=pathlib.Path('${DATA}')
-P=pathlib.Path('${WORK}/history/pretraining')
-M=pathlib.Path('${WORK}/history/dino_mas')
-B=pathlib.Path('${WORK}/history/readout')
-S=pathlib.Path('${WORK}/history/source_bce')
-PY='${PYTHON}'
 for k in ['OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS']:os.environ[k]='2'
 os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
 sys.path.insert(0,str(N/'code/src'))

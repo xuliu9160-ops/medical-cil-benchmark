@@ -28,6 +28,7 @@ def load_module(name, path):
 
 
 FROZEN = load_module("frozen_reconstruction", SPLITS.parent / "tools/rebuild_split.py")
+TEMPLATES = load_module("paper_template_sources", REPO / "experiments/runtime/materialize.py")
 
 
 def csv_rows(path):
@@ -215,7 +216,7 @@ def main():
     for entry in entries:
         release = Path(entry["recipe"]).parts[0]
         original_root = Path(entry["target_manifest"]).parent.parent
-        path = SPLITS.parent / "templates/MD-MCIL" / original_root / "protocol.json"
+        path = TEMPLATES.template_path("baselines", Path("MD-MCIL") / original_root / "protocol.json")
         if release not in protocols:
             protocols[release] = json.loads(path.read_text())
     recipes = [(entry, *FROZEN.read_recipe(SPLITS / entry["recipe"])) for entry in entries]

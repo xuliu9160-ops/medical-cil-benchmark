@@ -421,7 +421,7 @@ def main(argv=None):
         p.add_argument('--gpu', type=int, default=0)
         p.add_argument('--gpu-uuid', required=True)
         if name == 'capture':
-            p.add_argument('--family', choices=['four', 'delayed', 'exposure', 'shared5'], default='four')
+            p.add_argument('--family', choices=['four', 'exposure', 'shared5'], default='four')
             p.add_argument('--seed', type=int, choices=[2027, 2028, 2029], required=True)
         elif name == 'native':
             p.add_argument('--method', choices=list(BASE_METHODS[:12]), required=True)

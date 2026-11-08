@@ -51,15 +51,19 @@ completion of a new run.
 
 ## Source provenance
 
-The original server exports remain in Git commit
+The complete repository before the final layout cleanup is preserved in the
+[`archive/pre-submission-cleanup-20261108` tag](https://github.com/xuliu9160-ops/medical-cil-benchmark/tree/archive%2Fpre-submission-cleanup-20261108),
+including early pilot, delayed-supervision and historical readout experiments.
+The original server exports remain in commit
 [`44e1179`](https://github.com/xuliu9160-ops/medical-cil-benchmark/tree/44e11795fe853b1e9b7a04970cbb5992bd2799bd).
-The current tree keeps the runnable code, configurations, split recipes and
-versioned results. Repeated source trees and obsolete execution snapshots were
-removed from the default view.
+The default tree retains the paper's main and appendix implementations, frozen
+split recipes and versioned results. Obsolete queues, server snapshots and
+unrelated experiment wrappers are kept in the archive.
 
 [Shared runtime sources](../experiments/runtime/README.md) store common files and
-exact experiment-specific differences once. Materialization restores the
-original files and verifies their checksums before binding local paths. This
+exact experiment-specific differences once. Repeated configurations and helper
+scripts also have one stored copy and a mapping to their original workspace
+paths. Materialization restores the files and verifies their checksums before binding local paths. This
 consolidation changes no training algorithm. Source indexes and third-party
 notices retain the original attribution; this integration assigns no blanket
 license to the combined code.

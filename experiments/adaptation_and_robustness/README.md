@@ -11,8 +11,8 @@ This package also provides the class-order and DINO-initialization experiments.
 | `validation/` | Fixed class orders and DINO initialization |
 
 Shared source files are restored automatically from [runtime](../runtime/README.md).
-The `history/` templates retain auxiliary D-B/D-BS implementations; these require
-historical feature/head assets and are not part of the new-run path below.
+Auxiliary historical readouts and server snapshots are preserved in the
+[`archive/pre-submission-cleanup-20261108` tag](https://github.com/xuliu9160-ops/medical-cil-benchmark/tree/archive%2Fpre-submission-cleanup-20261108).
 
 ## Prepare
 

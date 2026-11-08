@@ -9,6 +9,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+_source_spec = importlib.util.spec_from_file_location('strength_template_sources', ROOT / 'experiments/runtime/materialize.py')
+_sources = importlib.util.module_from_spec(_source_spec)
+_source_spec.loader.exec_module(_sources)
 COMMON = (
     'midl_validation/20261005T012001Z/scripts/common.py',
     'midl_validation_round2/20261006T142459Z/scripts/common.py',
@@ -61,7 +64,7 @@ print(json.dumps({'local_scratch': True, 'external_write_rejected': True}))
                         environment[variable] = str(outside)
                     result = subprocess.run(
                         [sys.executable, '-c', program, str(ROOT), str(job), str(outside),
-                         str(ROOT / 'experiments/baselines/templates' / relative)],
+                         str(_sources.template_path('baselines', relative))],
                         text=True, capture_output=True, env=environment,
                     )
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

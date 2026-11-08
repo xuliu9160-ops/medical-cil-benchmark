@@ -40,11 +40,6 @@
     "commit": "8c36710e67dfbd1ac4bd5b3618138a6fca5e04c8"
   },
   {
-    "package": "MD-MCIL/code/RE-MCIL",
-    "original": "/mnt/cv_data/users/liujiax/MD-MCIL/code/RE-MCIL",
-    "commit": "c7b3915a20c660bd2657927ea4a0b4fcc98c09ad"
-  },
-  {
     "package": "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z",
     "original": "/mnt/cv_data/users/liujiax/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z",
     "purpose": "actual historical scripts/configs; no patient outputs"
@@ -62,16 +57,6 @@
   {
     "package": "chexpert_test_preparation/20261006T233406Z",
     "original": "/mnt/cv_data/users/liujiax/chexpert_test_preparation/20261006T233406Z",
-    "purpose": "actual historical scripts/configs; no patient outputs"
-  },
-  {
-    "package": "chexpert_test_evaluation/20261008T000517Z",
-    "original": "/mnt/cv_data/users/liujiax/chexpert_test_evaluation/20261008T000517Z",
-    "purpose": "actual historical scripts/configs; no patient outputs"
-  },
-  {
-    "package": "chexpert_pool20_completion/20261008T011410Z",
-    "original": "/mnt/cv_data/users/liujiax/chexpert_pool20_completion/20261008T011410Z",
     "purpose": "actual historical scripts/configs; no patient outputs"
   },
   {

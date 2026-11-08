@@ -54,5 +54,56 @@ class SourceVersionsTest(unittest.TestCase):
                 module.expand_runtime('nine_stage', output)
 
 
+class SharedTemplatesTest(unittest.TestCase):
+    def test_shared_files_restore_original_paths_bytes_and_modes(self):
+        import hashlib
+        import stat
+        catalog = json.loads((STORE / 'template_catalog.json').read_text())
+        module = load(STORE / 'materialize.py')
+        with tempfile.TemporaryDirectory() as directory:
+            for package, records in catalog['packages'].items():
+                output = Path(directory) / package
+                module.expand_templates(package, output)
+                for relative, record in records.items():
+                    restored = output / relative
+                    self.assertEqual(hashlib.sha256(restored.read_bytes()).hexdigest(),
+                                     catalog['sources'][record['source']])
+                    self.assertEqual(stat.S_IMODE(restored.stat().st_mode), record['mode'])
+                    self.assertEqual(restored.read_bytes(), module.template_path(package, relative).read_bytes())
+                with self.assertRaises(FileExistsError):
+                    module.expand_templates(package, output)
+
+    def test_shared_corruption_is_rejected_before_workspace_creation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / 'runtime'
+            shutil.copytree(STORE, store, ignore=shutil.ignore_patterns('__pycache__'))
+            catalog = json.loads((store / 'template_catalog.json').read_text())
+            package = next(name for name, records in catalog['packages'].items() if records)
+            record = next(iter(catalog['packages'][package].values()))
+            (store / 'template_files' / record['source']).write_bytes(b'corrupt')
+            output = Path(directory) / 'workspace'
+            with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+                load(store / 'materialize.py').expand_templates(package, output)
+            self.assertFalse(output.exists())
+
+    def test_duplicate_inline_copy_and_escaping_path_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Path(directory) / 'runtime'
+            shutil.copytree(STORE, store, ignore=shutil.ignore_patterns('__pycache__'))
+            catalog = json.loads((store / 'template_catalog.json').read_text())
+            package = next(name for name, records in catalog['packages'].items() if records)
+            relative, record = next(iter(catalog['packages'][package].items()))
+            inline = store.parent / package / 'templates' / relative
+            inline.parent.mkdir(parents=True)
+            inline.write_bytes((store / 'template_files' / record['source']).read_bytes())
+            module = load(store / 'materialize.py')
+            output = Path(directory) / 'workspace'
+            with self.assertRaisesRegex(ValueError, 'inline and a shared copy'):
+                module.expand_templates(package, output)
+            self.assertFalse(output.exists())
+            with self.assertRaisesRegex(ValueError, 'Path outside'):
+                module.template_path(package, '../../outside.py')
+
+
 if __name__ == '__main__':
     unittest.main()

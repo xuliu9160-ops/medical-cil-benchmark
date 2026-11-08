@@ -1,6 +1,0 @@
-{
-  "P": "@WORKSPACE@/MD-MCIL",
-  "M": "@WORKSPACE@/MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z",
-  "V": "@WORKSPACE@/midl_validation/20261005T012001Z",
-  "R": "@WORKSPACE@/midl_validation_round2/20261006T142459Z"
-}

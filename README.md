@@ -55,6 +55,10 @@ Keep licensed data, workspaces, caches, checkpoints and predictions outside the
 repository. Each experiment restores its recorded runtime; keep different
 `remcil` versions in separate processes.
 
+The default tree covers the paper and appendix. Earlier pilot and auxiliary
+experiments are preserved in the
+[archive tag](https://github.com/xuliu9160-ops/medical-cil-benchmark/tree/archive%2Fpre-submission-cleanup-20261108).
+
 Numerical replay and synthetic CPU workflow tests have been run. A full new
 licensed-data/GPU reproduction has **not** been completed for this release.
 [Reproduction scope](docs/reproducibility.md) records what these checks establish.

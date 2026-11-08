@@ -4,7 +4,6 @@ import argparse
 import importlib.util
 import json
 import re
-import shutil
 from pathlib import Path
 
 
@@ -22,11 +21,10 @@ def main():
     for key, value in config.items():
         if not isinstance(value, str) or any(c in value for c in ('\n', "'", '"', '\\')):
             parser.error('Use simple POSIX paths/values: ' + key)
-    shutil.copytree(package / 'templates', out,
-                    ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store'))
     spec = importlib.util.spec_from_file_location('runtime_sources', package.parent / 'runtime/materialize.py')
     sources = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(sources)
+    sources.expand_templates('baselines', out)
     sources.expand_runtime('baselines', out)
     for path in out.rglob('*'):
         if not path.is_file():

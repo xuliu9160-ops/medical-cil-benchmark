@@ -1,0 +1,757 @@
+{
+  "packages": {
+    "adaptation_and_robustness": {
+      "data_preparation/scripts/build_manifests.py": {
+        "mode": 420,
+        "source": "scripts/build_manifests.py"
+      },
+      "data_preparation/scripts/build_patient_splits.py": {
+        "mode": 420,
+        "source": "scripts/build_patient_splits.py"
+      },
+      "data_preparation/scripts/build_release.py": {
+        "mode": 420,
+        "source": "scripts/build_release.py"
+      },
+      "data_preparation/scripts/wp7_backfill_manifests.py": {
+        "mode": 420,
+        "source": "scripts/wp7_backfill_manifests.py"
+      },
+      "new_methods/analysis_plan.json": {
+        "mode": 420,
+        "source": "metadata/analysis_plan.json"
+      },
+      "new_methods/dependencies.frozen.json": {
+        "mode": 420,
+        "source": "metadata/dependencies.frozen.json"
+      },
+      "new_methods/historical_lifecycle_costs.json": {
+        "mode": 420,
+        "source": "metadata/historical_lifecycle_costs.json"
+      },
+      "new_methods/protocols/exposure4/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__99755dd879.json"
+      },
+      "new_methods/protocols/ordinary3/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__ad716fbff1.json"
+      },
+      "new_methods/protocols/ordinary4/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__874c69b337.json"
+      },
+      "new_methods/protocols/shared5/label_mapping.json": {
+        "mode": 420,
+        "source": "metadata/label_mapping.json"
+      },
+      "new_methods/protocols/shared5/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol.json"
+      },
+      "new_methods/public_recipe.json": {
+        "mode": 420,
+        "source": "metadata/public_recipe.json"
+      },
+      "new_methods/scripts/dino_init.py": {
+        "mode": 420,
+        "source": "scripts/dino_init.py"
+      },
+      "new_methods/scripts/summarize.py": {
+        "mode": 420,
+        "source": "scripts/summarize.py"
+      },
+      "new_methods/scripts/visualize.py": {
+        "mode": 420,
+        "source": "scripts/visualize.py"
+      },
+      "p2l/analysis_plan.json": {
+        "mode": 420,
+        "source": "metadata/analysis_plan.json"
+      },
+      "p2l/dependencies.frozen.json": {
+        "mode": 420,
+        "source": "metadata/dependencies.frozen.json"
+      },
+      "p2l/historical_lifecycle_costs.json": {
+        "mode": 420,
+        "source": "metadata/historical_lifecycle_costs.json"
+      },
+      "p2l/public_recipe.json": {
+        "mode": 420,
+        "source": "metadata/public_recipe.json"
+      },
+      "p2l/scripts/dino_init.py": {
+        "mode": 420,
+        "source": "scripts/dino_init.py"
+      },
+      "p2l/scripts/summarize.py": {
+        "mode": 420,
+        "source": "scripts/summarize.py"
+      },
+      "p2l/scripts/visualize.py": {
+        "mode": 420,
+        "source": "scripts/visualize.py"
+      }
+    },
+    "baselines": {
+      "MD-MCIL/code/cr-candidates/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/cr-candidates/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/cr-candidates/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/formal-readiness/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/formal-readiness/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/formal-readiness/scripts/build_release.py": {
+        "mode": 420,
+        "source": "scripts/build_release.py"
+      },
+      "MD-MCIL/code/formal-readiness/scripts/wp7_backfill_manifests.py": {
+        "mode": 420,
+        "source": "scripts/wp7_backfill_manifests.py"
+      },
+      "MD-MCIL/code/four-stage/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/four-stage/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/four-stage/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/four-stage/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/four-stage/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/four-stage/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/four-stage/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/four-stage/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/four-stage/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/four-stage/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/four-stage/preprocessing/mimic_2d_v1.yaml": {
+        "mode": 420,
+        "source": "metadata/mimic_2d_v1.yaml"
+      },
+      "MD-MCIL/code/four-stage/scripts/build_manifests.py": {
+        "mode": 420,
+        "source": "scripts/build_manifests.py"
+      },
+      "MD-MCIL/code/four-stage/scripts/build_patient_splits.py": {
+        "mode": 420,
+        "source": "scripts/build_patient_splits.py"
+      },
+      "MD-MCIL/code/four-stage/scripts/build_release.py": {
+        "mode": 420,
+        "source": "scripts/build_release.py"
+      },
+      "MD-MCIL/code/four-stage/scripts/wp7_backfill_manifests.py": {
+        "mode": 420,
+        "source": "scripts/wp7_backfill_manifests.py"
+      },
+      "MD-MCIL/code/joint-references/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/joint-references/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/joint-references/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/joint-references/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/joint-references/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/joint-references/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/joint-references/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/joint-references/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/joint-references/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/joint-references/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/new-baselines-snapshot-20260919-r1/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/regularizer-mechanism-20260925/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/shared5_three_stage_s2027_20260919_r1/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/core/md_mcil_v0.1_architecture.json": {
+        "mode": 420,
+        "source": "configs/core/md_mcil_v0.1_architecture.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/labels/label_mapping.yaml": {
+        "mode": 420,
+        "source": "configs/labels/label_mapping.yaml"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/methods/derpp.json": {
+        "mode": 420,
+        "source": "configs/methods/derpp.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/methods/er.json": {
+        "mode": 420,
+        "source": "configs/methods/er.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/methods/ewc.json": {
+        "mode": 420,
+        "source": "configs/methods/ewc.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/methods/lwf.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/methods/mas.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/methods/vanilla.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/protocols/md_mcil_v0.1.json": {
+        "mode": 420,
+        "source": "configs/protocols/md_mcil_v0.1.json"
+      },
+      "MD-MCIL/code/unified-vs-separate-20260919/configs/releases/benchmark_v0.1.1_build.json": {
+        "mode": 420,
+        "source": "configs/releases/benchmark_v0.1.1_build.json"
+      },
+      "MD-MCIL/data/benchmark_v0.1.1/mimic_2d_v1.yaml": {
+        "mode": 420,
+        "source": "metadata/mimic_2d_v1.yaml"
+      },
+      "MD-MCIL/data/benchmark_v0.1.1/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__ad716fbff1.json"
+      },
+      "MD-MCIL/data/benchmark_v0.2.0/ct_preprocessing.json": {
+        "mode": 420,
+        "source": "metadata/ct_preprocessing.json"
+      },
+      "MD-MCIL/data/benchmark_v0.2.0/label_mapping.yaml": {
+        "mode": 420,
+        "source": "metadata/label_mapping.yaml"
+      },
+      "MD-MCIL/data/benchmark_v0.2.0/mimic_2d_v1.yaml": {
+        "mode": 420,
+        "source": "metadata/mimic_2d_v1.yaml"
+      },
+      "MD-MCIL/data/benchmark_v0.2.0/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__874c69b337.json"
+      },
+      "MD-MCIL/data/benchmark_v0.3.0_exposure/ct_preprocessing.json": {
+        "mode": 420,
+        "source": "metadata/ct_preprocessing.json"
+      },
+      "MD-MCIL/data/benchmark_v0.3.0_exposure/label_mapping.yaml": {
+        "mode": 420,
+        "source": "metadata/label_mapping.yaml"
+      },
+      "MD-MCIL/data/benchmark_v0.3.0_exposure/mimic_2d_v1.yaml": {
+        "mode": 420,
+        "source": "metadata/mimic_2d_v1.yaml"
+      },
+      "MD-MCIL/data/benchmark_v0.3.0_exposure/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__99755dd879.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_derpp_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_derpp_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_derpp_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_derpp_all_s2029_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_er_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_er_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_er_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_er_all_s2029_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_lwf_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_lwf_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_mas_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_mas_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_vanilla_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_exposure_U_vanilla_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_derpp_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_derpp_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_derpp_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_derpp_all_s2029_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_er_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_er_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_er_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_er_all_s2029_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_ewc_all_s2027_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_ewc_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_ewc_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_ewc_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_ewc_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_ewc_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_lwf_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_lwf_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_lambda_0p25_all_s2027_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_mas_lambda_0p25_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_lambda_0p25_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_mas_lambda_0p25_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_lambda_0p25_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_mas_lambda_0p25_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_lambda_0p5_all_s2027_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_mas_lambda_0p5_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_lambda_0p5_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_mas_lambda_0p5_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_mas_lambda_0p5_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_mas_lambda_0p5_all_s2027_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_si_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_si_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_si_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_si_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_vanilla_all_s2027_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_vanilla_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_four_U_vanilla_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_mas_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_mas_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_vanilla_all_s2027_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_vanilla_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_shared5_U_vanilla_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_derpp_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_derpp_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_derpp_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_derpp_all_s2029_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_er_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_er_all_s2028_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_er_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/isbi_four_U_er_all_s2029_method.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_lwf_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_lwf_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/lwf.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_mas_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_mas_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/mas.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_vanilla_all_s2028_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/isbi_multiseed_20260928T034920Z/configs/isbi_three_U_vanilla_all_s2029_method.json": {
+        "mode": 420,
+        "source": "configs/methods/vanilla.json"
+      },
+      "MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/data/label_mapping.json": {
+        "mode": 420,
+        "source": "metadata/label_mapping.json"
+      },
+      "MD-MCIL/independent_runs/shared5_three_stage_s2027_20260919_r1/data/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol.json"
+      },
+      "midl_validation/20261005T012001Z/scripts/bootstrap_a.py": {
+        "mode": 420,
+        "source": "scripts/bootstrap_a.py"
+      },
+      "midl_validation/20261005T012001Z/scripts/evaluate_a.py": {
+        "mode": 420,
+        "source": "scripts/evaluate_a.py"
+      },
+      "midl_validation_round2/20261006T142459Z/scripts/bootstrap_a.py": {
+        "mode": 420,
+        "source": "scripts/bootstrap_a.py"
+      },
+      "midl_validation_round2/20261006T142459Z/scripts/evaluate_a.py": {
+        "mode": 420,
+        "source": "scripts/evaluate_a.py"
+      }
+    },
+    "nine_stage": {
+      "protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__a0a2e1d1f4.json"
+      },
+      "protocols/protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__a0a2e1d1f4.json"
+      },
+      "source_protocol.json": {
+        "mode": 420,
+        "source": "metadata/protocol__874c69b337.json"
+      }
+    }
+  },
+  "schema_version": 1,
+  "sources": {
+    "configs/core/md_mcil_v0.1_architecture.json": "6413d9f83b449b12aeed289937eff2058577f0806d8d44ec0cc6e8dd534a7d86",
+    "configs/isbi_four_U_derpp_all_s2028_method.json": "0b1c6fbafd53c81aff5e55e7edc47216e1d90e482442349a668695961f25b7ec",
+    "configs/isbi_four_U_derpp_all_s2029_method.json": "a96f2e48bff1b0b38dca62c11c70eac73efcac80bdaeae597756bf31da4d84e4",
+    "configs/isbi_four_U_er_all_s2028_method.json": "babddff3d797095b268a1529e9bc03f47fc90d964c16bec374acb30ecc7ce6a5",
+    "configs/isbi_four_U_er_all_s2029_method.json": "bd744249d4e6de42c314c3e0641737858bb6673430702f8033d5680e882e4120",
+    "configs/isbi_four_U_ewc_all_s2027_method.json": "21e064e53009676ac677e0fee12f697f421d4ee8bc85b2029abcaeab8fc305a4",
+    "configs/isbi_four_U_mas_lambda_0p25_all_s2027_method.json": "dbd8fe12e0c309b3188d9e13ade35f9f4bd835d36ee096663f76662e1473775c",
+    "configs/isbi_four_U_mas_lambda_0p5_all_s2027_method.json": "0fe7d58995b4f6eb6ae4338cf4f0ebf979a359321a35ed4ba5ec2b1885b2c5c8",
+    "configs/isbi_four_U_si_all_s2028_method.json": "d3a444dd1826bf88619dcb620d30ba179e2433a8db0e65a69beda18cada1f60e",
+    "configs/labels/label_mapping.yaml": "a9596126bb00694e96e3fba48ba8aa9dbd4d73b59179b468011f502e0aeaebf4",
+    "configs/methods/derpp.json": "d99a15aa4be0df7e2745fff8161cf51501b8eeaf35d5a09d1562ab3cde127065",
+    "configs/methods/er.json": "f45473cfdd0440d7ce15db44e30cbe840df14d45b87b37921c9b3da45346edfc",
+    "configs/methods/ewc.json": "8b459ee3a1735421b9749918c279cb60fc9631cf3d85c620f13fd6f19ccd326b",
+    "configs/methods/lwf.json": "0df73efa989aff02c1a7d7193cea5cd5840a943a90869f09c0b591c442cec31c",
+    "configs/methods/mas.json": "fa6c5fa7840ec7c3f3a652260415c60f79160fe3554a8dcc6b1453e15c26e3f5",
+    "configs/methods/vanilla.json": "36cd4949de156516c96e50bd1e362e76a8d8f9bfe3250f5dbb0f756860eeb9aa",
+    "configs/protocols/md_mcil_v0.1.json": "0b5040f8aeaef9a28303999aedc55ff75fd641d6e1a159d988866dbe75c4017a",
+    "configs/releases/benchmark_v0.1.1_build.json": "d15232eb3d3e7720b238e59f5b8e55088fd85f27b3cabeff56e299fa2a2e4c94",
+    "metadata/analysis_plan.json": "c8c2fec61179573bb3cf65067671a03428504d0dbbe6d893888ed01ed543a6e4",
+    "metadata/ct_preprocessing.json": "2fb19a2bf0ff17ad90faadf0c9a1146f5003b159048bfff4b77810d0cf165d5e",
+    "metadata/dependencies.frozen.json": "075c3bb7ce4aff5529b56c1fb9e11d42a83369d2db11406cb1cb3f211c29893d",
+    "metadata/historical_lifecycle_costs.json": "91aaf3a02ced7e5e79e822ba71ac53c49848b00c7606b242c7991c72959f7600",
+    "metadata/label_mapping.json": "293978bc86c713e26cbb10d9c12306c00202b3fe53153e61ba1f04220a1f876e",
+    "metadata/label_mapping.yaml": "a353b30f0aa4106d90f2ad19d374011abc8c0fd0dd6ea03e047a67a7b3537749",
+    "metadata/mimic_2d_v1.yaml": "121c39e57aac3b24576fc8c1012a646d4a2720754d9cfe26f666280baad87d85",
+    "metadata/protocol.json": "6ddf2561075ee9a7023a01395f989322653661a6570ffc2167c1cb229bf70ed5",
+    "metadata/protocol__874c69b337.json": "874c69b337211cdd54fc3b64dc587b6d0a6f0339a416d1e682b8541225a8776a",
+    "metadata/protocol__99755dd879.json": "99755dd8792477cbf5a86959df11e4f2dffde1c03169c7afc854b2384f0b5920",
+    "metadata/protocol__a0a2e1d1f4.json": "a0a2e1d1f42890a6dbbcab226ab6c3e2fac210f2da13d300a90d671720484b17",
+    "metadata/protocol__ad716fbff1.json": "ad716fbff1d8360742f5fe7acfd37d9473c9aff437c6e340e67c2291c9646b30",
+    "metadata/public_recipe.json": "8ac8f8966f5e4b88d6552977a2aa95cb8147ed490109f3c04316b8981321d372",
+    "scripts/bootstrap_a.py": "63dfc643d9cf445b83de0c770f94d8b112065033be56bf82a456d57859c16ff2",
+    "scripts/build_manifests.py": "866f2875d2cc7ff2f3a4259065a70e7f2a0759464dd9d3a258f7b871a25b1729",
+    "scripts/build_patient_splits.py": "42fb4c54a7dbb71db561a1bd55d6ce6f385b000c17770b7d7169aa394587796a",
+    "scripts/build_release.py": "ff095bd1eaa5d8555646afbdc14b7057e84087ad6b63e2083455fbf9a96db4df",
+    "scripts/dino_init.py": "b952f4af81b51948a8867b990430d2ed6fc4a13c173bfbca56f97f6b8bd5bce0",
+    "scripts/evaluate_a.py": "0d596a677dfcb928b9cb224eaf0479bef4b0babc79a6fe3caed50c3ca1a3b33a",
+    "scripts/summarize.py": "39e29680c3d439cff6c4d59cb9149096d17d153958d5df00c9571a8cf0ee8a84",
+    "scripts/visualize.py": "01edf79552465c48d0bb91c82b231a69343923f28f320b3506ad44eb2019ccec",
+    "scripts/wp7_backfill_manifests.py": "4ede1aab2c4fa24509da9a4ad7a5e1ed8e58584c06dc3eaec0854a8f4fba7ed4"
+  }
+}

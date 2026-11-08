@@ -4,19 +4,13 @@ os.environ['CUDA_VISIBLE_DEVICES']=''
 import numpy as np,pandas as pd
 
 def details_path(row,split,stage):
- root=M/'outputs/D-MAS' if row.get('sequence_reused') and split=='dev' else runroot(row['run_id'])
+ root=runroot(row['run_id'])
  return root/f'metrics/{split}_{stage}_per_class.json'
 def strictmean(v):return float(np.mean(v)) if v and all(x is not None and np.isfinite(x) for x in v) else None
 def endpoints(row,split):
  order=row['order'];blocks=ORDERS[order];flat=sum(blocks,[]);intro={NAMES[c]:STAGES[i] for i,b in enumerate(blocks) for c in b};stages={};long=[];lookup={}
  for st in STAGES:
   rows=read(details_path(row,split,st));n=[6,10,14,18][STAGES.index(st)]
-  if row.get('sequence_reused') and split=='dev':
-   # Historical metrics predate patient-count fields; derive from immutable saved predictions.
-   pred=pd.read_parquet(M/f'outputs/D-MAS/predictions/dev_{st}.parquet')
-   for x in rows:
-    sub=pred[pred.source==x['source']];c=x['class_id'];mask=np.stack(sub.valid_masks)[:,c].astype(bool);target=np.stack(sub.targets)[:,c];patients=sub.patient_id.to_numpy()
-    x.update(valid_samples=int(mask.sum()),valid_patients=len(set(patients[mask])),positive_patients=len(set(patients[mask&(target==1)])),negative_patients=len(set(patients[mask&(target==0)])),AUROC_undefined_reason=None if x['AUROC'] is not None else 'no_positive_or_no_negative')
   legal=[x for x in rows if x['source']==SOURCES[1] or NAMES.index(x['class_name']) in SHARED]
   assert len(legal)==n+sum(c in SHARED for c in flat[:n]),(row['run_id'],st)
   pdisease={k:{} for k in ['AP','AUROC']}
@@ -71,13 +65,10 @@ def seal(group):
  rows=[x for x in matrix() if x['order']==group];assert len(rows)==(6 if group=='D' else 9)
  results=[];files={}
  for row in rows:
-  if not row['sequence_reused']:assert (runroot(row['run_id'])/'dev_complete.json').exists()
+  assert (runroot(row['run_id'])/'dev_complete.json').exists()
   x,*_=endpoints(row,'dev');results.append(x)
   for st in STAGES:
    p=details_path(row,'dev',st)
-   # Copy old immutable dev to N only; old test is never read.
-   if not p.is_relative_to(N):
-    dest=runroot(row['run_id'])/f'metrics/dev_{st}_per_class.json';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(p.read_bytes());p=dest
    files[str(p.relative_to(N))]=sha(p)
  selections=[]
  for seed in [2027,2028,2029]:
@@ -133,7 +124,7 @@ def bootstrap(group):
 
 def rebuild():
  allr=[];long=[];ret=[];adj=[];cont=[];consequences=[]
- for row in matrix()+[dict(run_id=x,order='D',seed=2027,lambda_mas=None,package='R') for x in ['D-B','D-BS']]:
+ for row in matrix():
   for split in ['dev','test']:
    if not all(details_path(row,split,s).exists() for s in STAGES):continue
    r,l,t,a,c=endpoints(row,split);allr.append(r);long+=l;ret+=t;adj+=a;cont+=c

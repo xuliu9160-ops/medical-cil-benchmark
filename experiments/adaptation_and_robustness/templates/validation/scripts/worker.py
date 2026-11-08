@@ -128,10 +128,8 @@ def import_t0(r,source):
   q=load_checkpoint(r.layout.complete('T0'),r.spec);r._check_checkpoint_identity(q);assert q.consolidation_complete
   inherit_t0_report(r,source);return
  path=source/'checkpoints/complete_T0.pt'
- if source==M/'outputs/D-MAS':assert sha(path)==read(N/'asset_catalog.json')['assets'][str(path)]['sha256']
- else:
-  assert read(source/'dev_complete.json')['freeze_sha256']==sha(N/'freeze.json')
-  assert sha(path)==read(source/'evidence/T0_complete.json')['complete_sha256']
+ assert read(source/'dev_complete.json')['freeze_sha256']==sha(N/'freeze.json')
+ assert sha(path)==read(source/'evidence/T0_complete.json')['complete_sha256']
  q=load_checkpoint(path,r.spec)
  assert q.consolidation_complete and q.global_step==9050 and q.epoch==10
  r.method.load_state_dict(q.method_state);assert r.method.state.stages==('T0',)
@@ -171,17 +169,15 @@ def test(run):
  lock=(root/'test.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  if (root/'test_complete.json').exists():return
  provider=p.build_provider();provider.midl_test_authorized=True
- src=M/'outputs/D-MAS' if row['sequence_reused'] else root
  write(root/'test_started.json',dict(utc=utc(),seal_sha256=sha(N/f'outputs/seals/{row["order"]}.json')))
  for st in STAGES:
   if (root/f'evidence/test_{st}.json').exists():continue
-  start=time.monotonic();path=src/f'checkpoints/canonical_{st}.pt'
-  if row['sequence_reused']:assert sha(path)==read(N/'asset_catalog.json')['assets'][str(path)]['sha256']
+  start=time.monotonic();path=root/f'checkpoints/canonical_{st}.pt'
   q=load_checkpoint(path,p.spec);m=q.model.cuda();m.requires_grad_(False)
   preds=collect_stage_predictions(m,p.spec,provider.eval_loaders(st),st)
   details=save_predictions(preds,p.spec,root/f'predictions/test_{st}.parquet','test');write(root/f'metrics/test_{st}_per_class.json',details)
   provider.assert_quarantine_within_budget()
-  write(root/f'evidence/test_{st}.json',dict(utc=utc(),seconds=time.monotonic()-start,checkpoint_path=str(src/f'checkpoints/canonical_{st}.pt'),checkpoint_sha256=sha(src/f'checkpoints/canonical_{st}.pt'),prediction_sha256=sha(root/f'predictions/test_{st}.parquet')))
+  write(root/f'evidence/test_{st}.json',dict(utc=utc(),seconds=time.monotonic()-start,checkpoint_path=str(path),checkpoint_sha256=sha(path),prediction_sha256=sha(root/f'predictions/test_{st}.parquet')))
   del q,m,preds;gc.collect();torch.cuda.empty_cache()
  write(root/'test_complete.json',dict(status='TEST_COMPLETE',utc=utc(),stages=STAGES))
 

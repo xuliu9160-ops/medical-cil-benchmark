@@ -1,9 +1,0 @@
-{
-  "different_fields": [
-    "run.run_id",
-    "_initialization"
-  ],
-  "all_other_fields_equal": true,
-  "new_paired_architecture_setting": "layer_norm_eps=1e-6; historical files unchanged",
-  "optimizer_note": "original AdamW uses configured 0.05 decay for body and 0.0 for head; retained exactly"
-}
