@@ -20,7 +20,7 @@ def worker_smoke(destination, *, pipeline=False):
     import numpy as np
     import pandas as pd
     import torch
-    from unittest.mock import patch
+    from unittest.mock import Mock, patch
 
     destination = Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=True)
@@ -92,9 +92,13 @@ def worker_smoke(destination, *, pipeline=False):
     import worker
     worker.COUNTS = {stage:[2,2] for stage in worker.STAGES}
     os.environ['CUDA_VISIBLE_DEVICES'] = 'synthetic-cpu-probe'
-    with patch.object(torch.cuda, 'is_available', return_value=True), patch.object(torch.cuda, 'device_count', return_value=1), \
-         patch.object(torch.cuda, 'reset_peak_memory_stats'), patch.object(torch.cuda, 'max_memory_allocated', return_value=0), \
-         patch.object(torch.cuda, 'max_memory_reserved', return_value=0), patch.object(torch.cuda, 'empty_cache'):
+    # Limit CUDA simulation to the worker's guard and memory reporting.
+    cuda_probe = Mock(spec=torch.cuda)
+    cuda_probe.is_available.return_value = True
+    cuda_probe.device_count.return_value = 1
+    cuda_probe.max_memory_allocated.return_value = 0
+    cuda_probe.max_memory_reserved.return_value = 0
+    with patch.object(worker, 'torch', Mock(wraps=torch, cuda=cuda_probe)):
         worker.train('D_s2027_T0')
         worker.train('D_s2027_L1p0')
         root = work/'validation/outputs/D_s2027_L1p0'

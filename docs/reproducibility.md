@@ -1,7 +1,7 @@
 # Reproduction scope
 
-This repository accompanies manuscript **v3.4**. It provides three levels of
-reproduction, with different inputs and evidence:
+This repository accompanies the [MIDL 2027 submission](../README.md). It
+provides three levels of reproduction, with different inputs and evidence:
 
 | Route | Inputs | Result |
 | --- | --- | --- |

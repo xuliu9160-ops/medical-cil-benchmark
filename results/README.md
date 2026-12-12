@@ -1,8 +1,9 @@
-# Paper results — v3.4
+# Paper results
 
-These are aggregate measurements and frozen configuration choices for *Selecting
-Updates for a Unified Radiograph and CT Model*. They contain no patient records,
-images or per-patient predictions. Scores retain their exported precision.
+These frozen aggregate measurements and configuration choices support the
+[MIDL 2027 submission](../README.md). Scores retain their exported precision.
+The historical export identifier `3.4` appears in [manifest.json](manifest.json)
+and in the replay report's `paper_version` field.
 
 From the repository root, with Python 3.9 or newer and no installed packages:
 
@@ -21,7 +22,7 @@ The output directory must be new. The command writes recomputed CSV tables and a
 | `external/` | External discrimination, paired intervals, five-finding costs, balanced-AP consequences and Figure 4 points. |
 
 The replay independently selects from development scores, rebuilds pool mAP and
-source-balanced AP from class/source measurements, checks all seven selection
+source-balanced AP and AUROC from class/source measurements, checks all seven
 criteria, and computes the 30-problem summary from the chosen test endpoints. It
 also checks CXR/CT operating points and policy contrasts from confusion counts,
 and pretrained four-cell losses from first/final AUROC.

@@ -1,9 +1,10 @@
 # Medical CIL Benchmark
 
-Code and results for **Selecting Updates for a Unified Radiograph and CT Model**
-(manuscript v3.4). The study examines how development-set model selection affects
-disease/source retention and operating points in continual chest X-ray and CT
-learning.
+Code, protocols, and frozen results for **Selecting Updates for a Unified
+Radiograph and CT Model: Retention and External Consequences**, submission 46 in
+the MIDL 2027 Clinical Translation and Validation track. The study examines how
+development-set model selection affects disease/source retention and operating
+points in continual chest X-ray and CT learning.
 
 ## Check the paper's numbers
 
@@ -46,7 +47,7 @@ pretrained comparison group.
 | Directory | Contents |
 | --- | --- |
 | `scripts/` | User entry points for reproduction, preparation and evaluation |
-| `results/` | Versioned aggregate inputs for v3.4 |
+| `results/` | Frozen aggregate inputs for the paper and numerical replay |
 | `experiments/` | Methods, frozen split recipes, shared runtime sources and analysis |
 | `docs/` | Data, training and external-evaluation guides |
 | `tests/` | CPU checks of scientific definitions and workflow connections |
@@ -62,4 +63,12 @@ experiments are preserved in the
 Numerical replay and synthetic CPU workflow tests have been run. A full new
 licensed-data/GPU reproduction has **not** been completed for this release.
 [Reproduction scope](docs/reproducibility.md) records what these checks establish.
-Third-party notices and dataset access terms remain applicable.
+
+## Code and data terms
+
+Contact the maintainers with questions about reuse of the original study code.
+Third-party components retain their individual licenses in the
+[baseline notices](experiments/baselines/third_party/) and
+[adaptation notices](experiments/adaptation_and_robustness/third_party/).
+Obtain datasets through their providers and follow the terms described in
+[Data preparation](docs/data.md).
